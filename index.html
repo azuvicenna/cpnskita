@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPNSKita — Portal Belajar SKD &amp; SKB CPNS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href] {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-3 text-sm font-bold text-[#0F1E25]">
+        <div class="relative group">
+          <a
+            href="#skd"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 hover:bg-white border-2 border-transparent hover:border-[#0F1E25] transition-colors cursor-pointer"
+          >
+            <span>SKD</span>
+            <svg class="w-4 h-4 text-[#4D606A] transition-transform group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="absolute left-0 top-full pt-2 w-72 opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all z-40">
+            <div class="rounded-2xl bg-white border-2 border-[#0F1E25] shadow-[4px_4px_0px_#0F1E25] p-2 space-y-1">
+              <a href="#tiu" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">TIU</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Tes Intelegensia Umum</div>
+                </div>
+                <span class="rounded-full bg-[#E6F5FC] border border-[#0088C2] px-2 py-0.5 text-[10px] font-extrabold text-[#006F9E]">28</span>
+              </a>
+              <a href="#twk" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">TWK</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Tes Wawasan Kebangsaan</div>
+                </div>
+                <span class="rounded-full bg-[#E6F5FC] border border-[#0088C2] px-2 py-0.5 text-[10px] font-extrabold text-[#006F9E]">12</span>
+              </a>
+              <a href="#tkp" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">TKP</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Tes Karakteristik Pribadi</div>
+                </div>
+                <span class="rounded-full bg-[#E6F5FC] border border-[#0088C2] px-2 py-0.5 text-[10px] font-extrabold text-[#006F9E]">6</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <a
+            href="#skb"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 hover:bg-white border-2 border-transparent hover:border-[#0F1E25] transition-colors cursor-pointer"
+          >
+            <span>SKB</span>
+            <svg class="w-4 h-4 text-[#4D606A] transition-transform group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="absolute right-0 top-full pt-2 w-80 opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all z-40">
+            <div class="rounded-2xl bg-white border-2 border-[#0F1E25] shadow-[4px_4px_0px_#0F1E25] p-2 space-y-1">
+              <a href="#prakom-ahli-pertama" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">Pranata Komputer Ahli Pertama</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Formasi Fungsional Ahli Pertama</div>
+                </div>
+                <span class="rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-2 py-0.5 text-[10px] font-extrabold text-[#0F1E25]">0</span>
+              </a>
+              <a href="#prakom-terampil" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">Pranata Komputer Terampil</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Formasi Fungsional Terampil</div>
+                </div>
+                <span class="rounded-full bg-[#E6F5FC] border border-[#0088C2] px-2 py-0.5 text-[10px] font-extrabold text-[#006F9E]">0</span>
+              </a>
+              <a href="#pengelola-data" class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 hover:bg-[#FFD400] transition-colors cursor-pointer">
+                <div>
+                  <div class="text-sm font-extrabold text-[#0F1E25]">Pengelola Data dan Informasi</div>
+                  <div class="text-[11px] font-medium text-[#4D606A]">Formasi Pengelolaan Data</div>
+                </div>
+                <span class="rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-2 py-0.5 text-[10px] font-extrabold text-[#0F1E25]">0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <a
+        href="#skd"
+        class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#4D606A] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+      >
+        <span>persiapan</span>
+        <span class="font-extrabold text-[#0F1E25] tracking-tight">CPNS 2026</span>
+      </a>
+    </div>
+
+    <nav aria-label="Navigasi mobile" class="md:hidden px-4 pb-3 space-y-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-[#0088C2] pr-1">SKD:</span>
+        <a href="#tiu" class="shrink-0 rounded-full bg-white border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">TIU</a>
+        <a href="#twk" class="shrink-0 rounded-full bg-white border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">TWK</a>
+        <a href="#tkp" class="shrink-0 rounded-full bg-white border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">TKP</a>
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-[#0F1E25] pr-1">SKB:</span>
+        <a href="#prakom-ahli-pertama" class="shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">Prakom Ahli Pertama</a>
+        <a href="#prakom-terampil" class="shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">Prakom Terampil</a>
+        <a href="#pengelola-data" class="shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-bold cursor-pointer">Pengelola Data</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pb-20">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-10 lg:gap-8">
+        <div class="md:col-span-7 space-y-5">
+          <div class="inline-flex items-center rounded-full bg-[#0088C2] px-4 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.12em] text-white">
+            Portal Belajar CPNS
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#0F1E25]">
+            Siap Hadapi<br />
+            <span class="text-[#009BDB]">SKD &amp; SKB.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-[#4D606A] max-w-lg font-medium">
+            Peta materi terstruktur dari TIU, TWK, dan TKP hingga ruang persiapan SKB sesuai formasi jabatan yang kamu tuju.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#skd"
+              class="inline-flex items-center gap-2 rounded-full bg-[#0F1E25] text-white font-bold text-sm sm:text-base px-6 py-3.5 border-2 border-[#0F1E25] shadow-[4px_4px_0px_#009BDB] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#009BDB] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#009BDB] transition-all cursor-pointer"
+            >
+              <span>Materi SKD</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href="#skb"
+              class="inline-flex items-center gap-2 rounded-full bg-white text-[#0F1E25] font-bold text-sm sm:text-base px-6 py-3.5 border-2 border-[#0F1E25] shadow-[4px_4px_0px_#0F1E25] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#FFD400] hover:shadow-[6px_6px_0px_#0F1E25] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#0F1E25] transition-all cursor-pointer"
+            >
+              Materi SKB
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs sm:text-sm font-bold text-[#4D606A]">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#009BDB] border border-[#0F1E25]"></span>
+              TIU · TWK · TKP
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FFD400] border border-[#0F1E25]"></span>
+              3 Sub-bab SKB
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0F1E25]"></span>
+              46 Topik SKD
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 relative flex justify-center md:justify-end">
+          <div class="relative w-64 sm:w-72 md:w-80">
+            <div class="absolute inset-4 rounded-full bg-[#009BDB]/10 blur-2xl -z-10"></div>
+
+            <div class="absolute -left-2 sm:-left-4 top-8 z-10 -rotate-6 rounded-2xl bg-[#FFD400] border-2 border-[#0F1E25] shadow-[3px_3px_0px_#0F1E25] px-3 py-1.5 text-center">
+              <div class="font-black text-base leading-none text-[#0F1E25]">SKD</div>
+              <div class="text-[10px] font-extrabold text-[#0F1E25] uppercase tracking-wider mt-0.5">46 Topik</div>
+            </div>
+
+            <div class="absolute right-0 bottom-8 z-10 rotate-6 rounded-full bg-white border-2 border-[#0F1E25] shadow-[3px_3px_0px_#0F1E25] px-3.5 py-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#009BDB]"></span>
+              <span class="text-xs font-extrabold text-[#0F1E25]">SKD &amp; SKB</span>
+            </div>
+
+            <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_14px_18px_rgba(15,30,37,0.12)]" role="img" aria-label="Ilustrasi maskot burung hantu berseragam batik PNS biru, memakai peci hitam, name tag di dada kanan, membawa buku SKD, dan melambaikan tangan dengan ramah">
+              <defs>
+                <pattern id="batikKorpri" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#16579C" />
+                  <path d="M12 2L22 12L12 22L2 12Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.4" />
+                  <path d="M12 6L18 12L12 18L6 12Z" fill="#4FB3EC" fill-opacity="0.52" />
+                  <circle cx="12" cy="12" r="2.2" fill="#0D3663" fill-opacity="0.7" />
+                  <circle cx="0" cy="0" r="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" />
+                  <circle cx="24" cy="0" r="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" />
+                  <circle cx="0" cy="24" r="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" />
+                  <circle cx="24" cy="24" r="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" />
+                  <path d="M12 0V4M12 20V24M0 12H4M20 12H24" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.1" />
+                </pattern>
+              </defs>
+
+              <ellipse cx="160" cy="318" rx="74" ry="12" fill="#0F1E25" fill-opacity="0.12" />
+
+              <path d="M126 298c-8 0-15 6-14 14h32c1-8-6-14-18-14z" fill="#FFB300" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M194 298c8 0 15 6 14 14h-32c-1-8 6-14 18-14z" fill="#FFB300" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+
+              <path d="M108 250h104l4 46c0 6-4 10-10 10h-34l-12-26-12 26h-34c-6 0-10-4-10-10l4-46z" fill="#1E293B" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+              <line x1="160" y1="264" x2="160" y2="282" stroke="#0F1E25" stroke-width="3.5" stroke-linecap="round" />
+
+              <path d="M108 182 Q76 196 74 234 L98 236 Q100 216 108 208 Z" fill="url(#batikKorpri)" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M73 229 L99 231 L98 240 L72 238 Z" fill="#104176" stroke="#0F1E25" stroke-width="3.5" stroke-linejoin="round" />
+
+              <g transform="rotate(-7 64 226)">
+                <rect x="44" y="200" width="42" height="52" rx="6" fill="#FFD400" stroke="#0F1E25" stroke-width="4" />
+                <rect x="44" y="200" width="9" height="52" rx="3" fill="#0F1E25" />
+                <rect x="57" y="213" width="23" height="16" rx="3" fill="#FFFFFF" stroke="#0F1E25" stroke-width="2" />
+                <text x="68.5" y="224" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#0F1E25">SKD</text>
+                <line x1="59" y1="238" x2="78" y2="238" stroke="#0F1E25" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <circle cx="84" cy="236" r="10.5" fill="#F4EDE0" stroke="#0F1E25" stroke-width="4" />
+
+              <path d="M210 180 Q236 196 250 183 L273 186 Q260 220 214 214 Z" fill="url(#batikKorpri)" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M248 181 L274 184 L273 193 L247 190 Z" fill="#104176" stroke="#0F1E25" stroke-width="3.5" stroke-linejoin="round" />
+
+              <path d="M250 183 C242 178 240 166 236 158 C233 151 241 146 246 152 L251 160 L252 137 C252 130 261 130 261 137 L261 153 L264 132 C265 125 274 126 273 133 L271 153 L277 137 C279 130 287 133 285 140 L280 158 L288 148 C291 143 297 148 293 154 C286 168 280 179 272 186 Z" fill="#F4EDE0" stroke="#0F1E25" stroke-width="3.8" stroke-linejoin="round" />
+              <path d="M251 164 C256 166 260 171 259 176" stroke="#C8B9A3" stroke-width="2.5" stroke-linecap="round" />
+
+              <path d="M292 120 Q303 128 304 138" stroke="#009BDB" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M299 132 Q308 139 309 147" stroke="#FFD400" stroke-width="3.5" stroke-linecap="round" />
+
+              <path d="M108 176 Q160 164 212 176 L220 256 Q160 264 100 256 Z" fill="url(#batikKorpri)" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+
+              <rect x="154" y="182" width="12" height="77" fill="#104176" stroke="#0F1E25" stroke-width="2.5" />
+              <circle cx="160" cy="197" r="2.4" fill="#FFFFFF" stroke="#0F1E25" stroke-width="1.2" />
+              <circle cx="160" cy="215" r="2.4" fill="#FFFFFF" stroke="#0F1E25" stroke-width="1.2" />
+              <circle cx="160" cy="233" r="2.4" fill="#FFFFFF" stroke="#0F1E25" stroke-width="1.2" />
+              <circle cx="160" cy="250" r="2.4" fill="#FFFFFF" stroke="#0F1E25" stroke-width="1.2" />
+
+              <path d="M132 169 L160 183 L143 197 L124 181 Z" fill="#1E6EC2" stroke="#0F1E25" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M188 169 L160 183 L177 197 L196 181 Z" fill="#1E6EC2" stroke="#0F1E25" stroke-width="3.5" stroke-linejoin="round" />
+
+              <rect x="107" y="206" width="42" height="17" rx="3" fill="#0F1E25" stroke="#FFD400" stroke-width="1.5" />
+              <text x="128" y="217.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">BIJAK</text>
+
+              <circle cx="188" cy="214" r="9.5" fill="#FFD400" stroke="#0F1E25" stroke-width="2.5" />
+              <path d="M188 208.5L193 214L188 219.5L183 214Z" fill="#16579C" />
+              <circle cx="188" cy="214" r="2" fill="#FFD400" />
+
+              <path d="M100 84 L82 96 L96 113 Z" fill="#8C7A60" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M220 84 L238 96 L224 113 Z" fill="#8C7A60" stroke="#0F1E25" stroke-width="4.5" stroke-linejoin="round" />
+
+              <ellipse cx="160" cy="118" rx="68" ry="60" fill="#C7B69B" stroke="#0F1E25" stroke-width="5" />
+              <path d="M108 118 C108 90 130 78 160 78 C190 78 212 90 212 118 C212 146 190 165 160 165 C130 165 108 146 108 118 Z" fill="#F8F3E8" />
+
+              <ellipse cx="118" cy="139" rx="9" ry="5.5" fill="#FFD400" fill-opacity="0.45" />
+              <ellipse cx="202" cy="139" rx="9" ry="5.5" fill="#FFD400" fill-opacity="0.45" />
+
+              <circle cx="134" cy="118" r="21" fill="#FFFFFF" stroke="#0F1E25" stroke-width="4.5" />
+              <circle cx="186" cy="118" r="21" fill="#FFFFFF" stroke="#0F1E25" stroke-width="4.5" />
+              <circle cx="136" cy="119" r="12.5" fill="#FFB300" />
+              <circle cx="184" cy="119" r="12.5" fill="#FFB300" />
+              <circle cx="136" cy="119" r="8" fill="#0F1E25" />
+              <circle cx="184" cy="119" r="8" fill="#0F1E25" />
+              <circle cx="131.5" cy="114.5" r="3" fill="#FFFFFF" />
+              <circle cx="179.5" cy="114.5" r="3" fill="#FFFFFF" />
+
+              <path d="M150 132 H170 L160 148 Z" fill="#FFB300" stroke="#0F1E25" stroke-width="4" stroke-linejoin="round" />
+
+              <path d="M98 84 L106 42 Q160 28 214 42 L222 84 Q160 72 98 84 Z" fill="#1A2128" stroke="#0F1E25" stroke-width="5" stroke-linejoin="round" />
+              <path d="M115 49 Q156 39 198 47" stroke="#3A4754" stroke-width="4" stroke-linecap="round" />
+              <path d="M100 79 Q160 67 220 79" stroke="#2D3844" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skd" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[#0088C2] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">
+            Menu SKD
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F1E25]">
+            Seleksi Kompetensi <span class="text-[#009BDB]">Dasar.</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#tiu" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">TIU (28)</a>
+          <a href="#twk" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">TWK (12)</a>
+          <a href="#tkp" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">TKP (6)</a>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        <article id="tiu" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#FFD400] border-2 border-[#0F1E25] flex items-center justify-center font-black text-base text-[#0F1E25]">
+                TIU
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Tes Intelegensia Umum (TIU)</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Daftar materi numerik, verbal, logika, dan figural.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-xs font-extrabold text-[#006F9E]">
+              28 Sub-bab
+            </span>
+          </div>
+
+          <ol class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <li><a href="materi/skd/tiu/operasi-bilangan.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">01</span><span>Operasi Bilangan</span></a></li>
+            <li><a href="materi/skd/tiu/konversi-bilangan.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">02</span><span>Konversi Bilangan</span></a></li>
+            <li><a href="materi/skd/tiu/pangkat-eksponen.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">03</span><span>Pangkat (Eksponen)</span></a></li>
+            <li><a href="materi/skd/tiu/akar.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">04</span><span>Akar</span></a></li>
+            <li><a href="materi/skd/tiu/fpb-dan-kpk.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">05</span><span>FPB dan KPK</span></a></li>
+            <li><a href="materi/skd/tiu/sinonim-dan-antonim.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">06</span><span>Sinonim &amp; Antonim</span></a></li>
+            <li><a href="materi/skd/tiu/sanskerta.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">07</span><span>Sanskerta</span></a></li>
+            <li><a href="materi/skd/tiu/analogi.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">08</span><span>Analogi</span></a></li>
+            <li><a href="materi/skd/tiu/diskon.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">09</span><span>Diskon</span></a></li>
+            <li><a href="materi/skd/tiu/untung-dan-rugi.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">10</span><span>Untung dan Rugi</span></a></li>
+            <li><a href="materi/skd/tiu/bruto-neto-dan-tara.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">11</span><span>Bruto, Neto, dan Tara</span></a></li>
+            <li><a href="materi/skd/tiu/bunga-tunggal-bank.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">12</span><span>Bunga Tunggal Bank</span></a></li>
+            <li><a href="materi/skd/tiu/aritmatika-sosial.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">13</span><span>Aritmatika Sosial</span></a></li>
+            <li><a href="materi/skd/tiu/perbandingan.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">14</span><span>Perbandingan</span></a></li>
+            <li><a href="materi/skd/tiu/skala.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">15</span><span>Skala</span></a></li>
+            <li><a href="materi/skd/tiu/jarak-waktu-dan-kecepatan.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">16</span><span>Jarak, Waktu, dan Kecepatan</span></a></li>
+            <li><a href="materi/skd/tiu/aljabar.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">17</span><span>Aljabar</span></a></li>
+            <li><a href="materi/skd/tiu/barisan-dan-deret.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">18</span><span>Barisan dan Deret</span></a></li>
+            <li><a href="materi/skd/tiu/statistika-dasar.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">19</span><span>Statistika Dasar</span></a></li>
+            <li><a href="materi/skd/tiu/himpunan-dan-logika-venn.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">20</span><span>Himpunan &amp; Logika Venn</span></a></li>
+            <li><a href="materi/skd/tiu/bangun-datar-dan-bangun-ruang.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">21</span><span>Bangun Datar &amp; Bangun Ruang</span></a></li>
+            <li><a href="materi/skd/tiu/kuantitatif-perbandingan.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">22</span><span>Kuantitatif Perbandingan</span></a></li>
+            <li><a href="materi/skd/tiu/kuantitatif-datar-dan-bangun-ruang.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">23</span><span>Kuantitatif Datar &amp; Bangun Ruang</span></a></li>
+            <li><a href="materi/skd/tiu/logika-matematika-dasar.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">24</span><span>Logika Matematika Dasar</span></a></li>
+            <li><a href="materi/skd/tiu/silogisme.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">25</span><span>Silogisme</span></a></li>
+            <li><a href="materi/skd/tiu/figural-gambar.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">26</span><span>Figural Gambar</span></a></li>
+            <li><a href="materi/skd/tiu/kombinatorika.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">27</span><span>Kombinatorika</span></a></li>
+            <li><a href="materi/skd/tiu/analitis.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">28</span><span>Analitis</span></a></li>
+          </ol>
+        </article>
+
+        <article id="twk" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#009BDB] text-white border-2 border-[#0F1E25] flex items-center justify-center font-black text-sm">
+                TWK
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Tes Wawasan Kebangsaan (TWK)</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Pilar kebangsaan, sejarah, hukum negara, dan bahasa Indonesia.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-extrabold text-[#0F1E25]">
+              12 Sub-bab
+            </span>
+          </div>
+
+          <ol class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <li><a href="materi/skd/twk/pancasila.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">01</span><span>Pancasila</span></a></li>
+            <li><a href="materi/skd/twk/bhinneka-tunggal-ika.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">02</span><span>Bhinneka Tunggal Ika</span></a></li>
+            <li><a href="materi/skd/twk/nkri.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">03</span><span>NKRI</span></a></li>
+            <li><a href="materi/skd/twk/nasionalisme.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">04</span><span>Nasionalisme</span></a></li>
+            <li><a href="materi/skd/twk/integritas.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">05</span><span>Integritas</span></a></li>
+            <li><a href="materi/skd/twk/bela-negara.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">06</span><span>Bela Negara</span></a></li>
+            <li><a href="materi/skd/twk/sejarah-nasional.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">07</span><span>Sejarah Nasional</span></a></li>
+            <li><a href="materi/skd/twk/jabatan-pejabat-negara.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">08</span><span>Jabatan Pejabat Negara</span></a></li>
+            <li><a href="materi/skd/twk/uud-1945.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">09</span><span>UUD 1945</span></a></li>
+            <li><a href="materi/skd/twk/undang-undang.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">10</span><span>Undang-Undang</span></a></li>
+            <li><a href="materi/skd/twk/tentang-undang-undang.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">11</span><span>Tentang Undang-Undang</span></a></li>
+            <li><a href="materi/skd/twk/bahasa-indonesia.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">12</span><span>Bahasa Indonesia</span></a></li>
+          </ol>
+        </article>
+
+        <article id="tkp" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#0F1E25] text-white border-2 border-[#0F1E25] flex items-center justify-center font-black text-sm">
+                TKP
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Tes Karakteristik Pribadi (TKP)</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Aspek sikap kerja, layanan publik, TIK, dan anti radikalisme.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-xs font-extrabold text-[#006F9E]">
+              6 Sub-bab
+            </span>
+          </div>
+
+          <ol class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <li><a href="materi/skd/tkp/pelayanan-publik.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">01</span><span>Pelayanan Publik</span></a></li>
+            <li><a href="materi/skd/tkp/jejaring-kerja.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">02</span><span>Jejaring Kerja</span></a></li>
+            <li><a href="materi/skd/tkp/sosial-budaya.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">03</span><span>Sosial Budaya</span></a></li>
+            <li><a href="materi/skd/tkp/teknologi-informasi-dan-komunikasi.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">04</span><span>Teknologi Informasi dan Komunikasi (TIK)</span></a></li>
+            <li><a href="materi/skd/tkp/profesionalisme.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">05</span><span>Profesionalisme</span></a></li>
+            <li><a href="materi/skd/tkp/anti-radikalisme.html" class="group flex items-start gap-2.5 h-full rounded-xl bg-[#F5F8FA] border-[1.5px] border-[#0F1E25] px-3.5 py-3 text-sm font-bold text-[#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F1E25] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0088C2] focus-visible:ring-offset-2 transition-all cursor-pointer"><span class="text-xs font-extrabold text-[#0088C2] group-hover:text-[#0F1E25] mt-0.5 shrink-0">06</span><span>Anti Radikalisme</span></a></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="skb" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0F1E25]">
+            Menu SKB
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F1E25]">
+            Seleksi Kompetensi <span class="text-[#009BDB]">Bidang.</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#prakom-ahli-pertama" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">Prakom Ahli Pertama</a>
+          <a href="#prakom-terampil" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">Prakom Terampil</a>
+          <a href="#pengelola-data" class="rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold hover:bg-[#FFD400] transition-colors cursor-pointer">Pengelola Data</a>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        <article id="prakom-ahli-pertama" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#FFD400] border-2 border-[#0F1E25] flex items-center justify-center font-black text-base text-[#0F1E25]">
+                AP
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Pranata Komputer Ahli Pertama</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Daftar materi dan kisi-kisi formasi Pranata Komputer Ahli Pertama.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-extrabold text-[#0F1E25]">
+              0 Sub-bab
+            </span>
+          </div>
+
+          <div class="mt-6 rounded-xl bg-[#F5F8FA] border-[1.5px] border-dashed border-[#0F1E25]/30 px-4 py-6 text-center">
+            <p class="text-sm font-bold text-[#0F1E25]">Daftar sub-topik belum diisi.</p>
+            <p class="mt-1 text-xs font-medium text-[#4D606A]">Daftar materi akan ditampilkan di sini dalam format kartu bernomor seperti SKD.</p>
+          </div>
+        </article>
+
+        <article id="prakom-terampil" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#009BDB] text-white border-2 border-[#0F1E25] flex items-center justify-center font-black text-base">
+                TR
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Pranata Komputer Terampil</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Daftar materi dan kisi-kisi formasi Pranata Komputer Terampil.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-xs font-extrabold text-[#006F9E]">
+              0 Sub-bab
+            </span>
+          </div>
+
+          <div class="mt-6 rounded-xl bg-[#F5F8FA] border-[1.5px] border-dashed border-[#0F1E25]/30 px-4 py-6 text-center">
+            <p class="text-sm font-bold text-[#0F1E25]">Daftar sub-topik belum diisi.</p>
+            <p class="mt-1 text-xs font-medium text-[#4D606A]">Daftar materi akan ditampilkan di sini dalam format kartu bernomor seperti SKD.</p>
+          </div>
+        </article>
+
+        <article id="pengelola-data" class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-dashed border-[#0F1E25]/15">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#0F1E25] text-[#FFD400] border-2 border-[#0F1E25] flex items-center justify-center font-black text-base">
+                PD
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F1E25]">Pengelola Data dan Informasi</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#4D606A]">Daftar materi dan kisi-kisi formasi Pengelola Data dan Informasi.</p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center shrink-0 rounded-full bg-[#FFF7CC] border border-[#0F1E25] px-3 py-1 text-xs font-extrabold text-[#0F1E25]">
+              0 Sub-bab
+            </span>
+          </div>
+
+          <div class="mt-6 rounded-xl bg-[#F5F8FA] border-[1.5px] border-dashed border-[#0F1E25]/30 px-4 py-6 text-center">
+            <p class="text-sm font-bold text-[#0F1E25]">Daftar sub-topik belum diisi.</p>
+            <p class="mt-1 text-xs font-medium text-[#4D606A]">Daftar materi akan ditampilkan di sini dalam format kartu bernomor seperti SKD.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
