@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integritas — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Integritas</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Antikorupsi
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Integritas
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Sembilan nilai integritas KPK, tujuh kelompok tindak pidana korupsi, pembeda suap, pemerasan, gratifikasi, dan uang pelicin, teori penyebab korupsi, strategi Trisula KPK, serta latihan soal HOTS.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Integritas
+
+### 1. Pengertian, Unsur, dan 9 Nilai Integritas KPK
+
+Secara etimologis, *integritas* berasal dari bahasa Latin ***integer*** yang bermakna **utuh, menyeluruh, tidak terbagi, dan sempurna**. Secara operasional (merujuk definisi KPK), integritas adalah **keselarasan antara hati, pikiran, perkataan, dan perbuatan**—yakni berpikir, berkata, berperilaku, serta bertindak dengan baik dan benar sambil memegang teguh kode etik dan prinsip moral, **terutama ketika tidak ada yang mengawasi**.
+
+KPK merumuskan **9 Nilai Integritas (Nilai Antikorupsi)** yang dibagi ke dalam tiga dimensi dan mudah dihafal melalui akronim ***"Ju-Ma-T Ber-Se-Pe-D-A K-K"*** (*Jumat Bersepeda KK*):
+
+| **Dimensi** | **Nilai Integritas** | **Makna Kunci & Penerapan Nyata** |
+| --- | --- | --- |
+| **Nilai Inti** (fondasi diri) | **Jujur** | Lurus hati, tidak berbohong, tidak curang, menyampaikan data dan laporan sesuai fakta |
+|  | **Disiplin** | Taat terhadap tata tertib, aturan kerja, dan komitmen waktu tanpa perlu diawasi |
+|  | **Tanggung Jawab** | Menuntaskan amanah dengan benar serta berani menanggung konsekuensi dari keputusan atau kesalahan |
+| **Nilai Etos Kerja** (kinerja) | **Kerja Keras** | Tekun, gigih, pantang menyerah, dan fokus mencapai target mutu secara profesional |
+|  | **Mandiri** | Tidak bergantung secara tidak sehat pada pihak lain dalam menyelesaikan tugas yang menjadi wewenangnya |
+|  | **Sederhana** | Hidup bersahaja sesuai kebutuhan, tidak konsumtif, dan menjauhi gaya hidup pamer (*flexing*) |
+| **Nilai Sikap** (interaksi sosial) | **Adil** | Tidak memihak, objektif, serta memberikan hak sesuai porsi dan ketentuan hukum |
+|  | **Berani** | Punya keteguhan hati membela kebenaran, menolak tekanan penyimpangan, dan melaporkan kecurangan |
+|  | **Peduli** | Peka terhadap lingkungan, menghormati hak sesama, dan membantu mencegah dampak buruk bagi publik |
+
+### 2. Tujuh Kelompok Besar Tindak Pidana Korupsi (UU Tipikor)
+
+Berdasarkan **UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001**, terdapat 30 jenis tindak pidana korupsi yang dikelompokkan ke dalam **7 kelompok besar**:
+
+| **Kelompok Tipikor** | **Rujukan Pasal** | **Inti Perbuatan & Contoh Soal** |
+| --- | --- | --- |
+| **1. Kerugian Keuangan Negara** | Pasal 2 & Pasal 3 | Melawan hukum atau menyalahgunakan kewenangan untuk memperkaya diri/orang lain/korporasi yang merugikan keuangan negara *(misalnya mark-up anggaran)*. **Catatan penting:** Pasca-**Putusan MK No. 25/PUU-XIV/2016**, kata *"dapat"* dihapus—artinya kerugian negara wajib bersifat **nyata dan pasti (*actual loss*)**, bukan sekadar potensi |
+| **2. Suap-Menyuap** | Pasal 5, 6, 11, 12 (a–d), 13 | Pemberian transaksional (ada kesepakatan) agar pejabat/hakim/pegawai melakukan atau tidak melakukan sesuatu yang bertentangan dengan kewajibannya |
+| **3. Penggelapan dalam Jabatan** | Pasal 8, 9, 10 (a–c) | Menggelapkan uang/surat berharga yang dikuasai karena jabatan, atau memalsukan/merusak buku pemeriksaan dan barang bukti |
+| **4. Pemerasan** | Pasal 12 (e, f, g) | Pejabat menyalahgunakan kekuasaan untuk **memaksa** pihak lain membayar, memberi sesuatu, atau menerima potongan pembayaran seolah-olah utang |
+| **5. Perbuatan Curang** | Pasal 7 & Pasal 12 (h) | Kontraktor/pengawas curang mengurangi kualitas/spesifikasi proyek yang membahayakan keamanan, menyerahkan barang curang bagi TNI/Polri, atau memakai tanah negara berhak pakai secara melawan hukum |
+| **6. Benturan Kepentingan dalam Pengadaan** | Pasal 12 (i) | Pegawai/penyelenggara negara langsung atau tidak langsung ikut serta dalam pemborongan, pengadaan, atau persewaan yang ditugaskan untuk **ia urus atau ia awasi** sendiri |
+| **7. Gratifikasi** | Pasal 12B jo. 12C | Pemberian dalam arti luas (uang, barang, rabat, tiket wisata, fasilitas penginapan, pinjaman tanpa bunga, dll.) kepada pegawai negeri/penyelenggara negara yang berhubungan dengan jabatan |
+
+### 3. Pembeda Kunci: Suap vs Pemerasan vs Gratifikasi vs Uang Pelicin
+
+Ini adalah sumber jebakan nomor satu di soal HOTS TWK Integritas. Gunakan patokan **siapa yang aktif** dan **ada tidaknya kesepakatan**:
+
+- **Suap (*Bribery*):** Bersifat **transaksional (*quid pro quo*)**—ada kesepakatan atau pertemuan kehendak (*meeting of minds*) antara pemberi dan penerima untuk memengaruhi keputusan. **Pemberi maupun penerima sama-sama dipidana.**
+- **Pemerasan (*Extortion*):** Bersifat **memaksa dari satu arah**—pejabat menyalahgunakan wewenang untuk memaksa korban menyerahkan uang/barang. Korban berada dalam posisi terpaksa, sehingga pelaku pidananya adalah **pejabat pemeras**.
+- **Gratifikasi:** Pemberian bersifat **sepihak di awal** (belum tentu ada kesepakatan transaksional). Menurut **Pasal 12B UU No. 20 Tahun 2001**, gratifikasi dianggap suap jika berhubungan dengan jabatan dan berlawanan dengan kewajiban—**kecuali** penerima melaporkannya kepada **KPK paling lambat 30 hari kerja** sejak tanggal diterima (**Pasal 12C**).
+    - **Aturan pembuktian terbalik (Pasal 12B ayat 1):**
+        - Nilai **Rp10.000.000 atau lebih** — beban pembuktian bahwa gratifikasi tersebut *bukan* suap ada pada **penerima gratifikasi**.
+        - Nilai **kurang dari Rp10.000.000** — beban pembuktian bahwa gratifikasi tersebut adalah suap ada pada **penuntut umum**.
+    - **Gratifikasi yang dikecualikan dari wajib lapor (secara prinsip):** pemberian dalam hubungan keluarga sedarah tanpa konflik kepentingan, hadiah/jamuan resmi yang berlaku setara bagi semua peserta acara terbuka, atau seminar kit/plakat kegiatan resmi.
+- **Uang Pelicin (*Facilitation Payment*):** Sejumlah kecil uang yang diberikan agar proses layanan yang **seharusnya menjadi hak/gratis** atau lambat bisa dipercepat. Dalam hukum Indonesia, uang pelicin tetap tergolong praktik suap/pungli yang dilarang.
+
+### 4. Teori Penyebab Korupsi
+
+Salah satu kerangka paling populer untuk membedah akar kecurangan individu adalah **teori *Fraud Triangle*** (Donald Cressey, 1953). Pada diagram berikut, **`Fraud`** berada tepat di tengah sebagai hasil pertemuan tiga sudut pendorong: **`Pressure`** (tekanan ekonomi, target kerja, atau gaya hidup di sisi kanan atas), **`Opportunity`** (kesempatan akibat lemahnya pengawasan dan kontrol internal di sisi kiri bawah), dan **`Rationalization`** (pembenaran batin seperti *"cuma pinjam sebentar"* atau *"orang lain juga melakukan"* di sisi kanan bawah).
+
+Empat pengembangan dan teori penyebab korupsi lain yang kerap muncul di soal TWK:
+
+- ***Fraud Diamond*** *(Wolfe & Hermanson, 2004)*: menambahkan satu elemen keempat dari *Fraud Triangle*, yaitu ***Capability*** (kemampuan/posisi strategis pelaku untuk mengeksekusi kecurangan).
+- ***Fraud Pentagon*** *(Crowe / Jonathan Marks, 2011)*: memuat lima unsur—*Pressure, Opportunity, Rationalization, Competence/Capability,* dan ***Arrogance*** (arogansi/ego merasa kebal aturan).
+- **Teori GONE** *(Jack Bologna)*: ***G**reed* (keserakahan), ***O**pportunity* (kesempatan), ***N**eed* (kebutuhan mendesak), dan ***E**xposure* (lemahnya pengungkapan/sanksi hukum sehingga tidak menimbulkan efek jera).
+- **Teori CDMA** *(Robert Klitgaard)*: dirumuskan dengan persamaan:
+
+$$
+C = M + D - A
+$$
+
+Artinya **Korupsi (*Corruption*)** berbanding lurus dengan **Monopoli kekuasaan (*Monopoly*)** dan **Kewenangan diskresi yang berlebihan (*Discretion*)**, serta berbanding terbalik dengan **Akuntabilitas (*Accountability*)**. Semakin transparan dan akuntabel suatu sistem, semakin kecil peluang korupsinya.
+
+### 5. Strategi Trisula KPK & Instrumen Antikorupsi
+
+KPK menjalankan **3 strategi pemberantasan korupsi** secara terpadu (**Trisula**):
+
+1. **Pendidikan (Edukasi/Kampanye):** Menanamkan nilai integritas sejak dini agar masyarakat dan aparatur ***tidak mau*** korupsi.
+2. **Pencegahan (Preventif):** Memperbaiki tata kelola, digitalisasi layanan (*e-procurement*, *e-budgeting*, perizinan daring), serta pelaporan **LHKPN** agar aparatur ***tidak bisa*** korupsi karena celah peluang ditutup.
+3. **Penindakan (Represif):** Penyelidikan, penyidikan, penuntutan, hingga vonis berat dan pemulihan aset (*asset recovery*) agar pelaku ***takut*** korupsi karena efek jera.
+
+**Istilah Pendukung yang Sering Diujikan:**
+
+- **Kolusi:** Permufakatan atau kerja sama diam-diam melawan hukum antarpenyelenggara negara atau bersama pihak lain yang merugikan negara/publik.
+- **Nepotisme:** Perbuatan penyelenggara negara secara melawan hukum yang mengutamakan kepentingan keluarga atau kroninya di atas kepentingan masyarakat dan negara.
+- **Pungli (Pungutan Liar):** Pengenaan biaya di luar ketentuan resmi yang sah (berbeda dari **PNBP/retribusi resmi** yang diatur undang-undang/Perda dan masuk langsung ke kas negara/daerah).
+- ***Whistleblowing System* (WBS):** Mekanisme pelaporan dugaan pelanggaran/korupsi secara aman dengan jaminan kerahasiaan identitas pelapor (*whistleblower*) dari ancaman balasan.
+- **Nilai Dasar ASN BerAKHLAK** *(SE MenPANRB No. 20 Tahun 2021)*: **Ber**orientasi Pelayanan, **A**kuntabel, **K**ompeten, **H**armonis, **L**oyal, **A**daptif, dan **K**olaboratif *(nilai **Akuntabel** secara khusus memuat panduan perilaku: jujur, bertanggung jawab, cermat, disiplin, berintegritas tinggi, dan tidak menyalahgunakan kewenangan jabatan)*.
+
+### 6. Sejarah Pemberantasan Korupsi di Indonesia
+
+Peraturan Penguasa Militer & Awal Pemberantasan Korupsi
+
+1957 – 1958
+
+Pemerintah pertama kali membentuk regulasi khusus pemberantasan korupsi di masa darurat militer serta menyusul pembentukan **Panitia Retooling Aparatur Negara (PARAN)** untuk menertibkan birokrasi.
+
+TPK, Komisi Empat, dan UU No. 3 Tahun 1971
+
+1967 – 1971
+
+Orde Baru membentuk **Tim Pemberantasan Korupsi (TPK)** (1967) dan **Komisi Empat** (1970, diketuai Wilopo dengan penasihat Bung Hatta). Lahir pula **UU No. 3 Tahun 1971** sebagai undang-undang pemberantasan tipikor komprehensif pertama.
+
+Operasi Tertib (Opstib)
+
+1977
+
+Diluncurkan untuk menindak pungli dan penyalahgunaan wewenang di tubuh aparatur pemerintahan, namun melemah akibat intervensi kekuasaan.
+
+Reformasi Hukum: UU No. 28/1999 & UU Tipikor
+
+1999 – 2001
+
+Pasca-Reformasi disahkan **UU No. 28 Tahun 1999** (penyelenggaraan negara bersih bebas KKN), **UU No. 31 Tahun 1999** tentang Pemberantasan Tipikor, serta perubahannya dalam **UU No. 20 Tahun 2001** (memuat aturan gratifikasi dan perluasan delik).
+
+Lahirnya KPK & Ratifikasi UNCAC
+
+2002 – 2006
+
+Disahkan **UU No. 30 Tahun 2002** yang melahirkan **KPK** (resmi beroperasi akhir 2003). Indonesia juga menandatangani konvensi antikorupsi PBB (**UNCAC** 2003) dan meratifikasinya melalui **UU No. 7 Tahun 2006** *(Hari Antikorupsi Sedunia diperingati setiap **9 Desember**)*.
+
+Revisi UU KPK (UU No. 19 Tahun 2019)
+
+2019
+
+Mengubah beberapa ketentuan kelembagaan KPK, termasuk pembentukan **Dewan Pengawas** serta pengalihan status kepegawaian KPK menjadi Aparatur Sipil Negara (ASN).
+
+## II. 15 Soal Latihan HOTS TWK Integritas
+
+**1.** Ketika menyelesaikan verifikasi laporan belanja perjalanan dinas, Rina menemukan selisih lebih pengembalian uang sebesar Rp250.000 pada kuitansi miliknya sendiri akibat kesalahan hitung bendahara. Tidak ada satu pun auditor maupun atasan yang menyadari kekeliruan itu. Rina tetap langsung melaporkannya dan menyetorkan kembali kelebihan tersebut ke kas kantor. Sikap Rina paling tepat mencerminkan hakikat integritas, yaitu...
+
+- A. Kepatuhan terhadap aturan hanya ketika terdapat ancaman pengawasan langsung dari pimpinan
+- B. Keselarasan antara hati, pikiran, perkataan, dan perbuatan dalam berpegang pada prinsip kebenaran meskipun tanpa pengawasan
+- C. Upaya mencari simpati rekan kerja agar memperoleh promosi jabatan lebih cepat
+- D. Strategi penindakan hukum represif guna menimbulkan efek jera di internal instansi
+- E. Penerapan kolaborasi lintas instansi dalam penyusunan anggaran perjalanan dinas
+
+**2.** Seorang pejabat publik eselon II dengan pendapatan resmi yang cukup besar tetap memilih tinggal di rumah sederhana yang dibeli sesuai kemampuannya, menggunakan kendaraan dinas hanya untuk keperluan kerja, dan menghindari unggahan gaya hidup mewah di media sosial agar tidak memicu kesenjangan maupun dorongan konsumtif yang rawan memancing korupsi. Sikap pejabat tersebut paling menonjolkan salah satu dari 9 nilai integritas KPK, yaitu...
+
+- A. Mandiri
+- B. Peduli
+- C. Kerja keras
+- D. Sederhana
+- E. Adil
+
+**3.** Dalam sebuah rapat panitia verifikasi bantuan sosial, seorang atasan menekan seorang staf muda agar meloloskan data penerima fiktif dari kerabat sang atasan dengan ancaman pemindahan tugas ke daerah terpencil jika menolak. Staf muda tersebut tetap menolak menandatangani berita acara palsu tersebut dan segera melaporkan tekanan itu melalui mekanisme pengaduan resmi. Tindakan staf tersebut merupakan wujud paling kuat dari nilai integritas dimensi sikap, yaitu...
+
+- A. Sederhana
+- B. Mandiri
+- C. Disiplin
+- D. Peduli
+- E. Berani
+
+**4.** Seorang pengusaha telah melengkapi seluruh persyaratan administratif untuk memperpanjang izin operasional gudangnya. Namun, pejabat pemberi izin sengaja menahan berkas selama berminggu-minggu dan menyatakan izin hanya akan ditandatangani apabila pengusaha menyerahkan "biaya tanda tangan" sebesar Rp20.000.000. Karena khawatir usahanya tutup, pengusaha terpaksa menyerahkan uang tersebut lalu segera melaporkan kejadian itu ke penegak hukum. Dalam klasifikasi UU Tipikor, perbuatan pejabat tersebut paling tepat dikategorikan sebagai...
+
+- A. Pemerasan dalam jabatan
+- B. Gratifikasi yang tidak wajib dilaporkan
+- C. Benturan kepentingan dalam pengadaan
+- D. Perbuatan curang kontraktor
+- E. Retribusi resmi pendapatan negara
+
+**5.** Sebelum proses lelang proyek pembangunan gedung dimulai, seorang direktur perusahaan konstruksi menemui ketua panitia pengadaan dan bersepakat memberikan komisi 5% dari nilai proyek apabila perusahaannya dimenangkan sebagai pelaksana. Uang tersebut diserahkan setelah pemenang diumumkan. Berdasarkan analisis perbedaan delik korupsi, kasus ini merupakan...
+
+- A. Pemerasan satu arah karena kontraktor tidak terlibat secara aktif dalam kesepakatan
+- B. Gratifikasi murni tanpa niat memengaruhi keputusan pejabat publik
+- C. Suap-menyuap karena terdapat kesepakatan transaksional (*meeting of minds*), sehingga pemberi dan penerima sama-sama dapat dipidana
+- D. Penggelapan arsip keuangan negara akibat kelalaian administrasi
+- E. Bentuk kerja sama kemitraan publik-swasta yang sah selama gedung selesai tepat waktu
+
+**6.** Seorang pejabat yang berwenang mengatur perizinan tambang menerima kiriman voucer perjalanan dan akomodasi hotel bintang lima senilai Rp15.000.000 dari sebuah perusahaan tambang tanpa adanya kesepakatan sebelumnya. Mengacu pada ketentuan Pasal 12B dan Pasal 12C UU No. 20 Tahun 2001 tentang gratifikasi, pernyataan yang paling tepat adalah...
+
+- A. Pejabat boleh langsung menggunakan voucer tersebut karena diberikan di luar jam kantor tanpa kontrak tertulis
+- B. Voucer hanya wajib dilaporkan jika nilainya melebihi Rp50.000.000 kepada kepala desa setempat
+- C. Jika tidak dilaporkan dan diproses hukum, beban pembuktian bahwa pemberian itu bukan suap sepenuhnya berada pada penuntut umum
+- D. Pejabat wajib melaporkannya ke KPK paling lambat 30 hari kerja; apabila dianggap suap karena nilainya Rp10.000.000 atau lebih, penerima wajib membuktikan bahwa pemberian itu bukan suap
+- E. Voucer tersebut otomatis menjadi hak pribadi sah asalkan dicantumkan dalam surat ucapan terima kasih resmi
+
+**7.** Cermati beberapa situasi pemberian berikut kepada seorang aparatur negara:
+
+(1) Bingkisan produk elektronik mahal dari vendor proyek yang sedang mengikuti tahap evaluasi tender.
+
+(2) Paket liburan luar negeri dari pihak yang perkaranya sedang diperiksa oleh instansi terkait.
+
+(3) Hidangan makan siang sederhana di ruang rapat yang disediakan setara untuk seluruh peserta seminar nasional terbuka.
+
+(4) Parcel hari raya bernilai tinggi dari direktur perusahaan yang izin operasionalnya diawasi langsung oleh pegawai tersebut.
+
+Berdasarkan prinsip pengendalian gratifikasi, pemberian yang **tidak** berpotensi menjadi gratifikasi yang dianggap suap (tidak wajib dilaporkan) ditunjukkan oleh nomor...
+
+- A. (1)
+- B. (3)
+- C. (2)
+- D. (4)
+- E. (1) dan (4)
+
+**8.** Seorang pejabat dinas pendidikan ditugaskan sebagai ketua tim pengawas pengadaan meja dan kursi sekolah untuk 20 sekolah dasar. Tanpa diketahui tim seleksi lain, ia diam-diam menggunakan perusahaan pemasok furnitur yang dimiliki bersama keluarganya untuk ikut menjadi penyedia barang dalam proyek yang berada di bawah pengawasannya sendiri. Perbuatan tersebut secara khusus memenuhi unsur tindak pidana korupsi...
+
+- A. Gratifikasi layanan perbankan
+- B. Perbuatan curang pada pengadaan darurat bencana
+- C. Pemerasan terhadap rekanan usaha
+- D. Penggelapan dokumen rahasia negara
+- E. Benturan kepentingan dalam pengadaan (Pasal 12 huruf i)
+
+**9.** Seorang bendahara sebuah satuan kerja memalsukan angka pada kuitansi pembelian bahan habis pakai dan memindahkan uang kas dinas yang dipercayakan kepadanya ke rekening pribadi untuk membayar cicilan kendaraan pribadinya. Perbuatan tersebut paling tepat diklasifikasikan ke dalam kelompok tindak pidana korupsi...
+
+- A. Penggelapan dalam jabatan
+- B. Benturan kepentingan dalam pengadaan
+- C. Pemerasan terhadap bawahan
+- D. Suap-menyuap lintas sektor
+- E. Pungutan liar perizinan publik
+
+**10.** Seorang kontraktor pemenang tender perbaikan jembatan dengan sengaja mengurangi komposisi semen dan menggunakan besi berdiameter lebih kecil dari spesifikasi yang disepakati dalam kontrak kerja, sehingga berisiko membahayakan keselamatan pengguna jalan, semata-mata untuk memperbesar margin keuntungan pribadi. Berdasarkan UU Tipikor, tindakan ini merupakan contoh dari kelompok...
+
+- A. Gratifikasi pasca-proyek
+- B. Pemerasan struktural
+- C. Perbuatan curang
+- D. Penggelapan arsip
+- E. Nepotisme administratif
+
+**11.** Dalam penanganan perkara dugaan korupsi pengadaan barang dan jasa oleh aparat penegak hukum, terdakwa didakwa menggunakan Pasal 2 ayat (1) UU Tipikor tentang perbuatan melawan hukum yang merugikan keuangan negara. Sesuai dengan **Putusan Mahkamah Konstitusi No. 25/PUU-XIV/2016**, syarat unsur kerugian negara dalam pasal tersebut adalah...
+
+- A. Cukup berdasarkan perkiraan lisan tanpa perlu penghitungan lembaga audit yang berwenang
+- B. Masih mencakup setiap potensi kerugian yang belum terjadi di masa depan
+- C. Hanya berlaku apabila pelaku menjabat sebagai pejabat politik tingkat nasional
+- D. Harus berupa kerugian negara yang nyata dan pasti (*actual loss*), bukan lagi sekadar potensi kerugian
+- E. Dihapuskan sepenuhnya sehingga kerugian negara tidak lagi dapat dipidana
+
+**12.** Seorang staf keuangan yang terlilit utang pengobatan keluarga menyadari bahwa sistem persetujuan kas kecil di kantornya tidak pernah diaudit selama dua tahun terakhir. Sebelum memutuskan mengambil uang tersebut, ia meyakinkan dirinya sendiri dengan berpikir, *"Saya hanya meminjam sementara, lagipula gaji saya tidak sebanding dengan beban kerja di sini dan rekan lain juga melakukannya."* Dalam teori ***Fraud Triangle*** Donald Cressey, kalimat pembenaran diri tersebut merepresentasikan elemen...
+
+- A. *Opportunity* (kesempatan)
+- B. *Rationalization* (rasionalisasi)
+- C. *Pressure* (tekanan)
+- D. *Exposure* (pengungkapan)
+- E. *Accountability* (akuntabilitas)
+
+**13.** Di sebuah kantor layanan perizinan, seluruh kewenangan verifikasi, penetapan tarif, dan penerbitan surat hanya dikuasai oleh satu pejabat tanpa standar waktu layanan yang terbuka serta tanpa saluran pengaduan masyarakat. Merujuk pada teori penyebab korupsi **Robert Klitgaard** ($C = M + D - A$), langkah struktural paling tepat untuk menekan tingkat korupsi di kantor tersebut adalah...
+
+- A. Memecah monopoli wewenang, membatasi ruang diskresi melalui SOP digital terbuka, serta meningkatkan akuntabilitas pengawasan
+- B. Menambah kewenangan diskresi pejabat tersebut agar keputusan dapat diambil lebih cepat tanpa prosedur
+- C. Menutup akses informasi publik supaya tidak ada pihak luar yang mengganggu proses perizinan
+- D. Menghapus sistem audit internal untuk menghemat biaya operasional kantor
+- E. Menyatukan seluruh proses pengawasan langsung ke tangan pejabat pemberi izin yang sama
+
+**14.** Pemerintah meluncurkan sistem pengadaan barang dan jasa berbasis elektronik (*e-procurement*) terintegrasi serta portal layanan publik daring yang memangkas pertemuan tatap muka antara petugas dan pemohon, sehingga seluruh tahapan proses dapat dilacak secara terbuka. Dalam kerangka **Trisula Pemberantasan Korupsi KPK**, langkah ini termasuk ke dalam strategi...
+
+- A. Penindakan (*represif*), karena langsung menjatuhkan hukuman penjara bagi koruptor
+- B. Pendidikan (*edukatif*), karena khusus menyasar perubahan kurikulum sekolah dasar
+- C. Pencabutan hak politik, karena melarang pejabat mengikuti pemilihan umum
+- D. Pengambilalihan kewenangan, karena menghapus fungsi seluruh instansi daerah
+- E. Pencegahan (*preventif*), karena memperbaiki sistem untuk menutup celah dan membuat orang *tidak bisa* korupsi
+
+**15.** Saat memeriksa berkas pengadaan perangkat keras di unit kerjanya, Bagus menemukan indikasi kuat adanya penggelembungan harga (*mark-up*) yang melibatkan pimpinan unitnya sendiri. Mengacu pada nilai dasar ASN **BerAKHLAK** (khususnya **Akuntabel**) dan etika integritas organisasi, tindakan paling tepat yang seharusnya diambil Bagus adalah...
+
+- A. Memilih diam dan menandatangani berkas agar hubungan kerja dengan atasan tetap harmonis
+- B. Menyebarkan foto dokumen mentah beserta nama pejabatnya ke media sosial agar viral terlebih dahulu
+- C. Mendokumentasikan bukti faktual secara aman dan melaporkannya melalui saluran *Whistleblowing System* (WBS) resmi atau aparat pengawas internal/KPK
+- D. Meminta bagian komisi dari atasan sebagai syarat untuk tidak membocorkan temuan tersebut
+- E. Memusnahkan dokumen bermasalah agar instansi terhindar dari pemeriksaan auditor eksternal
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **B** | 6 | **D** | 11 | **D** |
+| 2 | **D** | 7 | **B** | 12 | **B** |
+| 3 | **E** | 8 | **E** | 13 | **A** |
+| 4 | **A** | 9 | **A** | 14 | **E** |
+| 5 | **C** | 10 | **C** | 15 | **C** |
+
+1. **Jawaban: B.** Hakikat integritas (Latin: *integer* = utuh) adalah kesatuan antara hati, pikiran, perkataan, dan tindakan yang tetap memegang kejujuran dan moral **bahkan ketika tidak diawasi**. Kepatuhan yang hanya muncul karena diawasi (opsi A) belum mencerminkan integritas.
+2. **Jawaban: D.** Menghindari perilaku konsumtif, hidup bersahaja sesuai kebutuhan, dan tidak memamerkan kemewahan merupakan wujud nilai **Sederhana** dalam kelompok etos kerja 9 Nilai Integritas KPK—sekaligus langkah dini memutus pemicu dorongan korupsi akibat gaya hidup berlebihan.
+3. **Jawaban: E.** Keteguhan menolak tekanan atasan yang menyuruh memalsukan dokumen dan keberanian melaporkan penyimpangan meski menghadapi ancaman mutasi secara khusus mencerminkan nilai **Berani** dalam dimensi sikap.
+4. **Jawaban: A.** Pembeda utama **pemerasan** dari suap adalah adanya **paksaan** dari pihak pemegang kekuasaan (pejabat menahan layanan sah agar korban membayar). Korban yang terpaksa membayar lalu melapor tidak disamakan kedudukannya dengan pelaku aktif penyuapan.
+5. **Jawaban: C.** **Suap-menyuap** bersifat transaksional: ada pertemuan kehendak (*meeting of minds*) dan kesepakatan imbalan untuk memengaruhi keputusan jabatan. Oleh karena itu, baik pemberi suap maupun penerima suap sama-sama dikenai sanksi pidana.
+6. **Jawaban: D.** Sesuai **Pasal 12B dan 12C UU No. 20 Tahun 2001**, penerima gratifikasi yang berhubungan dengan jabatan wajib melapor ke **KPK paling lambat 30 hari kerja**. Untuk nilai **Rp10.000.000 atau lebih**, berlaku **pembuktian terbalik**: penerima harus membuktikan bahwa pemberian tersebut bukan suap.
+7. **Jawaban: B.** Hidangan jamuan rapat/seminar resmi yang berlaku **setara untuk seluruh peserta** dalam forum terbuka tidak mengandung kepentingan pribadi tersembunyi sehingga dikecualikan dari wajib lapor. Sebaliknya, nomor (1), (2), dan (4) memiliki konflik kepentingan langsung dengan tugas dan wewenang jabatan.
+8. **Jawaban: E.** **Pasal 12 huruf i UU Tipikor** secara tegas melarang pegawai negeri atau penyelenggara negara ikut serta secara langsung maupun tidak langsung (termasuk lewat perusahaan keluarga) dalam proyek pengadaan, pemborongan, atau persewaan yang ditugaskan untuk **ia urus atau awasi**.
+9. **Jawaban: A.** Bendahara memalsukan pembukuan dan mengambil uang kas dinas yang berada dalam penguasaan jabatannya untuk kepentingan pribadi—ini merupakan ciri klasik **penggelapan dalam jabatan** (Pasal 8 dan 9 UU Tipikor).
+10. **Jawaban: C.** Mengurangi mutu material dan spesifikasi teknis konstruksi (semen, besi) di bawah standar kontrak sehingga merugikan negara dan membahayakan keselamatan umum diklasifikasikan sebagai **perbuatan curang** (Pasal 7 UU Tipikor).
+11. **Jawaban: D.** Melalui **Putusan MK No. 25/PUU-XIV/2016**, kata *"dapat"* pada Pasal 2 ayat (1) dan Pasal 3 UU Tipikor dihapus. Akibatnya, delik kerugian keuangan negara berubah menjadi delik materiil yang menuntut adanya **kerugian nyata dan pasti (*actual loss*)**.
+12. **Jawaban: B.** Dalam diagram *Fraud Triangle* Donald Cressey: utang pengobatan keluarga adalah ***Pressure*** (tekanan), lemahnya audit selama dua tahun adalah ***Opportunity*** (kesempatan), sedangkan pemikiran membenarkan diri sendiri (*"pinjam sementara, orang lain juga melakukan"*) adalah ***Rationalization*** (rasionalisasi).
+13. **Jawaban: A.** Persamaan Robert Klitgaard ($C = M + D - A$) menegaskan bahwa korupsi menurun bila **monopoli ($M$)** dipecah, **diskresi ($D$)** diperketat dengan aturan/SOP transparan yang jelas, dan **akuntabilitas ($A$)** pengawasan publik ditingkatkan.
+14. **Jawaban: E.** Dalam konsep **Trisula KPK**, digitalisasi layanan (*e-procurement*, portal daring) termasuk strategi **Pencegahan (Preventif)** karena memperbaiki sistem agar menutup peluang sehingga aparatur *tidak bisa* melakukan korupsi. Pendidikan (B) membuat orang *tidak mau*, sedangkan Penindakan (A) membuat orang *takut*.
+15. **Jawaban: C.** Pelaporan melalui **Whistleblowing System (WBS)** resmi disertai bukti faktual mencerminkan integritas, keberanian bertanggung jawab, dan perlindungan kerahasiaan data negara—jauh lebih tepat dibanding diam (A), memviralkan dokumen mentah tanpa verifikasi (B), apalagi ikut berkolusi (D) atau merusak bukti (E).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

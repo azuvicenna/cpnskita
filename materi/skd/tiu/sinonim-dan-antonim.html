@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinonim &amp; Antonim — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Sinonim &amp; Antonim</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Verbal · Kosakata
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Sinonim &amp; Antonim
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar, jenis antonim, trik cepat menjawab tanpa hafalan mati, tabel awalan serapan, bank kosakata penting, serta 15 soal latihan dan pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+> **Catatan Kisi-Kisi:** Pada format Kemampuan Verbal SKD CPNS terbaru, fokus utama soalnya bergeser ke **Analogi**, **Silogisme**, dan **Analitis** (sinonim dan antonim sudah tidak menjadi subtes tersendiri). Meski demikian, materi ini tetap penting untuk memperkaya kosakata pada soal analogi serta masih sering muncul di berbagai *try out* dan tes potensi akademik (TPA).
+
+## 1. Konsep Dasar Sinonim dan Antonim
+
+- **Sinonim (persamaan kata):** dua kata atau lebih yang memiliki makna **sama atau hampir sama** dan dapat saling menggantikan dalam konteks tertentu.
+- **Antonim (lawan kata):** dua kata yang memiliki makna **berlawanan**.
+- **Syarat wajib (berlaku untuk keduanya):** **kelas kata** jawaban harus sama dengan kata soal (kata benda dijawab kata benda, kata sifat dijawab kata sifat, kata kerja dijawab kata kerja).
+
+### Jenis-Jenis Antonim
+
+| **Jenis** | **Ciri Utama** | **Contoh** |
+| --- | --- | --- |
+| **Mutlak (Biner)** | Tidak ada tingkatan di antara keduanya; menyangkal satu berarti mengiakan yang lain | hidup ↔ mati · pria ↔ wanita · benar ↔ salah |
+| **Bertingkat (Gradual)** | Memiliki spektrum atau tingkatan di tengah | panas ↔ dingin · besar ↔ kecil · kaya ↔ miskin |
+| **Relasional** | Saling melengkapi peran atau hubungan dua pihak | penjual ↔ pembeli · guru ↔ murid · atasan ↔ bawahan |
+| **Arah / Kutub** | Berlawanan arah, posisi, atau fase | prolog ↔ epilog · naik ↔ turun · datang ↔ pergi |
+
+## 2. Trik Cepat Menjawab Soal Tanpa Hafalan Mati
+
+1. **Bedah imbuhan & kelas kata:**
+   - Awalan `pe-/ke-...-an/-asi/-itas` umumnya **kata benda (nomina)**. Contoh: `validasi` = *pengesahan* (bukan *sah*).
+   - Awalan `me-/ber-/di-` umumnya **kata kerja (verba)**.
+   - Kata sifat (**adjektiva**) tidak boleh dijawab kata benda atau kata kerja.
+2. **Uji dengan konteks kalimat:** masukkan kata soal ke dalam kalimat sederhana, lalu ganti dengan tiap opsi satu per satu untuk melihat mana yang paling alami dan tepat.
+3. **Kenali pola 3–4 opsi sama makna (trik eliminasi):**
+   - Pada soal **antonim**, jika 3 atau 4 opsi memiliki arti yang **sama dengan kata soal**, semuanya adalah jebakan sinonim — pilih opsi yang **berbeda sendiri**.
+   - Pada soal **sinonim**, hati-hati dengan jebakan **bentuk kata yang mirip bunyinya** (contoh: `referensi` bukan `preferensi`, `efektif` bukan `efisien`).
+4. **Bedah akar kata / awalan serapan:** banyak kata soal berasal dari serapan Yunani, Latin, Sanskerta, atau Arab (lihat tabel bagian 3).
+
+## 3. Tabel Awalan & Akar Kata Serapan
+
+| **Awalan** | **Arti Dasar** | **Contoh Kata** |
+| --- | --- | --- |
+| **`a-` / `an-`** | tidak, tanpa | `anomali` (tidak normal), `anonim` (tanpa nama) |
+| **`anti-`** | melawan, berlawanan | `antipati` (perasaan tidak suka/menolak) |
+| **`de-` / `dis-`** | penurunan, pengurangan, pemisahan | `deflasi` (penurunan harga), `disparitas` (perbedaan/jarak) |
+| **`eks-` / `ekso-`** | keluar, luar, bekas | `ekspansi` (perluasan keluar), `eksplisit` (terbuka jelas) |
+| **`in-` / `im-`** | ke dalam, atau tidak | `infiltrasi` (penyusupan masuk), `implisit` (tersirat di dalam) |
+| **`hetero-`** | berbeda, beragam | `heterogen` (terdiri atas berbagai unsur) |
+| **`homo-`** | sama, sejenis | `homogen` (terdiri atas unsur sejenis) |
+| **`hiper-`** | berlebihan, melampaui | `hiperaktif`, `hiperinflasi` |
+| **`hipo-`** | kurang, di bawah | `hipotesis` (dugaan awal/dasar), `hipotermia` |
+| **`kontra-`** | menentang, berlawanan | `kontradiksi` (pertentangan) |
+| **`makro-` / `mikro-`** | besar / kecil | `makroekonomi` / `mikroorganisme` |
+| **`mono-`** | satu, tunggal | `monoton` (berulang sama, tidak bervariasi) |
+| **`poli-` / `multi-`** | banyak | `multikultural` (banyak budaya) |
+| **`pro-`** | mendukung, maju, depan | `progresif` (maju), `prolog` (pembuka) |
+| **`re-`** | kembali, ulang | `regresif` (mundur kembali), `regenerasi` (pembaruan) |
+
+## 4. Bank Hafalan Kosakata Langganan Tes
+
+### A. Daftar Sinonim Penting
+
+| **Kata** | **Sinonim (Padanan KBBI)** | **Kata** | **Sinonim (Padanan KBBI)** |
+| --- | --- | --- | --- |
+| **`Abrasi`** | pengikisan | **`Fluktuasi`** | naik turun, gejolak |
+| **`Absah`** | sah, resmi | **`Friksi`** | pergeseran, perselisihan |
+| **`Afeksi`** | kasih sayang | **`Galat`** | kekeliruan, kesalahan |
+| **`Ambigu`** | bermakna ganda, taksa | **`Hegemoni`** | dominasi, pengaruh kepemimpinan |
+| **`Anomali`** | penyimpangan | **`Infiltrasi`** | penyusupan |
+| **`Artifisial`** | buatan, tiruan | **`Intervensi`** | campur tangan |
+| **`Autentik`** | asli, tulen | **`Kredibel`** | dapat dipercaya, andal |
+| **`Baku`** | standar, pokok | **`Krusial`** | genting, sangat penting |
+| **`Definitif`** | pasti, final | **`Laten`** | tersembunyi, terpendam |
+| **`Disparitas`** | perbedaan, kesenjangan | **`Mangkus`** | efektif, berhasil guna |
+| **`Egaliter`** | sama, sederajat | **`Sangkil`** | efisien, berdaya guna |
+| **`Ekuivalen`** | setara, sebanding | **`Mitigasi`** | pengurangan risiko/dampak |
+| **`Elaborasi`** | uraian rinci, penggarapan cermat | **`Nisbi`** | relatif |
+| **`Eradikasi`** | pemberantasan, pemusnahan | **`Parsial`** | sebagian |
+| **`Esensi`** | inti, hakikat | **`Prominen`** | terkemuka, menonjol |
+| **`Fiktif`** | khayalan, rekaan | **`Stagnan`** | macet, tidak berkembang |
+
+### B. Daftar Antonim Penting (Sering Jadi Jebakan)
+
+| **Kata** | **Antonim (Lawan Kata)** | **Kata** | **Antonim (Lawan Kata)** |
+| --- | --- | --- | --- |
+| **`Abadi`** | fana, sementara | **`Inflasi`** | deflasi |
+| **`Abstrak`** | konkret, nyata | **`Insidental`** | rutin, tetap |
+| **`Aktual`** | usang, basi, kedaluwarsa | **`Kolektif`** | individual |
+| **`Amatir`** | profesional | **`Konstan`** | fluktuatif, berubah-ubah |
+| **`Antipati`** | simpati | **`Nisbi`** *(relatif)* | mutlak, absolut |
+| **`Defisit`** | surplus | **`Nomaden`** *(berpindah)* | menetap, sedenter |
+| **`Dekadensi`** *(kemerosotan)* | kemajuan | **`Optimistis`** | pesimistis |
+| **`Eksplisit`** *(tersurat)* | implisit *(tersirat)* | **`Parsial`** *(sebagian)* | menyeluruh, komprehensif |
+| **`Ekspansi`** | kontraksi, penyusutan | **`Progresif`** | regresif |
+| **`Epilog`** *(penutup)* | prolog *(pembuka)* | **`Skeptis`** *(ragu-ragu)* | yakin, percaya |
+| **`Fleksibel`** | kaku, rigid | **`Sporadis`** *(jarang)* | rutin, sering, teratur |
+| **`Heterogen`** | homogen | **`Stagnan`** *(macet)* | berkembang, dinamis |
+
+## 5. Contoh Soal & Pembahasan
+
+**1. Sinonim (Waspada Jebakan Arti Kebalikan)**
+
+`TENTATIF` = ...
+
+A. Pasti · B. Mutlak · C. Tetap · D. Belum pasti · E. Permanen
+
+- **Jawab: D (Belum pasti).** Opsi A, B, C, dan E justru merupakan lawan kata dari `tentatif` (bersifat sementara/masih dapat berubah).
+
+**2. Antonim (Eliminasi Opsi Sinonim)**
+
+`KONSERVATIF` ↔ ...
+
+A. Kolot · B. Kuno · C. Progresif · D. Tradisional · E. Lama
+
+- **Jawab: C (Progresif).** `Konservatif` berarti kolot atau mempertahankan kebiasaan lama. Opsi A, B, D, dan E semuanya sinonimnya, sehingga lawan katanya adalah **progresif** (ke arah kemajuan).
+
+**3. Sinonim (Kesesuaian Kelas Kata)**
+
+`AKSELERASI` = ...
+
+A. Cepat · B. Mempercepat · C. Kecepatan · D. Percepatan · E. Melaju
+
+- **Jawab: D (Percepatan).** Perhatikan imbuhan dan kelas katanya: `akselerasi` adalah **kata benda** proses, sehingga padanannya juga kata benda proses (**percepatan**), bukan kata sifat (`cepat`) atau kata kerja (`mempercepat`).
+
+## 6. Latihan Soal (15 Soal)
+
+*(Target waktu: 7–10 menit. Tanda `=` berarti sinonim; tanda `↔` berarti antonim.)*
+
+### Bagian A — Sinonim (Persamaan Kata)
+
+**1.** `AUTENTIK` = ...
+
+- A. Tiruan
+- B. Modern
+- C. Asli
+- D. Sementara
+- E. Umum
+
+**2.** `GALAT` = ...
+
+- A. Kekeliruan
+- B. Keberanian
+- C. Ketepatan
+- D. Kebenaran
+- E. Kelancaran
+
+**3.** `INTERVENSI` = ...
+
+- A. Pengamatan
+- B. Penolakan
+- C. Pemisahan
+- D. Persetujuan
+- E. Campur tangan
+
+**4.** `ELABORASI` = ...
+
+- A. Penyederhanaan
+- B. Pengurangan
+- C. Pembatalan
+- D. Uraian rinci
+- E. Ringkasan singkat
+
+**5.** `DISPARITAS` = ...
+
+- A. Kesamaan
+- B. Kesenjangan
+- C. Keseimbangan
+- D. Kepastian
+- E. Keteraturan
+
+**6.** `KONSENSUS` = ...
+
+- A. Perdebatan
+- B. Paksaan
+- C. Mufakat
+- D. Rancangan
+- E. Usulan
+
+**7.** `SANGKIL` = ...
+
+- A. Manjur
+- B. Berdaya guna
+- C. Berhasil guna
+- D. Berulang-ulang
+- E. Beragam
+
+**8.** `TAKSA` = ...
+
+- A. Pasti
+- B. Tegas
+- C. Tunggal
+- D. Ambigu
+- E. Jelas
+
+### Bagian B — Antonim (Lawan Kata)
+
+**9.** `ABADI` ↔ ...
+
+- A. Kekal
+- B. Langgeng
+- C. Fana
+- D. Lestari
+- E. Baka
+
+**10.** `DEFISIT` ↔ ...
+
+- A. Kurang
+- B. Utang
+- C. Rugi
+- D. Surplus
+- E. Pajak
+
+**11.** `EKSPANSI` ↔ ...
+
+- A. Perluasan
+- B. Penyusutan
+- C. Penyebaran
+- D. Penambahan
+- E. Perkembangan
+
+**12.** `SPORADIS` ↔ ...
+
+- A. Jarang
+- B. Kadang-kadang
+- C. Tidak tentu
+- D. Sekali-sekali
+- E. Rutin
+
+**13.** `EKSPLISIT` ↔ ...
+
+- A. Implisit
+- B. Gamblang
+- C. Tegas
+- D. Terang
+- E. Jelas
+
+**14.** `NISBI` ↔ ...
+
+- A. Relatif
+- B. Bergantung
+- C. Sementara
+- D. Berubah-ubah
+- E. Mutlak
+
+**15.** `KONKAF` ↔ ...
+
+- A. Konveks
+- B. Cekung
+- C. Datar
+- D. Lurus
+- E. Miring
+
+## 7. Kunci & Pembahasan
+
+<details>
+<summary>Lihat Kunci &amp; Pembahasan Lengkap (Soal 1–15)</summary>
+
+1. **C (Asli)** — Menurut KBBI, `autentik` berarti dapat dipercaya, asli, tulen, atau sah. *(Catatan ejaan baku KBBI: `autentik`, bukan `otentik`.)* Opsi A (`tiruan`) adalah lawan katanya.
+2. **A (Kekeliruan)** — `Galat` berarti kekeliruan, kesalahan, atau cacat. Opsi C (`ketepatan`) dan D (`kebenaran`) merupakan lawan maknanya.
+3. **E (Campur tangan)** — `Intervensi` adalah campur tangan (misalnya dalam perselisihan antara dua pihak atau urusan pihak lain).
+4. **D (Uraian rinci)** — `Elaborasi` berarti penggarapan secara tekun dan cermat atau penjelasan/uraian mendalam dan rinci. Opsi A (`penyederhanaan`) dan E (`ringkasan singkat`) berlawanan arah maknanya.
+5. **B (Kesenjangan)** — `Disparitas` berarti perbedaan atau jarak. Padanan kata benda terdekatnya adalah **kesenjangan**. Opsi A (`kesamaan`) dan C (`keseimbangan`) adalah lawan katanya.
+6. **C (Mufakat)** — `Konsensus` adalah kesepakatan bersama atau permufakatan. Opsi D (`rancangan`) dan E (`usulan`) belum disepakati; opsi A (`perdebatan`) adalah lawan situasinya.
+7. **B (Berdaya guna)** — Hafalkan pasangan klasik KBBI: **`sangkil`** = *berdaya guna (efisien)* dan **`mangkus`** = *berhasil guna (efektif)*. Opsi A (`manjur`) dan C (`berhasil guna`) merupakan jebakan sinonim untuk `mangkus`.
+8. **D (Ambigu)** — `Taksa` berarti mempunyai makna lebih dari satu (bermakna ganda), kabur, atau **ambigu**. Opsi A, B, dan E berlawanan makna; opsi C (`tunggal`) bertentangan dengan makna ganda.
+9. **C (Fana)** — `Abadi` berarti kekal atau selamanya. Opsi A (`kekal`), B (`langgeng`), D (`lestari`), dan E (`baka`) semuanya sinonim `abadi`. Lawan katanya adalah **fana** (dapat rusak, hilang, tidak kekal).
+10. **D (Surplus)** — `Defisit` adalah kekurangan (misalnya pengeluaran melebihi pemasukan). Lawan katanya adalah **surplus** (kelebihan jumlah).
+11. **B (Penyusutan)** — `Ekspansi` berarti perluasan. Opsi A, C, D, dan E semuanya mengarah pada bertambah atau meluas; lawan katanya adalah **penyusutan** (kontraksi).
+12. **E (Rutin)** — Jebakan klasik: banyak yang mengira `sporadis` berarti sering, padahal artinya *jarang, kadang-kadang, atau tidak menentu* (opsi A, B, C, dan D adalah sinonimnya). Lawan katanya adalah **rutin**.
+13. **A (Implisit)** — `Eksplisit` berarti gamblang, tegas, dan tersurat. Opsi B, C, D, dan E semuanya sinonimnya; lawan katanya adalah **implisit** (tersirat).
+14. **E (Mutlak)** — `Nisbi` berarti relatif atau tidak mutlak (nilainya bergantung pada pembanding). Opsi A, B, C, dan D mendukung sifat relatif; lawan katanya adalah **mutlak** (absolut).
+15. **A (Konveks)** — `Konkaf` berarti cekung ke dalam *(ingat asosiasi `cave` = gua)*. Opsi B (`cekung`) adalah sinonim jebakan. Lawan katanya adalah **konveks** (cembung ke luar).
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

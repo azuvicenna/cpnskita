@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jabatan Pejabat Negara — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Jabatan Pejabat Negara</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Pilar Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Jabatan Pejabat Negara
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Pengertian dan perbedaan Pejabat Negara vs ASN, kedudukan lembaga negara pasca-amandemen UUD 1945, evolusi regulasi, matriks wewenang, serta 15 soal latihan HOTS beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Jabatan Pejabat Negara
+
+### 1. Pengertian & Perbedaan Pejabat Negara vs ASN
+
+**Pejabat Negara** adalah pejabat yang lingkungan kerjanya berada pada lembaga negara yang menjadi alat kelengkapan negara beserta perwakilan luar negeri dan kepala daerah, yang umumnya diisi melalui mekanisme politik (pemilu/pilkada atau persetujuan parlemen) atau pengangkatan konstitusional mandiri dengan masa jabatan terbatas.
+
+Dalam sistem hukum kepegawaian Indonesia (**UU No. 5 Tahun 2014 Pasal 122** yang diperbarui kerangkanya melalui **UU No. 20 Tahun 2023 tentang ASN**), terdapat garis pemisah tegas antara **Pejabat Negara** dan **Pegawai ASN**:
+
+| **Pembeda** | **Pejabat Negara** | **Pegawai ASN (PNS & PPPK)** |
+| --- | --- | --- |
+| **Jenis Jabatan** | Jabatan politik / konstitusional (eksekutif, legislatif, yudikatif, eksaminatif, kepala daerah, dubes) | Jabatan **Manajerial** (JPT Utama, Madya, Pratama, Administrator, Pengawas) dan **Nonmanajerial** (Fungsional & Pelaksana) |
+| **Mekanisme Pengisian** | Pemilu/Pilkada, hak prerogatif presiden, atau seleksi konstitusional dengan persetujuan DPR | Seleksi berbasis **sistem merit** (kompetensi, kualifikasi, kinerja) |
+| **Masa Jabatan** | Periodik (umumnya 5 tahun) atau batas khusus UU (misal hakim MK/MA) | Karier hingga batas usia pensiun (PNS) atau sesuai perjanjian kerja (PPPK) |
+| **Netralitas Politik** | Sebagian berasal dari jalur partai politik (Presiden, Menteri, DPR, Kepala Daerah), kecuali lembaga mandiri/yudikatif | **Wajib netral** dan bebas dari pengaruh/intervensi seluruh golongan dan parpol |
+| **Contoh yang Sering Tertukar** | Presiden, Menteri, Dubes, Hakim Agung (bukan *ad hoc*), Hakim MK, BPK, KY, Gubernur/Bupati/Wali Kota | **Sekjen/Sesmen, Sekda, Dirjen, Camat, Lurah** *(semuanya ASN, bukan Pejabat Negara)* |
+
+> **Jebakan klasik ujian:** Dalam rincian hukum kepegawaian, **hakim *ad hoc*** (misalnya hakim *ad hoc* Tipikor atau PHI) **dikecualikan** dari daftar Pejabat Negara sebagaimana hakim karier. Selain itu, **Pejabat Pembina Kepegawaian (PPK)**—pejabat berwenang menetapkan pengangkatan/pemberhentian ASN seperti Menteri atau Kepala Daerah—berbeda dari **Pejabat yang Berwenang (PyB)** yang menjalankan fungsi administratif manajerial kepegawaian (seperti Sekjen atau Sekda).
+
+### 2. Kedudukan Lembaga & Pejabat Negara Pasca-Amandemen UUD 1945
+
+Sebelum amandemen UUD 1945, **MPR** berkedudukan sebagai *lembaga tertinggi negara*. Pasca-amandemen 1999–2002, **tidak ada lagi lembaga tertinggi negara**—seluruh lembaga konstitusional berada langsung di bawah UUD 1945 secara **setara** dengan mekanisme saling mengawasi dan mengimbangi (*checks and balances*).
+
+Pada bagan berikut, tampak empat rumpun kekuasaan utama yang berdiri sejajar di bawah **`UUD 1945`**: legislatif (**`MPR`**, **`DPR`**, **`DPD`**), eksaminatif (**`BPK`**), eksekutif (**`Presiden`** dan **`Wakil Presiden`**), serta kekuasaan kehakiman (**`MA`**, **`MK`**, dan **`KY`**). **Catatan koreksi penting untuk ujian:** garis pemisah di dalam kotak kiri dan kotak kanan **bukan** menandakan hubungan atasan–bawahan—**`MK`** dan **`KY`** adalah lembaga mandiri yang kedudukannya sejajar dengan **`MA`**, dan **`DPR`** maupun **`DPD`** menjalankan kewenangan konstitusionalnya masing-masing secara mandiri di luar sidang gabungan **`MPR`**.
+
+### 3. Evolusi Regulasi Jabatan & Kelembagaan Negara
+
+Era Pra-Amandemen: MPR Lembaga Tertinggi
+
+1945 – 1998
+
+MPR membawahi Presiden, DPR, BPK, DPA, dan MA; MPR memilih Presiden–Wapres serta menetapkan GBHN. Tidak ada batas tegas jumlah periode masa jabatan Presiden.
+
+Empat Kali Amandemen UUD 1945
+
+1999 – 2002
+
+Menghapus status lembaga tertinggi MPR dan menghapus **DPA** (diganti dewan pertimbangan presiden berdasarkan UU), membatasi Presiden maksimal 2 periode, menerapkan Pilpres langsung, serta melahirkan 3 lembaga baru: **DPD**, **MK**, dan **KY**.
+
+UU Organik Lembaga Yudikatif & BPK
+
+2003 – 2009
+
+Mengatur rincian pengisian serta masa jabatan pejabat negara: **UU No. 24 Tahun 2003** (MK), **UU No. 22 Tahun 2004** (KY), **UU No. 15 Tahun 2006** (BPK), dan **UU No. 3 Tahun 2009** (perubahan kedua UU MA).
+
+UU No. 5 Tahun 2014 tentang ASN
+
+2014
+
+Menetapkan kodifikasi tegas daftar Pejabat Negara (Pasal 122) untuk memisahkannya dari profesi Pegawai ASN (PNS dan PPPK) serta membentuk KASN.
+
+Perubahan Masa Jabatan Hakim MK & Pimpinan KPK
+
+2020 – 2022
+
+**UU No. 7 Tahun 2020** menghapus periodisasi 5 tahunan hakim MK menjadi paling lama **15 tahun** atau sampai usia pensiun **70 tahun**. Pada 2022, **Putusan MK No. 112/PUU-XX/2022** mengubah masa jabatan Pimpinan KPK dari 4 tahun menjadi **5 tahun**.
+
+UU ASN Baru, Kursi Parlemen, & Kementerian Negara
+
+2023 – 2024
+
+**UU No. 7 Tahun 2023** (penetapan Perppu Pemilu) menyesuaikan kursi pasca-pemekaran 38 provinsi (**DPR 580 kursi, DPD 152 kursi**); **UU No. 20 Tahun 2023** memperbarui UU ASN (menghapus KASN); dan **UU No. 61 Tahun 2024** menghapus batas maksimal **34 kementerian** dalam UU No. 39 Tahun 2008.
+
+### 4. Profil Lengkap Jabatan & Lembaga Negara (UUD 1945 & UU Terkait)
+
+| **Lembaga / Jabatan** | **Dasar UUD 1945** | **Jumlah & Masa Jabatan** | **Wewenang Utama & Catatan Ujian** |
+| --- | --- | --- | --- |
+| **Presiden & Wapres** | Pasal 4–17 | 1 pasangan; **5 tahun** (maksimal **2 periode**) | Dipilih langsung rakyat. Syarat menang putaran I (Ps. 6A ayat 3): **lebih dari 50%** suara sah nasional + minimal **20%** suara di **lebih dari setengah jumlah provinsi** (dengan 38 provinsi = minimal **20 provinsi**). Syarat usia UU Pemilu (pasca Putusan MK No. 90/PUU-XXI/2023): min. 40 tahun atau pernah/sedang menduduki jabatan yang dipilih lewat pemilu termasuk pilkada |
+| **Menteri & Setingkat Menteri** | Pasal 17 | Disesuaikan kebutuhan Presiden *(batas maks. 34 dihapus UU No. 61/2024)* | Membantu Presiden; diangkat dan diberhentikan oleh Presiden (**hak prerogatif penuh**, tanpa persetujuan DPR). Contoh pejabat setingkat menteri: Jaksa Agung, Panglima TNI, Kapolri |
+| **MPR** | Pasal 2–3 | Anggota DPR + DPD (**732 orang**); **5 tahun** | Mengubah & menetapkan UUD, melantik Presiden/Wapres, serta memberhentikan Presiden/Wapres sesuai UUD. Bersidang minimal 1 kali dalam 5 tahun |
+| **DPR** | Pasal 19–22B | **580 kursi** *(UU 7/2023)*; **5 tahun** | Fungsi: **Legislasi, Anggaran, Pengawasan**. Hak lembaga: **Interpelasi, Angket, Menyatakan Pendapat**. Hak anggota: bertanya, usul/pendapat, **imunitas** |
+| **DPD** | Pasal 22C–22D | **4 orang per provinsi** (total **152**, tidak lebih dari 1/3 DPR); **5 tahun** | Dipilih perseorangan (non-parpol). Mengajukan & ikut membahas RUU otonomi daerah/pusat-daerah/SDA/perimbangan keuangan (**tanpa hak ikut menyetujui menjadi UU**); memberi pertimbangan RUU APBN, pajak, pendidikan, agama |
+| **MA (Hakim Agung)** | Pasal 24A | Maks. 60 hakim agung; pensiun usia **70 tahun** | Mengadili tingkat **kasasi** dan menguji **peraturan di bawah UU terhadap UU**. Pimpinan MA dipilih dari dan oleh hakim agung |
+| **MK (Hakim Konstitusi)** | Pasal 24C | **9 hakim**; maks. **15 tahun** atau pensiun usia **70 tahun** (usia min. 55 thn) | **4 Wewenang (final & mengikat):** uji **UU terhadap UUD**, sengketa kewenangan lembaga negara konstitusional, pembubaran parpol, PHPU. **1 Kewajiban:** memutus pendapat DPR terkait pemakzulan. Pimpinan dipilih dari dan oleh hakim MK |
+| **KY** | Pasal 24B | **7 anggota**; **5 tahun** (bisa dipilih 1× lagi) | Mengusulkan pengangkatan hakim agung & menjaga kehormatan/martabat/perilaku hakim *(**tidak** mengawasi hakim MK pasca Putusan MK No. 005/PUU-IV/2006)* |
+| **BPK** | Pasal 23E–23G | **9 anggota**; **5 tahun** (bisa dipilih 1× lagi) | Memeriksa pengelolaan & tanggung jawab **keuangan negara** (bebas dan mandiri). Laporan diserahkan ke **DPR, DPD, dan DPRD** sesuai kewenangan (bukan menjatuhkan vonis pidana) |
+| **Kepala Daerah** | Pasal 18 ayat (4) | Gubernur, Bupati, Wali Kota + wakil; **5 tahun** | Dipilih secara demokratis; memimpin daerah otonom provinsi/kabupaten/kota sekaligus berfungsi sebagai **PPK** di lingkungan Pemda |
+
+*(Lembaga independen pendukung penting: **Bank Indonesia / BI** sebagai bank sentral berdasarkan Pasal 23D; **KPU** penyelenggara pemilu bersifat nasional, tetap, dan mandiri berdasarkan Pasal 22E ayat 5; serta **KPK** dengan 5 pimpinan bermasa jabatan **5 tahun**).*
+
+### 5. Matriks Jebakan: Persetujuan vs Pertimbangan vs Hak Prerogatif
+
+Banyak soal TWK menjebak peserta pada siapa yang memberi **persetujuan**, siapa yang memberi **pertimbangan**, dan siapa yang **mengusulkan**:
+
+| **Jabatan / Tindakan Presiden** | **Mekanisme Konstitusional** | **Pihak Terkait** |
+| --- | --- | --- |
+| **Mengangkat & memberhentikan Menteri** | **Hak prerogatif penuh** Presiden | Tidak perlu persetujuan/pertimbangan DPR |
+| **Memberi gelar, tanda jasa, kehormatan** | Hak Presiden (diatur dengan UU) | Tanpa persetujuan DPR (Pasal 15) |
+| **Grasi & Rehabilitasi** *(jembatan: **GRa-MA**)* | Diberikan Presiden dengan **pertimbangan** | **Mahkamah Agung (MA)** *(Pasal 14 ayat 1)* |
+| **Amnesti & Abolisi** *(jembatan: **AmA-DPR**)* | Diberikan Presiden dengan **pertimbangan** | **DPR** *(Pasal 14 ayat 2)* |
+| **Mengangkat & menerima Duta/Konsul** | Ditetapkan Presiden dengan **pertimbangan** | **DPR** *(Pasal 13)* |
+| **Menyatakan perang, damai, perjanjian internasional strategis** | Ditetapkan Presiden dengan **persetujuan** | **DPR** *(Pasal 11)* |
+| **Hakim Agung (MA)** | Diusulkan **KY** → **persetujuan DPR** → ditetapkan **Presiden** | KY + DPR + Presiden *(Pasal 24A ayat 3)* |
+| **Hakim Konstitusi (MK)** | Diajukan **3 MA, 3 DPR, 3 Presiden** → ditetapkan **Presiden** | MA + DPR + Presiden *(Pasal 24C ayat 3)* |
+| **Anggota KY** | Diangkat/diberhentikan **Presiden** dengan **persetujuan** | **DPR** *(Pasal 24B ayat 3)* |
+| **Anggota BPK** | Dipilih **DPR** dengan **pertimbangan DPD** → diresmikan **Presiden** | DPR + DPD + Presiden *(Pasal 23F ayat 1)* |
+| **Panglima TNI, Kapolri, Gubernur BI** | Diangkat Presiden dengan **persetujuan** | **DPR** *(berdasarkan UU terkait)* |
+
+> **Pembeda 4 Hak Prerogatif Pasal 14:**
+> 
+> - **Grasi:** pengurangan/perubahan/penghapusan pidana bagi terpidana yang telah berputusan tetap.
+> - **Rehabilitasi:** pemulihan nama baik, kedudukan, dan hak seseorang yang terdampak proses hukum/vonis keliru.
+> - **Amnesti:** pengampunan umum/penghapusan akibat hukum pidana bagi seseorang atau sekelompok orang (biasanya berdimensi politik/rekonsiliasi).
+> - **Abolisi:** penghentian proses **penuntutan/pemeriksaan** sebelum ada putusan pengadilan berkekuatan hukum tetap.
+
+### 6. Mekanisme Kekosongan Jabatan Presiden/Wapres & Pemakzulan
+
+- **Kekosongan Jabatan (Pasal 8 UUD 1945):**
+    - **Presiden saja kosong** (mangkat/berhenti/diberhentikan) → langsung digantikan **Wakil Presiden** sampai habis masa jabatan.
+    - **Wakil Presiden saja kosong** → paling lambat **60 hari**, MPR bersidang memilih Wapres baru dari **2 calon** yang diusulkan Presiden.
+    - **Presiden dan Wapres kosong bersamaan** → pelaksana tugas kepresidenan dipegang bersama oleh **triumvirat: Menlu, Mendagri, dan Menhan**. Paling lambat **30 hari**, MPR bersidang memilih Presiden dan Wapres baru dari **2 pasangan calon** yang diusulkan parpol/gabungan parpol peraih suara terbanyak **pertama dan kedua** pada pemilu sebelumnya.
+- **Tahapan & Kuorum Pemakzulan / *Impeachment* (Pasal 7A & 7B UUD 1945):**
+    1. **Alasan terbatas:** pengkhianatan terhadap negara, korupsi, penyuapan, tindak pidana berat lain, perbuatan tercela, atau tidak lagi memenuhi syarat sebagai Presiden/Wapres.
+    2. **Usul DPR ke MK:** diputuskan dalam sidang paripurna dengan kuorum hadir minimal **2/3 jumlah anggota DPR**, dan disetujui minimal **2/3 yang hadir**.
+    3. **Pemeriksaan MK:** wajib memeriksa, mengadili, dan memutus paling lama **90 hari** sejak permintaan DPR diterima.
+    4. **Keputusan MPR:** jika MK memutuskan terbukti, DPR bersidang meneruskan ke MPR; MPR wajib memutuskan paling lambat **30 hari**, dihadiri minimal **3/4 jumlah anggota MPR**, dan disetujui minimal **2/3 yang hadir**.
+
+## II. 15 Soal Latihan HOTS TWK Jabatan Pejabat Negara
+
+**1.** Dalam suatu situasi darurat nasional, Presiden dan Wakil Presiden meninggal dunia secara bersamaan saat masa jabatannya masih tersisa dua tahun. Mengacu pada **Pasal 8 ayat (3) UUD 1945**, pejabat yang menjalankan pelaksana tugas kepresidenan sementara serta batas waktu sidang MPR untuk memilih Presiden dan Wakil Presiden baru adalah...
+
+- A. Ketua MPR sebagai pelaksana tugas tunggal; paling lambat 60 hari MPR memilih dari dua calon usulan DPR
+- B. Panglima TNI, Kapolri, dan Ketua MA secara bersama-sama; paling lambat 90 hari MPR menggelar pemilu ulang nasional
+- C. Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama; paling lambat 30 hari MPR memilih dari dua pasangan calon usulan partai/gabungan partai peraih suara terbanyak pertama dan kedua pemilu sebelumnya
+- D. Ketua DPR dan Ketua DPD secara bergantian; tanpa batas waktu sampai masa jabatan semula berakhir
+- E. Menteri Koordinator Bidang Politik dan Keamanan bersama Jaksa Agung; paling lambat 14 hari setelah rekomendasi MK
+
+**2.** DPR menilai terdapat dugaan tindak pidana penyuapan berat oleh Presiden yang sedang menjabat. Setelah melalui rapat paripurna DPR yang memenuhi kuorum 2/3 anggota dan disetujui 2/3 yang hadir, usulan tersebut diteruskan ke Mahkamah Konstitusi. Apabila MK menyatakan dugaan terbukti, tahapan konstitusional terakhir di **MPR** menurut Pasal 7B UUD 1945 harus memenuhi ketentuan...
+
+- A. MPR wajib memutuskan paling lambat 90 hari dengan persetujuan suara mayoritas sederhana (50%+1) anggota yang hadir
+- B. Keputusan MK langsung memberhentikan Presiden secara otomatis tanpa perlu sidang lanjutan di MPR
+- C. MPR wajib menyelenggarakan sidang dalam 60 hari dengan kuorum minimal 1/2 anggota dan disetujui 2/3 yang hadir
+- D. Pemberhentian cukup diputuskan oleh pimpinan MPR bersama Komisi Yudisial tanpa melibatkan anggota DPD
+- E. MPR wajib menyelenggarakan sidang paling lambat 30 hari sejak menerima usul DPR, dihadiri minimal 3/4 jumlah anggota MPR, dan disetujui minimal 2/3 dari jumlah anggota yang hadir
+
+**3.** Karena pertimbangan rekonsiliasi nasional terhadap sejumlah tersangka kasus makar politik yang proses perkaranya masih berada pada tahap penyidikan dan penuntutan di kejaksaan (belum dijatuhi vonis pengadilan), Presiden berencana menghentikan proses hukum tersebut. Sementara pada perkara lain, Presiden juga hendak memulihkan nama baik seorang warga yang terbukti menjadi korban salah tangkap. Pasangan hak prerogatif dan lembaga pemberi pertimbangan yang tepat menurut **Pasal 14 UUD 1945** adalah...
+
+- A. **Abolisi** dengan pertimbangan **DPR** untuk menghentikan penuntutan; serta **Rehabilitasi** dengan pertimbangan **MA** untuk memulihkan nama baik
+- B. **Grasi** dengan pertimbangan **MA** untuk menghentikan penuntutan; serta **Amnesti** dengan pertimbangan **DPR** untuk memulihkan nama baik
+- C. **Rehabilitasi** dengan pertimbangan **DPR**; serta **Abolisi** dengan pertimbangan **MK**
+- D. **Amnesti** dengan pertimbangan **MA**; serta **Grasi** dengan pertimbangan **KY**
+- E. Keduanya cukup diputuskan Presiden tanpa perlu pertimbangan lembaga lain mana pun
+
+**4.** Perhatikan empat keputusan pengangkatan/penetapan pejabat berikut yang dilakukan oleh Presiden:
+
+(1) Pengangkatan Menteri Keuangan di dalam kabinet.
+
+(2) Pengangkatan Duta Besar RI untuk Jepang.
+
+(3) Pengangkatan Panglima TNI dan Kapolri.
+
+(4) Penetapan sembilan Hakim Konstitusi di Mahkamah Konstitusi.
+
+Keputusan yang **wajib** melibatkan **persetujuan DPR** (bukan sekadar pertimbangan dan bukan hak prerogatif penuh) ditunjukkan oleh nomor...
+
+- A. (1)
+- B. (2)
+- C. (1) dan (2)
+- D. (3)
+- E. (2) dan (4)
+
+**5.** Sejumlah anggota **DPD** mengusulkan Rancangan Undang-Undang tentang perimbangan keuangan antara pemerintah pusat dan daerah yang langsung memicu perdebatan di masyarakat. Salah satu anggota menyatakan bahwa karena DPD adalah lembaga legislatif perwakilan daerah, DPD memiliki hak ikut mengetok palu persetujuan akhir bersama Presiden untuk mengesahkan RUU tersebut menjadi undang-undang. Evaluasi konstitusional yang paling tepat berdasarkan **Pasal 22D UUD 1945** adalah...
+
+- A. Benar, DPD dan DPR memiliki kedudukan serta hak persetujuan akhir yang identik pada seluruh RUU
+- B. Keliru, karena DPD hanya berwenang mengajukan, ikut membahas, dan memberikan pertimbangan terkait bidang tertentu, namun **tidak** memiliki hak memutus akhir/menyetujui RUU menjadi UU bersama Presiden
+- C. Keliru, karena DPD sama sekali dilarang mengajukan RUU dan hanya bertugas mengawasi pemilu
+- D. Benar, khusus untuk seluruh RUU terkait anggaran belanja negara tanpa melibatkan DPR
+- E. Keliru, karena jumlah anggota DPD lebih besar dari jumlah anggota DPR sehingga pengesahannya melanggar batas kuorum
+
+**6.** Pemerintah menerbitkan sebuah **Peraturan Pemerintah (PP)** baru tentang tarif layanan publik yang oleh asosiasi usaha dinilai bertentangan langsung dengan **Undang-Undang** induk di atasnya. Pada waktu bersamaan, sekelompok mahasiswa juga menggugat satu pasal dalam **Undang-Undang** tersebut karena dinilai melanggar hak konstitusional dalam **UUD 1945**. Lembaga peradilan yang berwenang menangani masing-masing permohonan uji materiil tersebut adalah...
+
+- A. Keduanya wajib diajukan secara bersamaan ke Mahkamah Konstitusi
+- B. Keduanya menjadi kewenangan tunggal Komisi Yudisial melalui sidang etik
+- C. Uji PP terhadap UU menjadi kewenangan PTUN tingkat pertama, sedangkan uji UU terhadap UUD ditangani oleh MA
+- D. Uji PP terhadap UU menjadi kewenangan DPR, sedangkan uji UU terhadap UUD ditangani oleh MPR
+- E. Uji PP terhadap UU menjadi kewenangan **Mahkamah Agung (MA)**, sedangkan uji UU terhadap UUD menjadi kewenangan **Mahkamah Konstitusi (MK)**
+
+**7.** Beredar petisi publik yang mendesak **Komisi Yudisial (KY)** segera menjatuhkan sanksi etik berat terhadap seorang **hakim Mahkamah Konstitusi** yang diduga melanggar kode etik saat memeriksa perkara sengketa pemilu. Berdasarkan ketetapan hukum tata negara Indonesia (khususnya pasca **Putusan MK No. 005/PUU-IV/2006**), analisis yang paling tepat mengenai kewenangan KY tersebut adalah...
+
+- A. KY **tidak** berwenang mengawasi atau memeriksa perilaku hakim MK, karena ruang lingkup pengawasan KY dibatasi pada hakim agung dan hakim badan peradilan di bawah MA
+- B. KY berwenang penuh memberhentikan hakim MK secara sepihak tanpa melalui Majelis Kehormatan MK
+- C. KY adalah lembaga tertinggi yudikatif yang membawahi sekaligus mengadili putusan MA dan MK
+- D. KY hanya bertugas mengawasi pegawai negeri sipil di lingkungan Kementerian Hukum, bukan hakim
+- E. KY dapat mengambil alih kewenangan MK untuk memutus perselisihan hasil pemilihan umum
+
+**8.** Bandingkan tiga mekanisme pengisian jabatan lembaga negara independen dan yudikatif di Indonesia berikut:
+
+- *Jabatan X*: Diusulkan oleh KY → mendapat persetujuan DPR → ditetapkan oleh Presiden.
+- *Jabatan Y*: Diajukan oleh MA (3 orang), DPR (3 orang), dan Presiden (3 orang) → ditetapkan oleh Presiden.
+- *Jabatan Z*: Dipilih oleh DPR dengan memperhatikan pertimbangan DPD → diresmikan oleh Presiden.
+
+Pasangan yang tepat untuk **X – Y – Z** adalah...
+
+- A. Anggota BPK – Hakim Agung – Hakim Konstitusi
+- B. Hakim Konstitusi – Anggota BPK – Hakim Agung
+- C. Hakim Agung (MA) – Hakim Konstitusi (MK) – Anggota BPK
+- D. Hakim Agung (MA) – Anggota KY – Menteri Negara
+- E. Anggota KY – Hakim Agung (MA) – Gubernur Bank Indonesia
+
+**9.** Dalam sebuah diskusi mahasiswa, seorang narasumber berargumen bahwa apabila program pembangunan jangka panjang pemerintah gagal mencapai target, **MPR** saat ini berwenang memanggil Presiden untuk meminta laporan pertanggungjawaban pelaksanaan GBHN sekaligus mencabut mandat Presiden melalui sidang istimewa biasa tanpa proses MK. Kekeliruan utama argumen tersebut jika ditinjau dari **UUD 1945 pasca-amandemen** adalah...
+
+- A. Presiden sekarang dipilih oleh DPR sehingga hanya bertanggung jawab kepada Ketua DPR
+- B. MPR bukan lagi lembaga tertinggi negara yang menetapkan GBHN dan membawahi Presiden; seluruh lembaga negara berkedudukan setara sehingga pemberhentian Presiden wajib melalui pembuktian pelanggaran di MK terlebih dahulu
+- C. GBHN masih ditetapkan setiap tahun oleh Mahkamah Agung sebagai dasar evaluasi menteri
+- D. MPR telah dibubarkan sejak amandemen keempat tahun 2002 dan digantikan sepenuhnya oleh DPD
+- E. Presiden tidak dapat diberhentikan oleh lembaga mana pun walaupun terbukti mengkhianati negara
+
+**10.** Muncul dugaan penyimpangan serius terhadap pelaksanaan undang-undang dalam kebijakan impor komoditas pangan oleh sebuah kementerian. Setelah mendengar jawaban menteri dalam rapat paripurna, **DPR** memutuskan membentuk panitia khusus untuk melakukan **penyelidikan mendalam** guna mengungkap ada tidaknya pelanggaran peraturan perundang-undangan. Hak kelembagaan DPR yang sedang digunakan tersebut adalah...
+
+- A. Hak imunitas
+- B. Hak inisiatif
+- C. Hak interpelasi
+- D. Hak angket
+- E. Hak budget
+
+**11.** Pada sebuah simulasi pemilihan Presiden dan Wakil Presiden di Indonesia (dengan total **38 provinsi**), pasangan calon A memperoleh **53%** suara sah nasional. Namun, sebaran suaranya terkonsentrasi di pulau-pulau padat penduduk: pasangan A hanya meraih suara minimal 20% di **17 provinsi**, sementara di 21 provinsi lainnya perolehannya berada di bawah 20%. Berdasarkan **Pasal 6A ayat (3) UUD 1945**, kesimpulan yang paling tepat mengenai hasil pilpres tersebut adalah...
+
+- A. Pasangan A **belum** dapat dilantik langsung sebagai pemenang, karena tidak memenuhi syarat sebaran minimal 20% di lebih dari setengah jumlah provinsi (minimal **20 provinsi**), sehingga harus berlanjut ke putaran kedua
+- B. Pasangan A otomatis menang mutlak pada putaran pertama karena telah melampaui 50% suara sah nasional
+- C. Pemilihan langsung dibatalkan dan penentuan Presiden langsung diambil alih oleh MPR
+- D. Syarat sebaran provinsi sudah dihapuskan sejak berlakunya UU No. 7 Tahun 2017
+- E. Pasangan dengan perolehan suara terendah secara otomatis ditetapkan sebagai Wakil Presiden
+
+**12.** Cermati lima posisi jabatan dalam struktur pemerintahan Indonesia berikut:
+
+(1) Sekretaris Jenderal Kementerian.
+
+(2) Sekretaris Daerah Provinsi.
+
+(3) Camat.
+
+(4) Hakim *ad hoc* pada Pengadilan Tindak Pidana Korupsi.
+
+(5) Duta Besar Luar Biasa dan Berkuasa Penuh RI.
+
+Berdasarkan ketentuan hukum kepegawaian dan klasifikasi jabatan di Indonesia, posisi yang **termasuk kategori Pejabat Negara** ditunjukkan oleh nomor...
+
+- A. (1)
+- B. (2)
+- C. (3)
+- D. (4)
+- E. (5)
+
+**13.** Seorang calon hakim konstitusi berusia 57 tahun yang baru dilantik bertanya mengenai masa jabatannya. Mengacu pada perubahan regulasi lembaga negara (**UU No. 7 Tahun 2020** tentang MK), aturan masa jabatan hakim konstitusi dibandingkan dengan anggota **BPK** dan **KY** adalah...
+
+- A. Hakim MK wajib dipilih ulang setiap 4 tahun sekali oleh parpol pengusulnya, sama seperti anggota BPK
+- B. Anggota BPK dan KY menjabat seumur hidup tanpa batas usia pensiun selama sehat jasmani
+- C. Hakim MK, anggota BPK, dan anggota KY seluruhnya memiliki masa jabatan seragam 5 tahun dan dapat dipilih kembali tanpa batas periode
+- D. Hakim MK tidak lagi memakai periodisasi 5 tahunan melainkan menjabat maksimal **15 tahun** atau sampai usia pensiun **70 tahun** (mana yang tercapai lebih dulu), sedangkan anggota BPK dan KY menjabat **5 tahun** dan dapat dipilih kembali untuk **1 kali** masa jabatan
+- E. Hakim MK hanya boleh menjabat maksimal 1 kali selama 5 tahun dan dilarang diusulkan dari unsur Mahkamah Agung
+
+**14.** Salah satu isu penataan kelembagaan eksekutif yang ramai diperbincangkan pasca-2024 adalah jumlah kementerian kabinet pemerintahan baru yang melampaui angka 34 kementerian. Landasan hukum terbaru yang mengatur fleksibilitas jumlah kementerian negara sesuai kebutuhan Presiden tersebut adalah...
+
+- A. Pasal 17 ayat (2) UUD 1945 masih membatasi mutlak jumlah menteri maksimal 20 orang
+- B. **UU No. 61 Tahun 2024** tentang perubahan atas UU No. 39 Tahun 2008 yang menghapus batas angka maksimal **34 kementerian**
+- C. UU No. 20 Tahun 2023 tentang ASN yang memerintahkan setiap provinsi memiliki satu menteri khusus
+- D. Tap MPRS No. III/MPRS/1963 yang menyerahkan penetapan jumlah kementerian kepada MA
+- E. Penghapusan pasal mengenai menteri negara dalam amandemen keempat UUD 1945
+
+**15.** Setelah menyelesaikan audit komprehensif terhadap laporan pengelolaan keuangan sejumlah kementerian dan pemerintah daerah, **Badan Pemeriksa Keuangan (BPK)** menemukan adanya ketidakpatuhan anggaran yang merugikan keuangan negara. Sesuai **Pasal 23E ayat (2) UUD 1945**, mekanisme tindak lanjut konstitusional terhadap hasil pemeriksaan BPK tersebut adalah...
+
+- A. BPK langsung menjatuhkan hukuman penjara kepada pejabat pengguna anggaran yang terbukti lalai
+- B. Hasil audit bersifat rahasia mutlak sehingga hanya boleh disimpan di arsip internal BPK tanpa dilaporkan kepada lembaga perwakilan rakyat
+- C. Hasil pemeriksaan diserahkan kepada **DPR, DPD, dan DPRD** sesuai kewenangannya untuk ditindaklanjuti berdasarkan ketentuan perundang-undangan
+- D. BPK melimpahkan seluruh fungsi pemeriksaan keuangannya kepada Komisi Yudisial setiap akhir tahun
+- E. Laporan hasil pemeriksaan hanya boleh diserahkan kepada Presiden sebagai pimpinan eksekutif tanpa melibatkan DPR
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **C** | 6 | **E** | 11 | **A** |
+| 2 | **E** | 7 | **A** | 12 | **E** |
+| 3 | **A** | 8 | **C** | 13 | **D** |
+| 4 | **D** | 9 | **B** | 14 | **B** |
+| 5 | **B** | 10 | **D** | 15 | **C** |
+
+1. **Jawaban: C.** Berdasarkan **Pasal 8 ayat (3) UUD 1945**, bila Presiden dan Wapres kosong bersamaan, pelaksana tugas kepresidenan adalah **Menlu, Mendagri, dan Menhan secara bersama-sama**. Paling lambat **30 hari**, MPR bersidang memilih Presiden–Wapres baru dari 2 paslon usulan parpol/gabungan parpol peraih suara terbanyak 1 dan 2 pada pemilu sebelumnya. *(Catatan pembeda: batas **60 hari** berlaku jika hanya **Wapres** yang kosong—Pasal 8 ayat 2).*
+2. **Jawaban: E.** Tahap akhir pemakzulan (*impeachment*) di **MPR** (Pasal 7B ayat 6 & 7 UUD 1945) wajib diputuskan paling lambat **30 hari** sejak menerima usul DPR, dalam sidang paripurna yang dihadiri minimal **3/4 jumlah anggota MPR** dan disetujui minimal **2/3 dari yang hadir**.
+3. **Jawaban: A.** Gunakan jembatan keledai **GRa-MA** (Grasi & Rehabilitasi = pertimbangan **MA**) dan **AmA-DPR** (Amnesti & Abolisi = pertimbangan **DPR**). Menghentikan proses penyidikan/penuntutan sebelum vonis = **abolisi**; memulihkan nama baik = **rehabilitasi**.
+4. **Jawaban: D.** Panglima TNI dan Kapolri wajib memperoleh **persetujuan DPR** sebelum dilantik Presiden. Menteri (1) adalah hak prerogatif penuh Presiden; Duta Besar (2) hanya meminta **pertimbangan** DPR; Hakim MK (4) diajukan 3 unsur (3 MA, 3 DPR, 3 Presiden) tanpa mekanisme pemungutan persetujuan DPR atas seluruh 9 hakim.
+5. **Jawaban: B.** Menurut **Pasal 22D UUD 1945**, DPD boleh mengajukan, ikut membahas, serta memberi pertimbangan pada RUU di bidang tertentu (otonomi daerah, hubungan pusat–daerah, perimbangan keuangan, SDA, APBN, dll.), tetapi **tidak** memiliki wewenang ikut memutus/menyetujui RUU menjadi UU (persetujuan bersama tetap berada pada **DPR dan Presiden**).
+6. **Jawaban: E.** Pembagian uji materiil (*judicial review*) sangat tegas dalam UUD 1945: **MA** menguji peraturan perundang-undangan **di bawah UU terhadap UU** (misalnya PP/Perpres/Perda vs UU), sedangkan **MK** menguji **UU terhadap UUD 1945**.
+7. **Jawaban: A.** Pasca **Putusan MK No. 005/PUU-IV/2006**, **Komisi Yudisial** tidak berwenang mengawasi perilaku **hakim Mahkamah Konstitusi**; pengawasan etik hakim MK dijalankan oleh perangkat internal/Majelis Kehormatan MK. KY berfokus pada hakim agung dan hakim badan peradilan di bawah MA.
+8. **Jawaban: C.** Urutan pengisian tepat: **Hakim Agung MA** (usul KY → persetujuan DPR → penetapan Presiden), **Hakim Konstitusi MK** (3 MA, 3 DPR, 3 Presiden → penetapan Presiden), dan **Anggota BPK** (dipilih DPR dengan pertimbangan DPD → diresmikan Presiden).
+9. **Jawaban: B.** Pasca-amandemen UUD 1945, **MPR bukan lagi lembaga tertinggi negara** dan tidak lagi menetapkan GBHN. Seluruh lembaga negara setara di bawah konstitusi; pemberhentian Presiden di tengah masa jabatan hanya dapat dilakukan jika terbukti melakukan pelanggaran konstitusional melalui putusan **MK** terlebih dahulu.
+10. **Jawaban: D.** Membedakan hak kelembagaan DPR: meminta keterangan mengenai kebijakan penting pemerintah adalah **hak interpelasi** (C); melakukan **penyelidikan** terhadap pelaksanaan UU/kebijakan yang diduga melanggar peraturan adalah **hak angket** (D). *Hak imunitas* (A) adalah hak perlindungan hukum pribadi anggota DPR.
+11. **Jawaban: A.** Syarat menang Pilpres putaran pertama menurut **Pasal 6A ayat (3) UUD 1945** bersifat **kumulatif**: lebih dari 50% suara nasional **DAN** sedikitnya 20% suara di setiap provinsi yang tersebar di **lebih dari setengah jumlah provinsi**. Dengan 38 provinsi (separuhnya = 19), lebih dari setengah berarti minimal **20 provinsi**. Karena hanya terpenuhi di 17 provinsi, pemilihan wajib masuk **putaran kedua**.
+12. **Jawaban: E.** **Duta Besar Luar Biasa dan Berkuasa Penuh** termasuk kategori **Pejabat Negara**. Sebaliknya, Sekjen Kementerian (1), Sekda Provinsi (2), dan Camat (3) adalah **Pegawai ASN** (JPT/Administrator), sedangkan **hakim *ad hoc*** (4) secara tegas **dikecualikan** dari daftar Pejabat Negara dalam hukum kepegawaian.
+13. **Jawaban: D.** Berdasarkan **UU No. 7 Tahun 2020** tentang MK, masa jabatan hakim konstitusi tidak lagi periodik 5 tahun, melainkan paling lama **15 tahun** atau sampai usia pensiun **70 tahun** (mana yang lebih dulu tercapai). Sebaliknya, anggota **BPK** dan **KY** menjabat selama **5 tahun** dan dapat dipilih kembali untuk **1 kali** masa jabatan.
+14. **Jawaban: B.** Sebelumnya UU No. 39 Tahun 2008 membatasi jumlah kementerian maksimal **34**. Melalui revisi **UU No. 61 Tahun 2024**, batasan angka maksimal tersebut **dihapus** sehingga Presiden dapat menetapkan jumlah kementerian sesuai kebutuhan penyelenggaraan pemerintahan.
+15. **Jawaban: C.** **Pasal 23E ayat (2) UUD 1945** menegaskan bahwa hasil pemeriksaan keuangan negara oleh **BPK** diserahkan kepada **DPR, DPD, dan DPRD** sesuai kewenangan masing-masing untuk ditindaklanjuti sesuai UU. BPK bersifat pemeriksa (eksaminatif) dan tidak menjatuhkan hukuman pidana (A).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

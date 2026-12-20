@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UUD 1945 — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">UUD 1945</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · UUD 1945
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Wawasan Kebangsaan
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        UUD 1945
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Kedudukan &amp; sistematika UUD 1945, periodisasi konstitusi &amp; 4 kali amandemen, makna 4 alinea &amp; pokok pikiran Pembukaan, peta pasal kunci, prosedur perubahan Pasal 37, hierarki perundang-undangan, beserta 15 soal latihan HOTS dan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print">
+          <a
+            href="../../../index.html#twk"
+            class="group block rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK UUD 1945
+
+### 1. Kedudukan, Sifat, dan Sistematika UUD 1945
+
+UUD NRI Tahun 1945 adalah hukum dasar tertulis tertinggi di Indonesia yang mengikat penyelenggara negara, lembaga negara, maupun setiap warga negara. Secara teori konstitusi, UUD 1945 memiliki sifat tertulis, singkat dan memuat aturan pokok (sebelum perubahan), serta tergolong konstitusi **kaku (*rigid*)** karena prosedur pengubahannya jauh lebih ketat dibanding undang-undang biasa.
+
+Perhatikan infografis perbandingan struktur berikut untuk melihat seberapa besar pergeseran komposisi UUD 1945 setelah empat kali perubahan dalam rentang 1999–2002. Satu hal yang tidak berubah di kedua kolom adalah bagian **Pembukaan** yang tetap utuh terdiri atas empat alinea.
+
+| **Komponen** | **Sebelum Amandemen** | **Sesudah 4 Kali Amandemen** |
+| --- | --- | --- |
+| **Pembukaan** | 4 alinea | Tetap **4 alinea** (tidak diubah) |
+| **Bab** | 16 bab | **21 bab** |
+| **Pasal** | 37 pasal | **73 pasal** (penomoran tetap 1–37 dengan sisipan huruf seperti 6A, 28A–28J) |
+| **Ayat** | 49 ayat | **170 ayat** *(risalah resmi MPR/MK)* |
+| **Aturan Peralihan** | 4 pasal | **3 pasal** |
+| **Aturan Tambahan** | 2 ayat | **2 pasal** |
+| **Penjelasan** | Ada (resmi) | **Ditiadakan** (materi normatifnya dipindahkan ke dalam pasal) |
+
+> **Catatan akurasi ujian:**
+>
+> 1. Istilah *"Batang Tubuh"* (seperti lazim tertulis pada sejumlah infografis lama) secara resmi diganti menjadi **"Pasal-pasal"** pasca-amandemen berdasarkan Pasal II Aturan Tambahan, dan status Penjelasan resmi tidak lagi berlaku.
+> 2. Sejumlah buku latihan menyebutkan angka **194 ayat**, sedangkan dokumen risalah resmi MPR RI dan Naskah Komprehensif Mahkamah Konstitusi mencatat **170 ayat** (selisih muncul dari cara penghitungan pasal/ayat tunggal dan sisipan).
+
+### 2. Periodisasi Konstitusi & Kronologi 4 Kali Amandemen
+
+**UUD 1945 Periode Pertama — 18 Agt 1945 – 27 Des 1949**
+
+Disahkan oleh PPKI sehari setelah proklamasi. Di atas kertas menganut sistem presidensial, namun dalam praktik berubah menjadi sistem parlementer lewat Maklumat Pemerintah 14 November 1945 untuk menjaga stabilitas politik dan diplomasi.
+
+**Konstitusi RIS 1949 — 27 Des 1949 – 17 Agt 1950**
+
+Diberlakukan pasca-Konferensi Meja Bundar (KMB). Bentuk negara berubah sementara menjadi federal/serikat (RIS) dengan sistem pemerintahan parlementer semu.
+
+**UUDS 1950 — 17 Agt 1950 – 5 Jul 1959**
+
+Indonesia kembali menjadi negara kesatuan dengan konstitusi sementara dan sistem parlementer penuh (multipartai, kabinet kerap jatuh bangun). Berakhir melalui Dekrit Presiden 5 Juli 1959 yang memberlakukan kembali UUD 1945.
+
+**Perubahan Pertama (disahkan 19 Okt 1999) — 14–21 Okt 1999**
+
+Sidang Umum MPR 1999 membatasi kekuasaan Presiden (*executive heavy*) dan memperkuat peran DPR. Mencakup 9 pasal (termasuk peralihan kekuasaan membentuk UU ke DPR, batas 2 periode Presiden, pengangkatan duta/hak grasi/gelar).
+
+**Perubahan Kedua (disahkan 18 Agt 2000) — 7–18 Agt 2000**
+
+Sidang Tahunan MPR 2000 mengubah 25 pasal (sebagian sumber menyebut 27 karena pemekaran bab) dalam 7 materi pokok: Pemerintahan Daerah, DPR, Wilayah Negara, Warga Negara, Bab khusus **HAM (Pasal 28A–28J)**, Pertahanan dan Keamanan, serta Atribut Negara (bendera, bahasa, lambang, lagu).
+
+**Perubahan Ketiga (disahkan 9 Nov 2001) — 1–9 Nov 2001**
+
+Sidang Tahunan MPR 2001 menata 23 pasal: kedaulatan rakyat menurut UUD, negara hukum, pemilihan Presiden–Wapres langsung, pemakzulan, pembentukan **DPD**, BPK, Pemilu, serta lembaga yudikatif baru (**MK** dan **KY**).
+
+**Perubahan Keempat (disahkan 10 Agt 2002) — 1–11 Agt 2002**
+
+Sidang Tahunan MPR 2002 menyelesaikan 13 pasal, 3 pasal Aturan Peralihan, dan 2 pasal Aturan Tambahan: penghapusan **DPA**, penegasan bank sentral, kewajiban pendidikan dasar, sistem jaminan sosial, pembaruan Pasal 37, serta klausul pengunci bentuk NKRI.
+
+**Status Amandemen Kelima — Hingga Desember 2026**
+
+Belum ada perubahan kelima yang disahkan. Hingga Desember 2026, pimpinan MPR RI menegaskan konstitusi terakhir diubah pada 2002 dan belum membuka pembahasan resmi amandemen kelima, meskipun wacana publik (seperti PPHN atau mekanisme pemilihan wakil presiden) tetap dicermati.
+
+**Lima Kesepakatan Dasar Fraksi-Fraksi MPR dalam Mengubah UUD 1945:**
+
+1. Tidak mengubah **Pembukaan** UUD 1945.
+2. Tetap mempertahankan bentuk **Negara Kesatuan Republik Indonesia (NKRI)**.
+3. Mempertegas sistem pemerintahan **presidensial**.
+4. Meniadakan Penjelasan UUD 1945 dan memindahkan substansi normatifnya ke dalam pasal-pasal.
+5. Melakukan perubahan dengan metode **adendum**—naskah asli dipertahankan utuh, lalu naskah perubahan pertama sampai keempat dilampirkan menyertainya.
+
+### 3. Makna 4 Alinea dan 4 Pokok Pikiran Pembukaan UUD 1945
+
+Pembukaan UUD 1945 merupakan kaidah fundamental negara (*staatsfundamentalnorm*) yang berkedudukan tetap—mengubah Pembukaan pada hakikatnya sama dengan membubarkan negara hasil proklamasi 17 Agustus 1945.
+
+| **Alinea** | **Substansi Pokok** | **Keterkaitan dengan Kebijakan / Ujian** |
+| --- | --- | --- |
+| **Alinea I** | Dalil objektif dan subjektif **anti-penjajahan**: kemerdekaan adalah hak segala bangsa; penjajahan bertentangan dengan perikemanusiaan dan perikeadilan | Landasan prinsip dukungan Indonesia terhadap kemerdekaan bangsa tertindas (seperti Palestina) |
+| **Alinea II** | Cita-cita nasional: mewujudkan negara yang **merdeka, bersatu, berdaulat, adil, dan makmur** | Tolok ukur keberhasilan perjalanan perjuangan bangsa |
+| **Alinea III** | Pengakuan religius dan pernyataan kembali kemerdekaan: kemerdekaan dicapai **atas berkat rahmat Allah Yang Maha Kuasa**, bukan semata usaha manusia | Bukti negara Indonesia menolak sekularisme murni maupun ateisme |
+| **Alinea IV** | Empat **tujuan negara**, ketentuan adanya UUD, bentuk negara berkedaulatan rakyat, serta rumusan resmi **Pancasila** | Pedoman arah seluruh kebijakan nasional dan luar negeri bebas aktif |
+
+**Empat Pokok Pikiran Pembukaan dan Padanan Sila Pancasila:**
+
+- **Pokok Pikiran Pertama (Persatuan):** Negara melindungi seluruh bangsa dan tumpah darah di atas asas persatuan — penjabaran **Sila ke-3**.
+- **Pokok Pikiran Kedua (Keadilan Sosial):** Negara hendak mewujudkan keadilan sosial bagi seluruh rakyat — penjabaran **Sila ke-5**.
+- **Pokok Pikiran Ketiga (Kedaulatan Rakyat):** Negara berkedaulatan rakyat berdasarkan kerakyatan dan permusyawaratan/perwakilan — penjabaran **Sila ke-4**.
+- **Pokok Pikiran Keempat (Ketuhanan dan Kemanusiaan):** Negara berdasar atas Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab — penjabaran **Sila ke-1 dan ke-2**.
+
+### 4. Peta Pasal Kunci & Jebakan HOTS
+
+- **Proses Pembentukan Undang-Undang & Perppu (Pasal 20 & Pasal 22):**
+  - **Pasal 20 ayat (1):** Kekuasaan membentuk undang-undang berada di tangan **DPR** (dibahas bersama Presiden untuk mendapat persetujuan bersama).
+  - **Pasal 20 ayat (4) & (5):** Jika RUU yang sudah disetujui bersama **tidak disahkan Presiden dalam waktu 30 hari**, RUU tersebut otomatis **sah menjadi undang-undang** dan wajib diundangkan. *(Sebaliknya, RUU yang belum mendapat persetujuan bersama tidak boleh diajukan lagi pada masa sidang yang sama).*
+  - **Pasal 22 (Perppu):** Dalam **kegentingan yang memaksa**, Presiden berhak menetapkan Perppu. Perppu wajib mendapat persetujuan DPR pada **persidangan berikutnya**; bila ditolak DPR, Perppu tersebut **wajib dicabut**.
+- **Hak Asasi Manusia — Bab XA (Pasal 28A–28J):**
+  - ***Non-derogable rights* (Pasal 28I ayat 1)** — **7 hak yang tidak dapat dikurangi dalam keadaan apa pun** (bahkan saat perang/darurat): (1) hak untuk hidup, (2) hak untuk tidak disiksa, (3) hak kemerdekaan pikiran dan hati nurani, (4) hak beragama, (5) hak untuk tidak diperbudak, (6) hak diakui sebagai pribadi di hadapan hukum, dan (7) hak untuk tidak dituntut berdasarkan hukum yang berlaku surut (*non-retroaktif*).
+  - ***Derogable rights*** — hak lain yang pemenuhannya dapat dibatasi dalam kondisi tertentu berdasarkan aturan hukum (misalnya hak berkumpul, kebebasan bergerak, atau sebagian aspek privasi data).
+  - **Pasal 28J ayat (2) (Pembatasan HAM):** Kebebasan setiap orang tidak bersifat mutlak—setiap orang wajib tunduk pada pembatasan **yang ditetapkan dengan undang-undang** semata-mata demi menghormati hak orang lain serta memenuhi tuntutan adil sesuai pertimbangan moral, nilai agama, keamanan, dan ketertiban umum dalam masyarakat demokratis.
+- **Pendidikan, Kebudayaan, Ekonomi, & Kesejahteraan Sosial:**
+  - **Pasal 31:** Ayat (1) mengatur **hak** warga mendapat pendidikan; ayat (2) mengatur **kewajiban** mengikuti pendidikan dasar yang dibiayai pemerintah; ayat (4) mewajibkan prioritas anggaran pendidikan **sekurang-kurangnya 20%** dari APBN dan APBD. *(Jebakan umum: jangan tukar ayat 1 yang berupa hak dengan ayat 2 yang berupa kewajiban).*
+  - **Pasal 32:** Ayat (1) pemajuan kebudayaan nasional dan kebebasan masyarakat memelihara nilai budayanya; ayat (2) penghormatan dan pemeliharaan **bahasa daerah** sebagai kekayaan budaya nasional.
+  - **Pasal 33:** Ayat (1) usaha bersama berasas kekeluargaan; ayat (2) cabang produksi penting yang menguasai hajat hidup orang banyak dikuasai negara; ayat (3) bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat; ayat (4) **demokrasi ekonomi** dengan prinsip kebersamaan, efisiensi berkeadilan, berkelanjutan, berwawasan lingkungan, dan kemandirian.
+  - **Pasal 34:** Ayat (1) pemeliharaan fakir miskin dan anak terlantar oleh negara; ayat (2) pengembangan sistem **jaminan sosial** dan pemberdayaan masyarakat lemah; ayat (3) tanggung jawab negara menyediakan **fasilitas pelayanan kesehatan dan fasilitas pelayanan umum yang layak**.
+- **Aturan Peralihan & Aturan Tambahan Pasca-Amandemen:**
+  - **Aturan Peralihan:** Pasal I (peraturan perundang-undangan lama tetap berlaku selama belum dibuat yang baru); Pasal II (lembaga negara lama tetap berfungsi untuk melaksanakan ketentuan UUD sebelum dibentuk yang baru); Pasal III (pembentukan **MK paling lambat 17 Agustus 2003**—sebelum berdiri, kewenangannya dijalankan sementara oleh MA).
+  - **Aturan Tambahan:** Pasal I (penugasan MPR meninjau materi dan status hukum Tap MPRS/MPR 1960–2002 pada sidang 2003 → melahirkan **Tap MPR No. I/MPR/2003**); Pasal II (menegaskan UUD 1945 terdiri atas Pembukaan dan pasal-pasal).
+
+### 5. Prosedur Perubahan UUD 1945 (Pasal 37)
+
+Ini salah satu sumber soal jebakan hitung dan frasa paling sering diujikan:
+
+| **Ketentuan** | **Pasal 37 Sebelum Amandemen** | **Pasal 37 Sesudah Amandemen (2002)** |
+| --- | --- | --- |
+| **Syarat Pengusulan** (ayat 1–2) | Tidak diatur terpisah | Diajukan tertulis oleh minimal **1/3 jumlah anggota MPR**, disertai bagian yang diubah dan alasannya |
+| **Kuorum Kehadiran Sidang** (ayat 3) | Minimal **2/3 jumlah anggota MPR** | Tetap minimal **2/3 jumlah anggota MPR** |
+| **Kuorum Keputusan Setuju** (ayat 4) | Minimal **2/3 dari anggota yang *hadir*** | Minimal **50% ditambah 1 dari *SELURUH* anggota MPR** *(bukan dari yang hadir)* |
+| **Batas Larangan** (ayat 5) | Tidak ada klausul pengunci tertulis | Khusus mengenai **bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan** |
+
+### 6. Hierarki Peraturan Perundang-undangan & Asas Konflik Hukum
+
+Tata urutan hukum nasional diatur dalam **UU No. 12 Tahun 2011** yang telah diubah melalui **UU No. 15 Tahun 2019**, **UU No. 13 Tahun 2022** (mengadopsi prinsip ***meaningful participation***—hak untuk didengarkan, dipertimbangkan, dan diberi penjelasan pasca-Putusan MK No. 91/PUU-XVIII/2020), serta **UU No. 1 Tahun 2026 tentang Penyesuaian Pidana** (berlaku sejak **2 Januari 2026**, yang menyesuaikan ketentuan Pasal 15 UU No. 12/2011 terkait materi muatan pidana selaras dengan KUHP baru UU No. 1 Tahun 2023).
+
+**Urutan Hierarki Pasal 7 ayat (1) UU No. 12 Tahun 2011** *(Pancasila berada di atas daftar ini sebagai sumber segala sumber hukum — Pasal 2)*:
+
+1. **UUD NRI Tahun 1945**
+2. **Ketetapan MPR (Tap MPR)** *(dimasukkan kembali sejak 2011; merujuk pada ketetapan yang masih berlaku sesuai Tap MPR No. I/MPR/2003)*
+3. **Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)** *(keduanya berkedudukan **setara**)*
+4. **Peraturan Pemerintah (PP)**
+5. **Peraturan Presiden (Perpres)**
+6. **Peraturan Daerah (Perda) Provinsi**
+7. **Peraturan Daerah (Perda) Kabupaten/Kota**
+
+*(Di luar daftar Pasal 7 tersebut, Pasal 8 ayat 1 mengakui peraturan lembaga negara/kementerian/lembaga independen/kepala desa—seperti Peraturan Menteri, Peraturan BI, Peraturan MK, atau Perdes—yang mengikat sepanjang diperintahkan aturan lebih tinggi atau berdasarkan kewenangan).*
+
+**Tiga Asas Penyelesaian Konflik Norma Hukum:**
+
+- ***Lex superiori derogat legi inferiori***: peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah (untuk dua aturan yang **tidak sederajat**).
+- ***Lex specialis derogat legi generali***: peraturan yang lebih khusus mengesampingkan peraturan yang bersifat umum (untuk dua aturan yang **sederajat** dengan materi sama).
+- ***Lex posteriori derogat legi priori***: peraturan yang baru mengesampingkan peraturan yang lama (untuk dua aturan yang **sederajat** guna menjaga kepastian hukum).
+
+## II. 15 Soal Latihan HOTS TWK UUD 1945
+
+**1.** Proses perubahan UUD NRI Tahun 1945 yang berlangsung dalam empat tahap pada periode 1999–2002 dilakukan dengan metode **adendum**. Implikasi paling nyata dari penggunaan metode tersebut terhadap dokumen konstitusi Indonesia adalah...
+
+- A. Naskah asli 18 Agustus 1945 dimusnahkan seluruhnya dan diganti dengan dokumen baru bernama UUDS 2002
+- B. Perubahan hanya boleh menyentuh bagian Pembukaan sementara pasal-pasalnya dilarang keras ditambah
+- C. Naskah asli UUD 1945 tetap dipertahankan, kemudian naskah Perubahan Pertama hingga Keempat dilekatkan menyertainya serta Penjelasan resmi ditiadakan
+- D. Setiap perubahan konstitusi otomatis mengubah bentuk negara kesatuan menjadi negara serikat
+- E. Jumlah bab menyusut dari 21 bab menjadi hanya 16 bab tanpa aturan peralihan
+
+**2.** Pemerintah Indonesia secara konsisten menyuarakan dukungan diplomatik terhadap kemerdekaan bangsa-bangsa yang masih hidup di bawah pendudukan asing dalam berbagai forum Perserikatan Bangsa-Bangsa. Pijakan filosofis paling langsung bagi sikap politik luar negeri tersebut terdapat pada **Pembukaan UUD 1945**...
+
+- A. Alinea pertama, yang menegaskan bahwa kemerdekaan adalah hak setiap bangsa dan penjajahan bertentangan dengan perikemanusiaan serta perikeadilan
+- B. Alinea kedua, yang hanya mengatur batas teritorial laut teritorial sepanjang 12 mil laut
+- C. Alinea ketiga, yang secara khusus menetapkan sistem ekonomi liberal di pasar bebas
+- D. Alinea keempat, yang mengatur kuorum kehadiran anggota MPR saat mengubah konstitusi
+- E. Aturan Tambahan Pasal I, yang menugaskan peninjauan ketetapan MPRS tahun 1960–2002
+
+**3.** Dalam merancang kebijakan jaminan layanan kesehatan semesta dan subsidi transportasi umum agar kesenjangan sosial antardaerah berkurang, pemerintah berlandaskan pada **Pokok Pikiran Kedua** Pembukaan UUD 1945. Pokok pikiran tersebut merupakan penjelmaan langsung dari nilai sila Pancasila ke-...
+
+- A. Kesatu
+- B. Kedua
+- C. Ketiga
+- D. Kelima
+- E. Keempat
+
+**4.** Dalam sebuah forum akademik, seorang pembicara mengusulkan agar perubahan konstitusi berikutnya mengganti seluruh kalimat pada **Pembukaan UUD 1945** sekaligus mengubah sistem presidensial menjadi sistem parlementer murni agar pemerintahan mudah dijatuhkan lewat mosi tidak percaya. Ditinjau dari **lima kesepakatan dasar** MPR dalam mengubah UUD 1945, usulan tersebut bertentangan dengan prinsip...
+
+- A. Memperbolehkan perubahan Pembukaan sepanjang disetujui presiden terpilih
+- B. Mengubah metode perubahan dari adendum menjadi penggantian total konstitusi
+- C. Mengharuskan Indonesia kembali kepada sistem parlamenter UUDS 1950
+- D. Memasukkan kembali Penjelasan UUD 1945 sebagai satu-satunya sumber tafsir hukum
+- E. Tidak mengubah Pembukaan UUD 1945 dan justru mempertegas sistem pemerintahan presidensial
+
+**5.** Seseorang membaca sebuah buku referensi hukum lama yang merujuk pada *Penjelasan Pasal 1* UUD 1945 sebagai dasar hukum mengikat yang terpisah dari pasal-pasal utama konstitusi untuk membatalkan undang-undang modern. Kekeliruan metodologis dari rujukan tersebut berdasarkan sistematika UUD 1945 pasca-amandemen adalah...
+
+- A. UUD 1945 pasca-amandemen hanya terdiri atas Pembukaan tanpa pasal-pasal
+- B. Penjelasan UUD 1945 telah ditiadakan dan substansi normatifnya telah diserap ke dalam pasal-pasal konstitusi, sehingga rujukan utama konstitusi hanya terdiri atas Pembukaan dan Pasal-pasal
+- C. Penjelasan UUD 1945 hanya berlaku bagi daerah istimewa dan tidak berlaku bagi pemerintah pusat
+- D. Aturan Peralihan menyatakan seluruh isi UUD 1945 lama otomatis batal termasuk Pembukaannya
+- E. Jumlah pasal berubah menjadi 37 pasal tanpa ayat sama sekali sejak 2002
+
+**6.** Misalkan seluruh anggota MPR saat ini berjumlah **732 orang**. Sebuah usulan perubahan terhadap salah satu pasal non-NKRI dalam UUD 1945 diajukan secara tertulis oleh 260 anggota MPR disertai alasannya. Sidang paripurna dihadiri oleh **500 anggota MPR**, dan hasil pemungutan suara menunjukkan **340 anggota setuju** sementara 160 anggota menolak. Berdasarkan **Pasal 37 ayat (1)–(4) UUD 1945** pasca-amandemen, status hukum putusan tersebut adalah...
+
+- A. Sah disahkan menjadi amandemen karena 340 suara sudah melebihi dua pertiga dari 500 anggota yang hadir
+- B. Batal sejak awal karena syarat pengusulan minimal adalah 50% ditambah 1 seluruh anggota MPR
+- C. Sah disahkan karena dihadiri lebih dari separuh seluruh anggota MPR
+- D. **Tidak sah** disahkan menjadi perubahan UUD, karena meskipun usulan (minimal 244) dan kehadiran (minimal 488) terpenuhi, suara setuju belum mencapai minimal **50% + 1 dari *seluruh* anggota MPR** (minimal **367 suara**)
+- E. Sah apabila mendapat tanda tangan persetujuan tambahan dari Ketua Mahkamah Konstitusi
+
+**7.** Sebuah Rancangan Undang-Undang tentang pelindungan konsumen digital telah dibahas bersama dan **disetujui bersama** oleh DPR dan Presiden. Namun, hingga hari ke-40 sejak tanggal persetujuan bersama tersebut, Presiden belum juga menandatangani pengesahannya karena kesibukan agenda luar negeri. Berdasarkan **Pasal 20 ayat (5) UUD 1945**, akibat hukum terhadap RUU tersebut adalah...
+
+- A. RUU tersebut tetap sah menjadi undang-undang dan wajib diundangkan setelah melewati batas waktu 30 hari sejak disetujui bersama
+- B. RUU otomatis gugur dan tidak boleh diajukan kembali selama lima tahun periode DPR
+- C. RUU harus dikirim ulang kepada seluruh DPRD provinsi untuk dimintakan persetujuan mayoritas
+- D. RUU turun derajat secara otomatis menjadi Peraturan Pemerintah sementara selama satu tahun
+- E. Ketua MPR mengambil alih wewenang sebagai kepala negara sementara untuk membatalkan RUU
+
+**8.** Untuk menangani krisis gangguan distribusi energi nasional yang dinilai memenuhi kegentingan memaksa, Presiden menerbitkan sebuah **Perppu** pada saat DPR sedang berada dalam masa reses. Pada **persidangan berikutnya**, mayoritas fraksi DPR melakukan evaluasi dan memutuskan **tidak menyetujui** Perppu tersebut. Mengacu pada **Pasal 22 UUD 1945**, langkah konstitusional yang wajib dilakukan adalah...
+
+- A. Perppu tetap berlaku permanen karena hak subjektif kegentingan berada sepenuhnya di tangan Presiden
+- B. Perppu otomatis diubah menjadi Peraturan Presiden untuk menghindari pemeriksaan DPR
+- C. Perppu tersebut **harus dicabut** karena tidak mendapatkan persetujuan DPR
+- D. Perppu cukup ditunda penerapannya hingga masa jabatan Presiden berikutnya selesai
+- E. Perppu diserahkan kepada BPK untuk diaudit sebelum dapat diberlakukan kembali
+
+**9.** Ketika suatu wilayah menghadapi ancaman konflik keamanan yang memaksa pemerintah mengumumkan keadaan darurat terbatas, muncul usulan agar aparat mengesampingkan hak warga negara untuk **tidak disiksa** selama proses interogasi dan memberlakukan aturan pidana baru secara **berlaku surut** terhadap perbuatan masa lalu demi mempercepat penertiban. Menurut **Pasal 28I ayat (1) UUD 1945**, penilaian yang paling tepat terhadap usulan tersebut adalah...
+
+- A. Dapat dibenarkan selama disetujui gubernur setempat melalui peraturan kepala daerah
+- B. **Dilarang secara konstitusional**, karena hak untuk tidak disiksa dan hak tidak dituntut atas dasar hukum yang berlaku surut termasuk *non-derogable rights* yang tidak dapat dikurangi dalam keadaan apa pun
+- C. Boleh diterapkan sementara karena seluruh hak asasi manusia bersifat fleksibel saat keadaan darurat
+- D. Sah dijalankan apabila hanya menyasar tersangka warga negara asing di wilayah perbatasan
+- E. Hanya dilarang pada masa damai, namun diperbolehkan secara penuh pada masa perang terbuka
+
+**10.** Seorang pengguna media sosial mengunggah data pribadi dan alamat rumah seorang saksi perkara ke ruang publik sehingga mengancam keselamatan fisik saksi tersebut. Ketika dikenai sanksi berdasarkan undang-undang, ia berdalih bahwa tindakannya dilindungi mutlak oleh kebebasan berekspresi dalam UUD 1945. Tanggapan konstitusional paling tepat terhadap dalih itu mengacu pada **Pasal 28J ayat (2) UUD 1945** adalah...
+
+- A. Kebebasan berekspresi bersifat tak terbatas sehingga undang-undang apa pun tidak berwenang membatasinya
+- B. Hanya negara berstatus monarki yang boleh membatasi hak berekspresi warganya
+- C. Sanksi terhadap pelaku baru sah bila diatur dalam surat edaran internal kepolisian, bukan undang-undang
+- D. Pasal 28J hanya berlaku bagi aparatur sipil negara dan mengecualikan masyarakat sipil
+- E. Dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk pada pembatasan yang ditetapkan dengan **undang-undang** demi menghormati hak orang lain serta memenuhi tuntutan adil sesuai moral, nilai agama, keamanan, dan ketertiban umum dalam masyarakat demokratis
+
+**11.** Perhatikan dua fakta kebijakan daerah berikut:
+
+- (1) Seorang anak berusia 10 tahun dari keluarga kurang mampu tidak dipungut biaya sekolah saat menempuh jenjang SD negeri di desanya.
+- (2) DPRD bersama kepala daerah menyusun APBD tahun depan dengan mengalokasikan sedikitnya **20%** total belanja daerah untuk sektor pendidikan.
+
+Dasar pasal dan ayat **UUD 1945** yang paling tepat mewakili fakta **(1)** dan **(2)** secara berurutan adalah...
+
+- A. Pasal 31 ayat (1) dan Pasal 32 ayat (1)
+- B. Pasal 32 ayat (2) dan Pasal 34 ayat (1)
+- C. Pasal 31 ayat (2) dan Pasal 31 ayat (4)
+- D. Pasal 31 ayat (3) dan Pasal 33 ayat (4)
+- E. Pasal 34 ayat (2) dan Pasal 31 ayat (1)
+
+**12.** Pemerintah daerah bersama kementerian terkait membangun rumah sakit rujukan terpadu di kepulauan terpencil agar masyarakat tidak lagi terhalang biaya serta jarak jauh ketika membutuhkan layanan kesehatan. Kebijakan ini sekaligus menjaga prinsip bahwa pengelolaan ekonomi nasional wajib berkeadilan, berkelanjutan, dan berwawasan lingkungan. Kedua aspek tersebut masing-masing selaras dengan amanat konstitusi pada...
+
+- A. **Pasal 34 ayat (3)** (penyediaan fasilitas pelayanan kesehatan dan umum layak) dan **Pasal 33 ayat (4)** (demokrasi ekonomi berkelanjutan dan berkeadilan)
+- B. Pasal 33 ayat (1) dan Pasal 28A
+- C. Pasal 34 ayat (1) dan Pasal 31 ayat (2)
+- D. Pasal 32 ayat (2) dan Pasal 35
+- E. Pasal 36A dan Pasal 37 ayat (5)
+
+**13.** Pada akhir Perubahan Keempat UUD 1945 (Agustus 2002), **Mahkamah Konstitusi** belum resmi terbentuk secara fisik maupun struktur kelembagaan. Untuk mencegah kekosongan penegakan hukum tata negara pada masa transisi tersebut, **Aturan Peralihan Pasal III** menetapkan ketentuan...
+
+- A. Seluruh kewenangan uji materiil undang-undang dibekukan total hingga pemilu 2009
+- B. Kewenangan Mahkamah Konstitusi dialihkan sementara kepada MPR tanpa batas waktu
+- C. Komisi Yudisial wajib dibentuk lebih dahulu pada Agustus 2002 untuk mengambil alih tugas MK
+- D. Presiden bertindak sebagai hakim tunggal yang memutus sengketa hasil pemilu hingga tahun 2004
+- E. Mahkamah Konstitusi wajib dibentuk paling lambat **17 Agustus 2003**, dan sebelum dibentuk segala kewenangannya dilaksanakan sementara oleh **Mahkamah Agung**
+
+**14.** Setelah terbitnya Putusan MK No. 91/PUU-XVIII/2020 yang ditindaklanjuti melalui **UU No. 13 Tahun 2022** tentang Perubahan Kedua atas UU No. 12 Tahun 2011, DPR dan pemerintah wajib menjamin ***meaningful participation*** (partisipasi masyarakat yang bermakna) dalam menyusun undang-undang. Tiga hak pokok masyarakat dalam prinsip tersebut adalah...
+
+- A. Hak memveto langsung setiap RUU, hak membubarkan DPR, dan hak menulis ulang Pembukaan UUD
+- B. Hak untuk didengarkan pendapatnya, hak untuk dipertimbangkan pendapatnya, dan hak untuk memperoleh penjelasan atas jawaban terhadap masukan tersebut
+- C. Hak mengganti status UU menjadi Perda, hak ikut memutus kasasi di MA, dan hak menentukan tarif pajak daerah sepihak
+- D. Hak menerima honorarium sidang paripurna, hak mengajukan grasi pribadi, dan hak menunda pemilu nasional
+- E. Hak menghapus seluruh peraturan kementerian tanpa melalui prosedur peradilan
+
+**15.** Suatu daerah menerbitkan **Peraturan Daerah (Perda)** yang isinya melarang kegiatan usaha tertentu padahal **Undang-Undang** nasional di atasnya secara jelas mengizinkan kegiatan tersebut sepanjang memenuhi standar teknis. Di sisi lain, terdapat pula aturan **UU Sektoral** yang khusus mengatur tindak pidana korupsi yang berbeda ketentuan hukumnya dari ketentuan pidana umum dalam KUHP (keduanya sama-sama berbentuk undang-undang). Dua asas penyelesaian konflik norma hukum yang tepat digunakan untuk menilai kedua kasus tersebut secara berurutan adalah...
+
+- A. *Lex posteriori* untuk kasus pertama, dan *lex superiori* untuk kasus kedua
+- B. *Lex specialis* untuk kasus pertama, dan *lex posteriori* untuk kasus kedua
+- C. Keduanya wajib diselesaikan semata-mata menggunakan asas *lex posteriori*
+- D. ***Lex superiori derogat legi inferiori*** untuk kasus Perda vs UU (aturan lebih tinggi mengesampingkan yang lebih rendah), dan ***lex specialis derogat legi generali*** untuk kasus UU khusus vs UU umum yang sederajat
+- E. Asas retroaktif untuk kasus pertama, dan asas monopoli negara untuk kasus kedua
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| **1** | **C** | **6** | **D** | **11** | **C** |
+| **2** | **A** | **7** | **A** | **12** | **A** |
+| **3** | **D** | **8** | **C** | **13** | **E** |
+| **4** | **E** | **9** | **B** | **14** | **B** |
+| **5** | **B** | **10** | **E** | **15** | **D** |
+
+1. **Jawaban: C.** Metode **adendum** mempertahankan naskah asli UUD 1945 sebagai dokumen historis, lalu melampirkan naskah Perubahan Pertama hingga Keempat sebagai satu kesatuan utuh—disertai peniadaan Penjelasan resmi.
+2. **Jawaban: A.** **Alinea pertama** Pembukaan UUD 1945 memuat dalil anti-penjajahan yang menegaskan hak setiap bangsa untuk merdeka karena penjajahan bertentangan dengan perikemanusiaan dan perikeadilan.
+3. **Jawaban: D.** **Pokok Pikiran Kedua** berintikan cita-cita *keadilan sosial bagi seluruh rakyat* yang merupakan penjabaran langsung dari **Sila ke-5** Pancasila. *(Pengingat: Pokok Pikiran I = Sila ke-3; II = Sila ke-5; III = Sila ke-4; IV = Sila ke-1 dan ke-2).*
+4. **Jawaban: E.** Dua dari **lima kesepakatan dasar** MPR dalam mengubah UUD 1945 adalah **tidak mengubah Pembukaan** dan **mempertegas sistem presidensial** (bukan mengubahnya ke sistem parlementer).
+5. **Jawaban: B.** Pasca-amandemen keempat, Penjelasan resmi UUD 1945 telah **ditiadakan** dan hal-hal normatifnya dimasukkan langsung ke dalam pasal-pasal. Sesuai Pasal II Aturan Tambahan, susunan resmi konstitusi terdiri atas Pembukaan dan Pasal-pasal.
+6. **Jawaban: D.** Hitung syarat **Pasal 37 ayat (1)–(4)** dengan total anggota MPR = 732:
+   - Minimal pengusul (1/3 dari 732) = **244 anggota** (usul 260 → memenuhi).
+   - Minimal hadir (2/3 dari 732) = **488 anggota** (hadir 500 → memenuhi).
+   - Minimal setuju (50% + 1 dari **seluruh** 732 anggota, *bukan* dari 500 yang hadir) = 366 + 1 = **367 suara**. Karena hanya 340 setuju, putusan **tidak sah**. *(Inilah jebakan klasik perbandingan dengan aturan pra-amandemen yang memakai 2/3 dari yang hadir)*.
+7. **Jawaban: A.** Sesuai **Pasal 20 ayat (5) UUD 1945**, apabila RUU yang telah disetujui bersama DPR dan Presiden tidak disahkan dalam jangka waktu **30 hari**, RUU tersebut secara otomatis **sah menjadi undang-undang** dan wajib diundangkan.
+8. **Jawaban: C.** **Pasal 22 ayat (2) dan (3) UUD 1945** menegaskan bahwa Perppu wajib diajukan ke DPR pada persidangan berikutnya; apabila **tidak mendapat persetujuan**, Perppu tersebut **wajib dicabut**.
+9. **Jawaban: B.** Hak untuk tidak disiksa dan hak tidak dituntut berdasarkan hukum yang berlaku surut termasuk 7 ***non-derogable rights*** dalam **Pasal 28I ayat (1) UUD 1945**—yakni hak asasi yang **tidak dapat dikurangi dalam keadaan apa pun**.
+10. **Jawaban: E.** **Pasal 28J ayat (2) UUD 1945** menjadi klausula pengunci bahwa pelaksanaan hak dan kebebasan wajib tunduk pada pembatasan yang ditetapkan melalui **undang-undang** demi menghormati hak orang lain dan memenuhi tuntutan adil dalam masyarakat demokratis (moral, nilai agama, keamanan, dan ketertiban umum).
+11. **Jawaban: C.** Hati-hati jebakan ayat Pasal 31: **kewajiban** mengikuti pendidikan dasar dengan **biaya dari pemerintah** diatur dalam **Pasal 31 ayat (2)** (bukan ayat 1 yang berupa *hak* umum), sedangkan amanat prioritas anggaran pendidikan minimal **20% dari APBN dan APBD** diatur dalam **Pasal 31 ayat (4)**.
+12. **Jawaban: A.** Kewajiban negara menyediakan fasilitas pelayanan kesehatan dan fasilitas pelayanan umum yang layak termuat dalam **Pasal 34 ayat (3)**, sedangkan prinsip demokrasi ekonomi berkeadilan, berkelanjutan, dan berwawasan lingkungan diatur dalam **Pasal 33 ayat (4)**.
+13. **Jawaban: E.** **Aturan Peralihan Pasal III** UUD 1945 menetapkan tenggat pembentukan Mahkamah Konstitusi paling lambat **17 Agustus 2003**, dan selama belum terbentuk seluruh kewenangannya dijalankan sementara oleh **Mahkamah Agung**.
+14. **Jawaban: B.** Prinsip ***meaningful participation*** yang dikodifikasi dalam **UU No. 13 Tahun 2022** memuat tiga hak utama warga: hak untuk **didengarkan** pendapatnya, hak untuk **dipertimbangkan** pendapatnya, dan hak untuk memperoleh **penjelasan** atas jawaban terhadap pendapat yang disampaikan.
+15. **Jawaban: D.** Konflik **tidak sederajat** (Perda vs UU) diselesaikan dengan asas ***lex superiori derogat legi inferiori*** (aturan yang lebih tinggi mengalahkan yang lebih rendah). Sedangkan konflik **sederajat** antara aturan khusus (UU Tipikor) dan aturan umum (KUHP) diselesaikan dengan asas ***lex specialis derogat legi generali*** (aturan yang lebih khusus mengesampingkan yang umum).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

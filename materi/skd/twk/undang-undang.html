@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undang-Undang — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Undang-Undang</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Undang-Undang
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Wawasan Kebangsaan
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Undang-Undang
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep peraturan perundang-undangan vs keputusan, evolusi hierarki, asas pembentukan &amp; materi muatan, mekanisme UU vs Perppu, tahapan pembentukan UU, pembaruan hingga 2026, beserta 15 soal latihan HOTS dan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print">
+          <a
+            href="../../../index.html#twk"
+            class="group block rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Undang-Undang
+
+### 1. Konsep Dasar: Peraturan Perundang-undangan vs Keputusan
+
+Menurut **UU No. 12 Tahun 2011**, Peraturan Perundang-undangan adalah peraturan tertulis yang memuat norma hukum yang mengikat secara umum dan dibentuk atau ditetapkan oleh lembaga negara atau pejabat berwenang melalui prosedur yang ditetapkan dalam peraturan perundang-undangan.
+
+Di soal TWK, pembeda paling klasik adalah antara peraturan yang mengatur (**regeling**) dan keputusan yang menetapkan (**beschikking**):
+
+| **Aspek** | **Peraturan (Regeling)** | **Keputusan (Beschikking)** |
+| --- | --- | --- |
+| **Sifat Norma** | Umum-abstrak (berlaku bagi semua orang yang memenuhi unsur aturan) | Individual-konkret (ditujukan kepada subjek/objek tertentu) |
+| **Masa Berlaku** | Terus-menerus sampai dicabut atau diubah | Sekali selesai (*einmalig*) saat tujuannya terwujud |
+| **Contoh** | UU, PP, Perpres, Perda, Permen | Keppres pengangkatan menteri, SK pengangkatan CPNS, IMB/PBG individu |
+| **Jalur Gugatan** | *Judicial review* ke MK (jika UU) atau MA (jika di bawah UU) | Gugatan sengketa tata usaha negara ke **PTUN** |
+
+> **Catatan Konsep Negara Hukum:** Pembentukan Peraturan Perundang-undangan di Indonesia menempatkan **Pancasila** sebagai sumber dari segala sumber hukum negara (dasar ideologis & filosofis) dan **UUD NRI Tahun 1945** sebagai hukum dasar dalam Peraturan Perundang-undangan. Khusus UUD 1945, penempatannya dalam Lembaran Negara Republik Indonesia **bukan** merupakan dasar pemberlakuannya (Pasal 3 ayat 3 UU No. 12/2011).
+
+### 2. Sejarah Evolusi Tata Urutan Peraturan Perundang-undangan
+
+Perubahan posisi **TAP MPR** dan **Peraturan Menteri** adalah jebakan langganan dalam soal TWK:
+
+| **Dasar Hukum** | **Susunan Hierarki (Dari Tertinggi ke Terendah)** | **Catatan Penting / Perubahan Kunci** |
+| --- | --- | --- |
+| **TAP MPRS No. XX/MPRS/1966** | 1. UUD 1945<br>2. Ketetapan MPR<br>3. UU / Perppu<br>4. Peraturan Pemerintah<br>5. Keputusan Presiden<br>6. Peraturan Pelaksana lainnya (Permen, Inmen, dll.) | Pertama kali menata hierarki secara formal; **Permen & Inmen** masih masuk hierarki. |
+| **TAP MPR No. III/MPR/2000** | 1. UUD 1945<br>2. Ketetapan MPR<br>3. Undang-Undang<br>4. Perppu<br>5. Peraturan Pemerintah<br>6. Keputusan Presiden<br>7. Peraturan Daerah | **UU dan Perppu dipisah** (UU lebih tinggi dari Perppu); Perda masuk hierarki; Permen keluar dari hierarki. |
+| **UU No. 10 Tahun 2004** | 1. UUD NRI Tahun 1945<br>2. UU / Perppu<br>3. Peraturan Pemerintah<br>4. Peraturan Presiden<br>5. Peraturan Daerah | **TAP MPR dihapus** dari hierarki; istilah Keppres (bersifat mengatur) diganti **Perpres**; UU dan Perppu kembali **setara**. |
+| **UU No. 12 Tahun 2011** *(jo. UU 15/2019, UU 13/2022, & UU 1/2026)* | 1. UUD NRI Tahun 1945<br>2. Ketetapan MPR<br>3. UU / Perppu<br>4. Peraturan Pemerintah<br>5. Peraturan Presiden<br>6. Perda Provinsi<br>7. Perda Kabupaten/Kota | **TAP MPR dimasukkan kembali** (mencakup TAP MPRS/MPR yang masih berlaku); Perda dipisah tegas menjadi Provinsi dan Kab/Kota. |
+
+**Revisi Utama atas UU No. 12 Tahun 2011 (Hingga 2026):**
+
+- **UU No. 15 Tahun 2019 (Perubahan Pertama):** Memperkenalkan mekanisme ***carry over*** (**Pasal 71A**), yaitu RUU yang sudah memasuki tahap pembahasan Daftar Inventarisasi Masalah (DIM) di satu periode masa keanggotaan DPR dapat dilanjutkan pembahasannya oleh DPR periode berikutnya.
+- **UU No. 13 Tahun 2022 (Perubahan Kedua):** Menambahkan **metode *omnibus*** ke dalam teknik penyusunan peraturan, mengatur mekanisme **perbaikan kesalahan teknis** setelah persetujuan bersama DPR dan Presiden, memfasilitasi pembentukan peraturan secara elektronik, serta memperluas asas keterbukaan dan partisipasi masyarakat bermakna (*meaningful participation*) termasuk pada tahap pemantauan dan peninjauan.
+- **UU No. 1 Tahun 2026 tentang Penyesuaian Pidana (Berlaku 2 Januari 2026):** Mengubah **Pasal 15** UU No. 12/2011. Sebelumnya, Perda dapat memuat ancaman pidana kurungan paling lama 6 bulan **atau** denda paling banyak Rp50 juta. Mulai 2 Januari 2026, **Perda hanya dapat memuat ancaman pidana denda paling banyak kategori III** (Rp50.000.000 berdasarkan Pasal 79 UU No. 1/2023 tentang KUHP), tanpa lagi memuat ancaman pidana kurungan.
+
+### 3. Hierarki, Lembaga Pembentuk, dan Materi Muatan
+
+Diagram piramida berikut memvisualisasikan posisi tujuh jenjang peraturan perundang-undangan menurut **Pasal 7 ayat (1) UU No. 12 Tahun 2011**, mulai dari norma dasar tertinggi di puncak hingga aturan daerah di dasar:
+
+> **Koreksi Presisi pada Visual:** Perhatikan bahwa bagan di atas menulis `Perpu` (penulisan baku hukum: **Perppu**). Selain itu, keterangan *"ditetapkan DPR dan Presiden"* berlaku tepat untuk **Undang-Undang** (persetujuan bersama DPR dan disahkan Presiden), sedangkan **Perppu** ditetapkan sepihak oleh **Presiden** dalam hal ihwal kegentingan yang memaksa, lalu wajib dimintakan persetujuan DPR pada persidangan berikutnya.
+
+| **Jenjang (Pasal 7 ayat 1)** | **Lembaga Pembentuk** | **Materi Muatan Utama (Pasal 10–15 UU 12/2011)** |
+| --- | --- | --- |
+| **1. UUD NRI Tahun 1945** | MPR (perubahan pasal 37) | Hukum dasar negara; aturan pokok sistem ketatanegaraan, kelembagaan, dan HAM. |
+| **2. Ketetapan MPR (TAP MPR)** | MPR | TAP MPRS/MPR yang masih berlaku sesuai Ketetapan MPR No. I/MPR/2003 (bersifat mengatur ke dalam/tertentu). |
+| **3. UU / Perppu** | UU: DPR & Presiden<br>Perppu: Presiden (kontrol DPR) | **Pasal 10:** Pengaturan lebih lanjut UUD 1945; perintah suatu UU untuk diatur dengan UU; pengesahan perjanjian internasional tertentu; tindak lanjut putusan MK; dan/atau pemenuhan kebutuhan hukum masyarakat. **Perppu** memuat materi yang **sama dengan UU**. |
+| **4. Peraturan Pemerintah (PP)** | Presiden | **Pasal 12:** Materi untuk menjalankan **Undang-Undang** sebagaimana mestinya. |
+| **5. Peraturan Presiden (Perpres)** | Presiden | **Pasal 13:** Materi yang diperintahkan UU, melaksanakan PP, atau melaksanakan penyelenggaraan kekuasaan pemerintahan. |
+| **6. Perda Provinsi** | DPRD Provinsi & Gubernur | **Pasal 14:** Penyelenggaraan otonomi daerah, tugas pembantuan, kondisi khusus daerah, penjabaran aturan lebih tinggi. *(Pasal 15 pasca-UU 1/2026: sanksi pidana hanya denda maks. kategori III / Rp50 juta)*. |
+| **7. Perda Kab/Kota** | DPRD Kab/Kota & Bupati/Wali Kota | **Pasal 14:** Sama seperti Perda Provinsi pada lingkup kabupaten/kota. *(Pasal 15 pasca-UU 1/2026: sanksi pidana hanya denda maks. kategori III / Rp50 juta)*. |
+
+**Di Luar Hierarki Pasal 7 — Pasal 8 ayat (1) dan (2):**
+
+Peraturan perundang-undangan selain Pasal 7 ayat (1) meliputi peraturan yang ditetapkan oleh **MPR, DPR, DPD, MA, MK, BPK, KY, Bank Indonesia, Menteri**, badan/lembaga/komisi setingkat yang dibentuk dengan UU atau Pemerintah atas perintah UU, DPRD Provinsi, Gubernur, DPRD Kab/Kota, Bupati/Wali Kota, dan **Kepala Desa** atau setingkat.
+
+Agar sah dan mempunyai **kekuatan hukum mengikat**, peraturan Pasal 8 ayat (1) wajib memenuhi salah satu dari dua syarat pada **Pasal 8 ayat (2)**:
+
+1. **Diperintahkan** oleh Peraturan Perundang-undangan yang lebih tinggi; atau
+2. **Dibentuk berdasarkan kewenangan**.
+
+### 4. Asas Pembentukan (Pasal 5) vs Asas Materi Muatan (Pasal 6) & Asas Konflik Norma
+
+Paling sering dibalik di soal TWK: **Pasal 5** menilai **cara dan prosedur** pembuatannya (aspek formil), sedangkan **Pasal 6** menilai **isi/substansi** aturannya (aspek materiil).
+
+| **7 Asas Pembentukan — Pasal 5 (Formil)** | **10 Asas Materi Muatan — Pasal 6 ayat (1) (Materiil)** |
+| --- | --- |
+| 1. **Kejelasan tujuan** (tujuan jelas hendak dicapai) | 1. **Pengayoman** (melindungi & menciptakan ketenteraman) |
+| 2. **Kelembagaan atau pejabat pembentuk yang tepat** (batal demi hukum jika lembaga salah) | 2. **Kemanusiaan** (penghormatan HAM, harkat & martabat) |
+| 3. **Kesesuaian antara jenis, hierarki, dan materi muatan** | 3. **Kebangsaan** (mencerminkan sifat & watak bangsa majemuk) |
+| 4. **Dapat dilaksanakan** (efektif secara filosofis, sosiologis, yuridis) | 4. **Kekeluargaan** (musyawarah mufakat dalam keputusan) |
+| 5. **Kedayagunaan dan kehasilgunaan** (benar-benar dibutuhkan & bermanfaat) | 5. **Kenusantaraan** (kepentingan seluruh wilayah RI) |
+| 6. **Kejelasan rumusan** (bahasa hukum jelas, tidak multitafsir) | 6. **Bhinneka tunggal ika** (menghargai keragaman) |
+| 7. **Keterbukaan** *(UU 13/2022: mencakup hingga Pemantauan & Peninjauan, memberi akses publik terdampak)* | 7. **Keadilan** (proporsional bagi setiap warga negara) |
+| | 8. **Kesamaan kedudukan dalam hukum dan pemerintahan** |
+| | 9. **Ketertiban dan kepastian hukum** |
+| | 10. **Keseimbangan, keserasian, dan keselarasan** (antara kepentingan individu, masyarakat, bangsa & negara) |
+
+*(Catatan Pasal 6 ayat 2: Peraturan tertentu dapat memuat asas lain sesuai bidang hukumnya—misalnya asas legalitas dan praduga tak bersalah dalam hukum pidana, atau asas kebebasan berkontrak dan itikad baik dalam hukum perdata.)*
+
+**Asas Konflik Norma & Keberlakuan Hukum (Wajib Hafal):**
+
+- ***Lex superiori derogat legi inferiori***: Peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah.
+- ***Lex specialis derogat legi generali***: Peraturan yang bersifat khusus mengesampingkan peraturan yang bersifat umum *(berlaku untuk aturan yang setingkat)*.
+- ***Lex posteriori derogat legi priori***: Peraturan yang lebih baru mengesampingkan peraturan yang lebih lama *(berlaku untuk aturan yang setingkat & satu substansi)*.
+- ***Non-retroaktif***: Hukum pidana tidak berlaku surut (kecuali perubahan peraturan baru yang menguntungkan tersangka/terdakwa; jika perbuatan tersebut tidak lagi merupakan tindak pidana menurut aturan baru, proses hukum dihentikan demi hukum).
+- **Asas Fiksi Hukum**: Begitu sebuah peraturan diundangkan dalam Lembaran Negara/Berita Negara, setiap orang dianggap telah mengetahui hukum tersebut (*ignorantia jurist non excusat*).
+
+### 5. Mekanisme Kritis: UU vs Perppu & Pengujian Peraturan (*Judicial Review*)
+
+| **Aspek** | **Undang-Undang (UU)** | **Perppu** |
+| --- | --- | --- |
+| **Dasar Konstitusi** | Pasal 20 ayat (1)–(5) UUD 1945 | Pasal 22 ayat (1)–(3) UUD 1945 |
+| **Prasyarat** | Prosedur legislasi reguler (Prolegnas / kumulatif terbuka / urgensi tertentu) | **Hal ihwal kegentingan yang memaksa** *(uji parameternya dirujuk pada Putusan MK No. 138/PUU-VII/2009: kebutuhan mendesak, kekosongan hukum, dan tidak bisa diatasi lewat prosedur biasa)* |
+| **Lembaga Pembentuk** | DPR dan Presiden (persetujuan bersama) | Presiden (penilaian subjektif awal yang kemudian diuji secara objektif oleh DPR) |
+| **Status jika tidak disetujui / tidak ditandatangani** | Jika **sudah disetujui bersama** namun tidak disahkan Presiden dalam **30 hari**, RUU **tetap sah menjadi UU dan wajib diundangkan** (Pasal 20 ayat 5). | Wajib diajukan ke DPR pada **persidangan yang berikut**; jika **tidak mendapat persetujuan DPR**, Perppu **harus dicabut** (Pasal 22 ayat 2–3). |
+
+**Pengujian Peraturan Perundang-undangan (Pasal 9 UU No. 12/2011):**
+
+- **UU diduga bertentangan dengan UUD NRI 1945** → Diuji oleh **Mahkamah Konstitusi (MK)** *(mengenal uji formil atas prosedur pembentukan dan uji materiil atas substansi)*.
+- **Peraturan di bawah UU (PP, Perpres, Permen, Perda) diduga bertentangan dengan UU** → Diuji oleh **Mahkamah Agung (MA)**.
+
+### 6. Lima Tahapan Pembentukan Undang-Undang
+
+Berdasarkan Pasal 1 angka 1 UU No. 12 Tahun 2011 jo. UU 15/2019 dan UU 13/2022, pembentukan UU berjalan melalui lima tahapan berurutan:
+
+**1. Perencanaan (Prolegnas) — Jangka menengah 5 tahun & prioritas tahunan**
+
+Penyusunan **Program Legislasi Nasional (Prolegnas)** oleh DPR dan Pemerintah (di lingkungan Pemerintah dikoordinasikan oleh menteri bidang hukum). Prolegnas juga memuat **daftar kumulatif terbuka**, seperti pengesahan/pencabutan Perppu, APBN, serta pembentukan/pemekaran/penggabungan daerah.
+
+**2. Penyusunan RUU & Naskah Akademik — Pengecualian NA pada RUU penetapan/pencabutan Perppu & pencabutan UU**
+
+RUU berasal dari DPR, Presiden, atau DPD (untuk isu otonomi/daerah tertentu). RUU wajib disertai **Naskah Akademik**, kecuali untuk jenis tertentu seperti penetapan Perppu menjadi UU atau pencabutan UU/Perppu (cukup disertai keterangan pokok pikiran). Sebelum diajukan, dilakukan pengharmonisasian, pembulatan, dan pemantapan konsepsi.
+
+**3. Pembahasan Bersama (Tingkat I & II) — Keikutsertaan DPD hanya di Pembicaraan Tingkat I**
+
+Dibahas bersama oleh **DPR dan Presiden** untuk mendapat persetujuan bersama. Untuk RUU terkait otonomi daerah, hubungan pusat-daerah, pembentukan/pemekaran/penggabungan daerah, pengelolaan SDA/sumber daya ekonomi lain, serta perimbangan keuangan pusat-daerah, **DPD** wajib diikutsertakan—**hanya pada Pembicaraan Tingkat I**. Jika RUU telah memasuki pembahasan **DIM** saat masa DPR berakhir, RUU dapat di-***carry over*** ke periode berikutnya (Pasal 71A UU 15/2019).
+
+**4. Pengesahan oleh Presiden — Batas waktu 30 hari kalender (Pasal 20 ayat 5 UUD 1945)**
+
+Presiden mengesahkan RUU yang telah disetujui bersama. Perbaikan kesalahan teknis setelah persetujuan bersama diperbolehkan secara terbatas sesuai UU 13/2022. Jika Presiden tidak menandatanganinya dalam **30 hari** sejak disetujui bersama, RUU tetap **sah menjadi UU dan wajib diundangkan**.
+
+**5. Pengundangan — Awal berlakunya kekuatan hukum mengikat (asas fiksi hukum)**
+
+Penempatan UU dalam **Lembaran Negara (LN) RI** dan penjelasannya dalam **Tambahan Lembaran Negara (TLN) RI**, sedangkan peraturan menteri/lembaga tertentu ditempatkan dalam **Berita Negara (BN) RI**. Pengundangan resmi menjadikan aturan mengikat umum.
+
+> **Standar *Meaningful Participation* (Putusan MK No. 91/PUU-XVIII/2020 & UU 13/2022):** Keterlibatan publik tidak sekadar formalitas rapat, tetapi wajib memenuhi **tiga hak**:
+>
+> 1. *Right to be heard* — hak untuk didengarkan pendapatnya;
+> 2. *Right to be considered* — hak agar pendapatnya dipertimbangkan;
+> 3. *Right to be explained* — hak memperoleh penjelasan atau jawaban atas masukan yang diberikan.
+
+### 7. Daftar Undang-Undang Strategis & Pembaruan Terkini (Hingga 2026)
+
+| **Undang-Undang** | **Berlaku** | **Pokok Materi yang Rawan Muncul di TWK** |
+| --- | --- | --- |
+| **UU No. 1 Tahun 2023 (KUHP Nasional)** | 2 Januari 2026 | Menggantikan KUHP warisan kolonial; mengatur sistem pidana modern (termasuk pidana kerja sosial & 8 kategori denda Pasal 79; Kategori III = Rp50 juta); memperluas definisi "surat" mencakup data elektronik (Pasal 148). |
+| **UU No. 20 Tahun 2025 (KUHAP Baru)** | 2 Januari 2026 *(diundangkan 17 Des 2025)* | Mencabut **UU No. 8 Tahun 1981**; memperkuat hak tersangka, terdakwa, saksi, korban & disabilitas; mempertegas bukti elektronik sebagai alat bukti beserta kewajiban autentikasi. |
+| **UU No. 1 Tahun 2026 (Penyesuaian Pidana)** | 2 Januari 2026 | Menyesuaikan ancaman pidana di berbagai UU sektoral & Perda dengan Buku Kesatu KUHP Nasional; mengubah **Pasal 15 UU 12/2011** (Perda hanya boleh memuat pidana denda maks. kategori III). |
+| **UU No. 20 Tahun 2023 (ASN)** | 31 Oktober 2023 | Mencabut UU No. 5/2014; menegaskan ASN terdiri atas **PNS dan PPPK**, nilai dasar **BerAKHLAK**, netralitas politik, sistem merit, dan batas usia pensiun jabatan manajerial (60 thn JPT; 58 thn administrator & pengawas). |
+| **UU No. 1 Tahun 2024 (ITE Perubahan Kedua)** | 2 Januari 2024 | Merevisi UU 11/2008 jo. UU 19/2016 terkait ketentuan tindak pidana informasi elektronik, penghasutan/kebencian, serta penyesuaian aturan tanda tangan dan bukti elektronik. |
+| **UU No. 27 Tahun 2022 (PDP)** | 2022 | Payung hukum **Pelindungan Data Pribadi** di ruang digital dan sektor pelayanan publik/swasta. |
+| **UU No. 17 Tahun 2023 (Kesehatan)** | 2023 | Integrasi/omnibus regulasi sektor kesehatan; diturunkan melalui **PP No. 28 Tahun 2024**. |
+| **UU No. 61 Tahun 2024 (Kementerian Negara)** | 15 Oktober 2024 | Mengubah UU 39/2008; menghapus batas kaku sebelumnya sehingga jumlah keseluruhan kementerian ditetapkan sesuai kebutuhan penyelenggaraan pemerintahan oleh Presiden. |
+| **UU No. 3 Tahun 2025 (TNI)** | 26 Maret 2025 | Mengubah UU 34/2004 mengenai kedudukan TNI, tugas TNI, penempatan prajurit pada kementerian/lembaga, dan usia masa dinas keprajuritan. |
+| **UU No. 1/2025 & UU No. 16/2025 (BUMN)** | Feb & Okt 2025 | Perubahan ketiga dan keempat atas UU 19/2003; mencakup pemisahan fungsi pengawasan dan operasional, nomenklatur kelembagaan BUMN, serta saham seri A Dwiwarna. |
+
+## II. 15 Soal Latihan HOTS TWK Undang-Undang
+
+**1.** Seorang kepala dinas di tingkat kementerian menolak menjalankan sebuah Peraturan Menteri (Permen) dengan alasan jenis Permen tidak tercantum di dalam daftar 7 hierarki peraturan perundang-undangan pada Pasal 7 ayat (1) UU No. 12 Tahun 2011. Tinjauan yuridis yang paling tepat terhadap argumen tersebut adalah...
+
+- **A.** Benar, karena hanya 7 jenis peraturan pada Pasal 7 ayat (1) yang memiliki kekuatan hukum mengikat di Indonesia.
+- **B.** Benar, karena menurut sistem presidensial, menteri hanya berwenang menerbitkan keputusan administratif, bukan peraturan tertulis.
+- **C.** Salah, karena Permen termasuk jenis peraturan yang diakui dalam Pasal 8 ayat (1) dan mengikat sepanjang diperintahkan peraturan lebih tinggi atau dibentuk berdasarkan kewenangan.
+- **D.** Salah, karena sejak UU No. 13 Tahun 2022 disahkan, posisi Permen dikembalikan langsung ke dalam Pasal 7 ayat (1) tepat di bawah Perpres.
+- **E.** Salah, karena Permen mempunyai kedudukan setara dengan Peraturan Presiden sehingga otomatis mengikat seluruh warga negara.
+
+**2.** Sebuah sengketa perdagangan melibatkan ketentuan umum mengenai jangka waktu penguasaan hak guna atas tanah dalam peraturan setingkat Undang-Undang yang bersifat umum, sementara terdapat Undang-Undang sektoral lain yang mengatur jangka waktu berbeda secara khusus untuk kawasan strategis tertentu. Jika kedua aturan tersebut sama-sama masih berlaku dan berjenjang setara, asas hukum yang digunakan untuk menentukan aturan mana yang diterapkan dalam kasus khusus tersebut adalah...
+
+- **A.** *Lex specialis derogat legi generali*
+- **B.** *Lex superiori derogat legi inferiori*
+- **C.** *Lex posteriori derogat legi priori*
+- **D.** *Non-retroaktif*
+- **E.** Asas fiksi hukum
+
+**3.** Dalam rapat perumusan sebuah Rancangan Undang-Undang, tim perancang menyoroti dua kelemahan naskah: (1) terdapat beberapa kalimat pasal yang bertele-tele dan menimbulkan multitafsir di kalangan aparat pelaksana; dan (2) substansi pasal dinilai belum menjamin rasa tenteram dan perlindungan bagi masyarakat rentan. Kedua kelemahan tersebut secara berturut-turut melanggar...
+
+- **A.** Asas pengayoman (Pasal 5) dan asas kejelasan rumusan (Pasal 6).
+- **B.** Asas kejelasan tujuan (Pasal 5) dan asas ketertiban dan kepastian hukum (Pasal 6).
+- **C.** Asas dapat dilaksanakan (Pasal 5) dan asas kedayagunaan dan kehasilgunaan (Pasal 5).
+- **D.** Asas kejelasan rumusan (Pasal 5) dan asas pengayoman (Pasal 6).
+- **E.** Asas keterbukaan (Pasal 5) dan asas keseimbangan, keserasian, dan keselarasan (Pasal 6).
+
+**4.** Karena menghadapi situasi krisis mendesak yang berpotensi menimbulkan kekosongan hukum, Presiden menerbitkan sebuah Peraturan Pemerintah Pengganti Undang-Undang (Perppu). Pada masa persidangan DPR yang berikutnya, mayoritas fraksi di DPR menolak memberikan persetujuan terhadap Perppu tersebut. Berdasarkan Pasal 22 ayat (3) UUD NRI Tahun 1945, konsekuensi hukum wajib yang terjadi adalah...
+
+- **A.** Perppu tersebut secara otomatis berubah status menjadi Peraturan Pemerintah.
+- **B.** Perppu tersebut harus dicabut.
+- **C.** Perppu tetap berlaku selama 30 hari berikutnya hingga Presiden mengesahkan perubahannya.
+- **D.** Perppu diajukan langsung kepada Mahkamah Konstitusi untuk ditentukan keberlakuannya.
+- **E.** DPR mengambil alih kewenangan Presiden untuk menerbitkan Perppu pengganti.
+
+**5.** Sebuah RUU telah selesai dibahas bersama oleh DPR dan Presiden serta memperoleh persetujuan bersama dalam rapat paripurna. Namun, karena dinamika politik, Presiden tidak menandatangani RUU tersebut hingga melewati hari ke-30 sejak tanggal persetujuan bersama. Sesuai Pasal 20 ayat (5) UUD NRI Tahun 1945, status hukum RUU tersebut adalah...
+
+- **A.** Gugur demi hukum dan wajib diusulkan kembali dari tahap Prolegnas tahun berikutnya.
+- **B.** Ditarik kembali untuk dibahas ulang dalam Pembicaraan Tingkat I bersama DPD.
+- **C.** Menunggu tanda tangan Ketua DPR dan Ketua MPR sebagai pengganti tanda tangan Presiden.
+- **D.** Ditangguhkan keberlakuannya hingga Presiden menyatakan persetujuan tertulis pada periode sidang baru.
+- **E.** Tetap sah menjadi Undang-Undang dan wajib diundangkan.
+
+**6.** Perhatikan dua produk hukum berikut:
+
+(1) Peraturan Presiden mengenai Rencana Kerja Pemerintah Tahun 2027.
+
+(2) Keputusan Presiden mengenai pengangkatan seorang pejabat eselon I tertentu di kementerian.
+
+Perbedaan sifat hukum antara produk (1) dan produk (2) adalah...
+
+- **A.** Produk (1) bersifat *regeling* (mengatur umum-abstrak), sedangkan produk (2) bersifat *beschikking* (menetapkan individual-konkret).
+- **B.** Produk (1) bersifat *beschikking*, sedangkan produk (2) bersifat *regeling*.
+- **C.** Kedua produk sama-sama bersifat *regeling* karena sama-sama diterbitkan oleh Presiden.
+- **D.** Produk (1) diuji melalui PTUN, sedangkan produk (2) diuji melalui Mahkamah Agung.
+- **E.** Produk (2) kedudukannya lebih tinggi dari produk (1) dalam hierarki Pasal 7 ayat (1) UU No. 12/2011.
+
+**7.** Sebuah organisasi pengusaha menilai bahwa ketentuan tarif retribusi dalam sebuah Peraturan Daerah Provinsi bertentangan secara substansial dengan Undang-Undang tentang Hubungan Keuangan antara Pemerintah Pusat dan Pemerintah Daerah. Jalur hukum *judicial review* yang tepat untuk ditempuh oleh organisasi tersebut adalah...
+
+- **A.** Mengajukan uji formil dan uji materiil kepada Mahkamah Konstitusi.
+- **B.** Mengajukan pembatalan Perda secara langsung kepada Dewan Perwakilan Daerah.
+- **C.** Mengajukan permohonan hak uji materiil kepada Mahkamah Agung.
+- **D.** Mengajukan gugatan pembatalan Perda kepada Pengadilan Tata Usaha Negara.
+- **E.** Meminta pendapat hukum yang mengikat dari Badan Pemeriksa Keuangan.
+
+**8.** Dinamika sejarah ketatanegaraan Indonesia menunjukkan bahwa **Ketetapan MPR (TAP MPR)** tidak selalu tercantum dalam hierarki peraturan perundang-undangan. Pada regulasi manakah TAP MPR sempat **dihapus** dari tata urutan peraturan perundang-undangan sebelum akhirnya dikembalikan lagi oleh UU No. 12 Tahun 2011?
+
+- **A.** TAP MPRS No. XX/MPRS/1966
+- **B.** UU No. 10 Tahun 2004
+- **C.** TAP MPR No. III/MPR/2000
+- **D.** UU No. 15 Tahun 2019
+- **E.** UU No. 13 Tahun 2022
+
+**9.** Pada pertengahan tahun 2026, sebuah DPRD Kabupaten menyusun Rancangan Perda tentang ketertiban umum dan mencantumkan ancaman pidana berupa **"kurungan paling lama 6 bulan atau denda paling banyak Rp100.000.000"**. Berdasarkan perubahan Pasal 15 UU No. 12 Tahun 2011 oleh **UU No. 1 Tahun 2026 tentang Penyesuaian Pidana** (yang berlaku mulai 2 Januari 2026), rumusan ancaman pidana tersebut keliru karena...
+
+- **A.** Perda sama sekali tidak boleh memuat sanksi apa pun termasuk biaya paksaan penegakan hukum.
+- **B.** Perda wajib mencantumkan ancaman pidana penjara paling singkat 1 tahun.
+- **C.** Ancaman pidana kurungan di dalam Perda hanya dibatasi paling lama 3 bulan dan denda maksimal Rp200 juta.
+- **D.** Perda hanya boleh memuat pidana denda kategori I yaitu paling banyak Rp1.000.000.
+- **E.** Perda hanya dapat memuat ancaman pidana denda paling banyak kategori III (Rp50.000.000), bukan ancaman pidana kurungan.
+
+**10.** Panitia legislasi mengaku telah memenuhi asas keterbukaan karena mengunggah draf RUU ke situs web dua hari sebelum rapat paripurna dan membuka satu sesi seremonial tanpa pernah membahas ataupun menjelaskan alasan ditolaknya ratusan masukan tertulis dari organisasi profesi terdampak. Ditinjau dari standar ***meaningful participation*** (partisipasi masyarakat yang bermakna) menurut Putusan MK No. 91/PUU-XVIII/2020, prosedur tersebut belum memenuhi unsur...
+
+- **A.** *Right to vote* dan *right to appeal*.
+- **B.** *Right to be heard* saja, karena draf sudah diunggah.
+- **C.** *Right to privacy* dan *right to be silent*.
+- **D.** *Right to be considered* dan *right to be explained*.
+- **E.** *Right to legislate* dan *right to veto*.
+
+**11.** Menjelang berakhirnya masa jabatan DPR periode berjalan, terdapat sebuah RUU prioritas yang pembahasannya sudah masuk sampai tahap pembahasan **Daftar Inventarisasi Masalah (DIM)**. Agar proses legislasi tidak mengulang dari awal pada periode DPR berikutnya, mekanisme yang dapat diterapkan berdasarkan **Pasal 71A UU No. 15 Tahun 2019** adalah...
+
+- **A.** *Carry over*, yaitu menyampaikan hasil pembahasan tersebut kepada DPR periode berikutnya untuk dilanjutkan.
+- **B.** *Omnibus drafting*, yaitu menggabungkan RUU tersebut ke dalam UU APBN tahun berjalan.
+- **C.** *Judicial review* terlebih dahulu ke Mahkamah Konstitusi sebelum DPR baru dilantik.
+- **D.** Penerbitan Perppu otomatis oleh Ketua DPR untuk sementara waktu.
+- **E.** Pengesahan sepihak oleh Presiden tanpa menunggu persetujuan DPR periode baru.
+
+**12.** Mulai tanggal **2 Januari 2026**, sistem peradilan pidana Indonesia mengalami pembaruan fundamental. Pernyataan berikut yang **paling tepat** menggambarkan perubahan legislasi pidana nasional yang resmi berlaku sejak tanggal tersebut adalah...
+
+- **A.** KUHAP lama (UU No. 8/1981) tetap berlaku penuh, sedangkan KUHP Nasional ditunda hingga tahun 2029.
+- **B.** UU No. 1 Tahun 2023 (KUHP Nasional) dan UU No. 20 Tahun 2025 (KUHAP Baru yang mencabut UU No. 8/1981) mulai berlaku, termasuk pengakuan bukti elektronik sebagai alat bukti.
+- **C.** KUHP lama tetap berlaku berdampingan dengan UU No. 20 Tahun 2025 tanpa ada UU penyesuaian pidana.
+- **D.** Bukti dokumen digital tidak diakui sebagai "surat" dalam hukum pidana umum meskipun KUHP baru telah berlaku.
+- **E.** UU No. 1 Tahun 2026 mencabut seluruh ketentuan dalam UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+
+**13.** Pemerintah dan DPR tengah membahas sebuah RUU strategis tentang perimbangan keuangan antara pemerintah pusat dan daerah serta pemekaran wilayah provinsi baru. Berdasarkan UU No. 12 Tahun 2011, ruang lingkup keikutsertaan **Dewan Perwakilan Daerah (DPD)** dalam pembahasan RUU tersebut adalah...
+
+- **A.** Tidak memiliki kewenangan apa pun sejak penyusunan hingga pengesahan.
+- **B.** Memiliki hak veto untuk membatalkan RUU apabila tidak disetujui dalam Rapat Paripurna DPR.
+- **C.** Ikut serta membahas RUU tersebut bersama DPR dan Pemerintah hanya pada Pembicaraan Tingkat I.
+- **D.** Ikut memberikan persetujuan bersama sekaligus menandatangani pengesahan bersama Presiden pada Pembicaraan Tingkat II.
+- **E.** Menggantikan peran DPR sepenuhnya sebagai pemegang kekuasaan pembentuk Undang-Undang di bidang keuangan daerah.
+
+**14.** Salah satu prinsip krusial dalam **UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara** (yang mencabut UU No. 5/2014) adalah kepastian jenjang jabatan, nilai dasar, dan batas usia pensiun. Berikut ini ketentuan yang **benar** sesuai UU No. 20 Tahun 2023 adalah...
+
+- **A.** Pegawai ASN hanya terdiri dari PNS Pusat dan PNS Daerah, tidak mencakup PPPK.
+- **B.** Pegawai ASN diperbolehkan aktif menjadi pengurus partai politik sepanjang mengajukan cuti tahunan.
+- **C.** Batas usia pensiun Pejabat Pimpinan Tinggi Pratama disamakan dengan Pejabat Pengawas, yakni 56 tahun.
+- **D.** Batas usia pensiun Jabatan Manajerial ditetapkan 60 tahun untuk pejabat pimpinan tinggi utama/madya/pratama, dan 58 tahun untuk pejabat administrator serta pengawas.
+- **E.** Manajemen ASN tidak lagi mewajibkan digitalisasi karena seluruh layanan dikembalikan secara manual di tiap daerah.
+
+**15.** Suatu ketentuan mengatur tata cara teknis pelaksanaan *suatu pasal dalam Undang-Undang* tentang layanan publik secara nasional tanpa adanya kondisi darurat. Jenis peraturan perundang-undangan yang paling tepat menurut pembagian materi muatan dalam **UU No. 12 Tahun 2011** untuk memuat aturan pelaksana tersebut adalah...
+
+- **A.** Ketetapan MPR (Pasal 7 ayat 1 huruf b).
+- **B.** Peraturan Daerah Provinsi (Pasal 14).
+- **C.** Peraturan Pemerintah Pengganti Undang-Undang (Pasal 11).
+- **D.** Undang-Undang baru yang setingkat dengan UU pokoknya (Pasal 10).
+- **E.** Peraturan Pemerintah (Pasal 12).
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| **1** | **C** | **6** | **A** | **11** | **A** |
+| **2** | **A** | **7** | **C** | **12** | **B** |
+| **3** | **D** | **8** | **B** | **13** | **C** |
+| **4** | **B** | **9** | **E** | **14** | **D** |
+| **5** | **E** | **10** | **D** | **15** | **E** |
+
+**1. Jawaban: C**
+
+Menurut **Pasal 8 ayat (1)** UU No. 12 Tahun 2011, peraturan yang ditetapkan oleh Menteri tetap diakui keberadaannya sebagai jenis peraturan perundang-undangan di luar daftar 7 hierarki Pasal 7 ayat (1). Menurut **Pasal 8 ayat (2)**, Permen memiliki kekuatan hukum mengikat sepanjang *diperintahkan oleh peraturan perundang-undangan yang lebih tinggi* atau *dibentuk berdasarkan kewenangan*. Opsi D keliru karena UU 13/2022 tidak memasukkan Permen ke Pasal 7 ayat (1), sedangkan opsi E keliru karena Permen tidak setara dengan Perpres.
+
+**2. Jawaban: A**
+
+Konflik norma antara dua aturan **setingkat** (sama-sama Undang-Undang) di mana salah satu bersifat umum dan yang lain bersifat khusus untuk kawasan/subjek tertentu diselesaikan dengan asas ***lex specialis derogat legi generali*** (aturan khusus mengesampingkan aturan umum). Opsi B hanya berlaku untuk jenjang berbeda (tinggi vs rendah), opsi C untuk aturan baru vs lama dengan objek yang sama, opsi D terkait keberlakuan surut hukum pidana, dan opsi E terkait anggapan bahwa setiap warga mengetahui hukum yang telah diundangkan.
+
+**3. Jawaban: D**
+
+Kalimat pasal yang bertele-tele dan multitafsir melanggar **asas kejelasan rumusan**, yang termasuk **asas pembentukan (Pasal 5)**. Sementara itu, substansi pasal yang belum melindungi dan menciptakan ketenteraman bagi masyarakat rentan melanggar **asas pengayoman**, yang termasuk **asas materi muatan (Pasal 6 ayat 1)**. Opsi A tertukar pasal; opsi B, C, dan E tidak sesuai dengan definisi masing-masing asas.
+
+**4. Jawaban: B**
+
+**Pasal 22 ayat (2) dan (3) UUD NRI Tahun 1945** menyatakan secara tegas bahwa Perppu harus mendapat persetujuan DPR dalam persidangan yang berikut, dan *"jika tidak mendapat persetujuan, maka peraturan pemerintah itu harus dicabut"*. Opsi A, C, D, dan E tidak memiliki dasar konstitusional.
+
+**5. Jawaban: E**
+
+Sesuai **Pasal 20 ayat (5) UUD NRI Tahun 1945**: *"Dalam hal rancangan undang-undang yang telah disetujui bersama tersebut tidak disahkan oleh Presiden dalam waktu tiga puluh hari semenjak rancangan undang-undang tersebut disetujui, rancangan undang-undang tersebut sah menjadi undang-undang dan wajib diundangkan"*. Ini mencegah kebuntuan legislasi karena Presiden sebelumnya sudah ikut menyetujui RUU tersebut bersama DPR.
+
+**6. Jawaban: A**
+
+Perpres yang mengatur RKP berlaku umum-abstrak untuk penyelenggaraan negara (**regeling**), sedangkan Keppres pengangkatan seorang pejabat tertentu ditujukan kepada individu yang konkret dan bersifat sekali selesai (**beschikking**). Karena itu, uji terhadap *regeling* di bawah UU dilakukan di MA, sementara sengketa atas *beschikking* pejabat TUN diajukan ke PTUN (bukan sebaliknya seperti pada opsi D).
+
+**7. Jawaban: C**
+
+Menurut **Pasal 9 ayat (2) UU No. 12 Tahun 2011**, apabila suatu peraturan perundang-undangan di bawah Undang-Undang (seperti PP, Perpres, Permen, atau **Perda**) diduga bertentangan dengan Undang-Undang, pengujiannya dilakukan oleh **Mahkamah Agung (MA)**. MK hanya berwenang menguji UU terhadap UUD 1945.
+
+**8. Jawaban: B**
+
+TAP MPR masuk hierarki di era **TAP MPRS No. XX/MPRS/1966** dan **TAP MPR No. III/MPR/2000**, lalu **dihapus** pada era **UU No. 10 Tahun 2004** (urutannya saat itu hanya: UUD 1945, UU/Perppu, PP, Perpres, Perda). Barulah pada **UU No. 12 Tahun 2011**, TAP MPR kembali ditempatkan tepat di bawah UUD NRI Tahun 1945.
+
+**9. Jawaban: E**
+
+**UU No. 1 Tahun 2026 tentang Penyesuaian Pidana** (mulai berlaku **2 Januari 2026**) mengubah ketentuan **Pasal 15 UU No. 12 Tahun 2011**. Aturan baru tersebut menegaskan bahwa *Perda hanya dapat memuat ancaman pidana denda paling banyak kategori III* (nominal kategori III merujuk Pasal 79 KUHP Nasional yaitu **Rp50.000.000**). Perda tidak lagi menggunakan ancaman pidana kurungan 6 bulan seperti rumusan lama tahun 2011.
+
+**10. Jawaban: D**
+
+Dalam konstruksi *meaningful participation* pada **Putusan MK No. 91/PUU-XVIII/2020**, tiga hak publik yang wajib dipenuhi adalah: (1) hak untuk didengarkan (*right to be heard*), (2) hak untuk dipertimbangkan (*right to be considered*), dan (3) hak untuk memperoleh penjelasan (*right to be explained*). Karena panitia sama sekali tidak membahas masukan maupun menjelaskan alasan penolakan, unsur yang dilanggar adalah *right to be considered* dan *right to be explained*.
+
+**11. Jawaban: A**
+
+Sistem keberlanjutan (**carry over**) diatur dalam **Pasal 71A UU No. 15 Tahun 2019**: jika pembahasan RUU telah memasuki pembahasan **Daftar Inventarisasi Masalah (DIM)** pada periode masa keanggotaan DPR saat itu, hasil pembahasan dapat disampaikan kepada DPR periode berikutnya untuk diteruskan.
+
+**12. Jawaban: B**
+
+Per **2 Januari 2026**, **UU No. 1 Tahun 2023 (KUHP Nasional)** dan **UU No. 20 Tahun 2025 (KUHAP Baru**, diundangkan 17 Desember 2025 dan mencabut KUHAP lama UU No. 8/1981) resmi berlaku bersamaan dengan **UU No. 1 Tahun 2026 (Penyesuaian Pidana)**. KUHP baru (Pasal 148) mengakui data/dokumen elektronik sebagai surat, dan KUHAP baru mengakui bukti elektronik sebagai alat bukti beserta syarat autentikasinya.
+
+**13. Jawaban: C**
+
+Menurut UU No. 12 Tahun 2011, untuk RUU yang berkaitan dengan otonomi daerah, hubungan pusat-daerah, pembentukan/pemekaran/penggabungan daerah, pengelolaan SDA/ekonomi lainnya, dan perimbangan keuangan pusat-daerah, **keikutsertaan DPD dilakukan hanya pada Pembicaraan Tingkat I**. DPD tidak ikut pada pengambilan keputusan/persetujuan akhir bersama Presiden.
+
+**14. Jawaban: D**
+
+Berdasarkan **UU No. 20 Tahun 2023 tentang ASN** (yang mencabut UU No. 5/2014), batas usia pensiun **Jabatan Manajerial** ditetapkan **60 tahun** bagi pejabat pimpinan tinggi utama, madya, dan pratama, serta **58 tahun** bagi pejabat administrator dan pengawas. Opsi A salah karena ASN meliputi PNS dan PPPK; opsi B salah karena ASN wajib netral dari intervensi partai politik; opsi E salah karena UU 20/2023 justru mendorong digitalisasi manajemen ASN.
+
+**15. Jawaban: E**
+
+Menurut **Pasal 12 UU No. 12 Tahun 2011**, materi muatan **Peraturan Pemerintah (PP)** berisi materi untuk **menjalankan Undang-Undang sebagaimana mestinya**. Perppu hanya diterbitkan dalam kegentingan memaksa (opsi C), UU baru bukan instrumen teknis pelaksana pasal UU (opsi D), sedangkan Perda hanya berlaku untuk otonomi dan kondisi khusus daerah (opsi B).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

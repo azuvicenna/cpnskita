@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operasi Bilangan — TIU · CPNSKita</title>
+  <title>Kombinatorika — TIU · CPNSKita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -343,13 +343,13 @@
       <span aria-hidden="true">/</span>
       <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
       <span aria-hidden="true">/</span>
-      <span class="text-[#0F1E25]">Operasi Bilangan</span>
+      <span class="text-[#0F1E25]">Kombinatorika</span>
     </nav>
 
     <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
         <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
-          TIU · Sub-bab 01
+          TIU · Kombinatorika
         </span>
         <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
           Numerik
@@ -360,10 +360,10 @@
       </div>
 
       <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
-        Operasi Bilangan
+        Kombinatorika
       </h1>
       <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
-        Urutan operasi hitung (KABATAKU), sifat operasi, pecahan, desimal, persen, serta trik hitung cepat untuk soal TIU.
+        Kaidah pencacahan, faktorial, permutasi, kombinasi, trik cepat soal TIU, serta 15 soal latihan lengkap dengan pembahasannya.
       </p>
     </section>
 
@@ -390,21 +390,13 @@
           <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
         </article>
 
-        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <nav aria-label="Navigasi kembali" class="no-print grid grid-cols-1 gap-4">
           <a
             href="../../../index.html#tiu"
             class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
             <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
-          </a>
-
-          <a
-            href="konversi-bilangan.html"
-            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#FFD400] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all text-left sm:text-right cursor-pointer"
-          >
-            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0088C2] group-hover:text-[#0F1E25]">Materi Berikutnya →</div>
-            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">02 · Konversi Bilangan</div>
           </a>
         </nav>
       </div>
@@ -413,124 +405,95 @@
 
   <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
   <script type="text/markdown" id="markdownSource">
-## 1. Urutan Operasi Hitung (KABATAKU)
+## Bagian 1: Ringkasan Materi & Rumus Cepat
 
-Dalam mengerjakan soal hitungan campuran TIU, kerjakan secara berurutan dari prioritas tertinggi ke terendah:
+Pada soal TIU, kombinatorika menguji kemampuan menghitung banyaknya kemungkinan susunan atau pemilihan tanpa harus mendaftar satu per satu. Kunci utamanya: tentukan dulu apakah **urutan penting** (permutasi) atau **tidak penting** (kombinasi).
 
-1. **Kurung** `()`, `[]`, `{}`
-2. **Pangkat dan Akar** ($a^n$, $\sqrt{a}$)
-3. **Perkalian dan Pembagian** ($\times$, $\div$) — sama kuat, kerjakan dari **kiri ke kanan**
-4. **Penjumlahan dan Pengurangan** ($+$, $-$) — sama kuat, kerjakan dari **kiri ke kanan**
+### 1. Kaidah Pencacahan & Faktorial
 
-> **Catatan cepat:** Jangan tergoda menjumlahkan dari kiri ke kanan sebelum memproses perkalian atau pembagian. Satu kesalahan urutan langsung mengarah ke opsi jebakan.
+- **Aturan Perkalian (AND):** Jika tahap 1 punya $m$ cara dan tahap 2 punya $n$ cara (berurutan/bersamaan), totalnya $m \times n$.
+- **Aturan Penjumlahan (OR):** Jika pilihan saling lepas (tidak bisa terjadi bersamaan), totalnya $m + n$.
+- **Faktorial:** $n! = n \times (n-1) \times \dots \times 1$, dengan definisi khusus **$0! = 1$**.
 
-**Contoh 1:** Hitung nilai $24 + 36 \div 6 \times 2 - 5$.
+### 2. Permutasi (Urutan Diperhatikan)
 
-$$
-\begin{aligned}
-24 + 36 \div 6 \times 2 - 5 &= 24 + (6 \times 2) - 5 \\
-&= 24 + 12 - 5 \\
-&= 31
-\end{aligned}
-$$
+- **Permutasi $r$ dari $n$ unsur berbeda:**
+    
+    $$P(n, r) = \frac{n!}{(n - r)!}$$
+    
+- **Permutasi unsur sama:**
+    
+    $$P = \frac{n!}{n_1! \cdot n_2! \cdots n_k!}$$
+    
+- **Permutasi siklis (melingkar):**
+    
+    $$P_{\text{siklis}} = (n - 1)!$$
+    
 
-## 2. Sifat-Sifat Operasi & Nilai Mutlak
+### 3. Kombinasi (Urutan Tidak Diperhatikan)
 
-Sifat berikut sering dipakai untuk menyederhanakan perhitungan besar agar selesai dalam hitungan detik:
+- **Kombinasi $r$ dari $n$ unsur berbeda:**
+    
+    $$C(n, r) = \binom{n}{r} = \frac{n!}{r!(n - r)!}$$
+    
+- **Sifat simetri:** $\binom{n}{r} = \binom{n}{n - r}$ (berguna untuk mempercepat hitung, misal $\binom{10}{8} = \binom{10}{2}$).
 
-| Sifat / Konsep | Rumus Umum | Contoh Singkat |
-| --- | --- | --- |
-| Komutatif | $a + b = b + a$ dan $a \times b = b \times a$ | $18 + 7 + 12 = (18 + 12) + 7 = 37$ |
-| Asosiatif | $(a + b) + c = a + (b + c)$ | $(25 \times 7) \times 4 = (25 \times 4) \times 7 = 700$ |
-| Distributif | $a(b \pm c) = ab \pm ac$ | $37 \times 48 + 37 \times 52 = 37 \times 100 = 3700$ |
-| Selisih Kuadrat | $a^2 - b^2 = (a + b)(a - b)$ | $98^2 - 92^2 = 190 \times 6 = 1140$ |
-| Nilai Mutlak | $|a - b| = |b - a|$ | $|5 - 12| = |-7| = 7$ |
+### 4. Trik Cepat Soal TIU
 
-Secara formal, definisi nilai mutlak dituliskan sebagai:
+- **Komplemen ("minimal satu"):** $\text{Banyak cara minimal } 1 = \text{Total cara} - \text{Cara tanpa syarat tersebut}$.
+- **Blok / Ikatan:** Jika beberapa objek harus berdampingan, anggap mereka sebagai **1 blok**, lalu kalikan dengan permutasi internal di dalam blok tersebut.
+- **Slot / Pembatasan:** Isi dulu posisi yang punya syarat paling ketat (misalnya angka genap untuk satuan atau digit pertama tidak boleh $0$).
 
-$$
-|x| = \begin{cases} x, & x \ge 0 \\ -x, & x < 0 \end{cases}
-$$
+## Bagian 2: 15 Soal Latihan TIU
 
-## 3. Operasi Pecahan
+1. Sebuah kantong berisi 4 kemeja dan 3 celana panjang. Berapa banyak pasangan seragam yang dapat dibentuk?
+2. Dari kota A ke kota B ada 3 jalur, dan dari kota B ke kota C ada 2 jalur. Selain itu, ada 1 jalur langsung dari kota A ke kota C. Berapa banyak rute berbeda dari A ke C?
+3. Berapa banyak susunan 3 huruf berbeda yang dapat dibentuk dari huruf-huruf pada kata `KAMIS`?
+4. Dalam sebuah rapat terdapat 8 orang. Berapa banyak cara memilih ketua, sekretaris, dan bendahara?
+5. Sebuah panitia beranggotakan 3 orang akan dipilih dari 8 orang calon. Berapa banyak kombinasi panitia yang dapat terbentuk?
+6. Berapa banyak susunan berbeda dari semua huruf pada kata `LEVEL`?
+7. Enam orang duduk mengelilingi meja bundar. Berapa banyak susunan posisi duduk yang berbeda?
+8. Dari 6 pria dan 4 wanita akan dibentuk tim beranggotakan 3 orang dengan syarat harus ada **2 pria dan 1 wanita**. Berapa banyak cara membentuk tim?
+9. Berapa banyak bilangan 3 digit berbeda yang dapat disusun dari angka $1, 2, 3, 4, 5$?
+10. Berapa banyak bilangan genap 3 digit berbeda yang dapat disusun dari angka $1, 2, 3, 4, 5$?
+11. Dalam sebuah ruangan ada 10 orang yang saling berjabat tangan satu sama lain tepat sekali. Berapa total jabat tangan yang terjadi?
+12. Dari 5 buku matematika dan 4 buku fisika, berapa banyak cara memilih **minimal 1 buku matematika** jika harus mengambil 3 buku sekaligus?
+13. Empat orang siswa (`A`, `B`, `C`, `D`) duduk berjajar. Berapa banyak cara duduk jika `A` dan `B` harus selalu berdampingan?
+14. Sebuah password terdiri dari 2 huruf konsonan berbeda diikuti 2 angka satuan berbeda (boleh berulang antar-jenis, tanpa syarat nol). Berapa banyak kombinasi password jika tersedia 5 konsonan dan 6 angka?
+15. Pada sebuah bidang terdapat 7 titik, dan tidak ada 3 titik yang segaris. Berapa banyak segitiga yang dapat dibentuk dari titik-titik tersebut?
 
-Untuk penjumlahan dan pengurangan pecahan, samakan penyebut memakai KPK. Untuk pembagian, balik pecahan kedua lalu ubah tanda menjadi perkalian.
+## Bagian 3: Pembahasan Lengkap
 
-### Penjumlahan dan Pengurangan
-
-$$
-\frac{a}{b} \pm \frac{c}{d} = \frac{ad \pm bc}{bd}
-$$
-
-**Contoh 2:**
-
-$$
-\frac{2}{3} + \frac{3}{4} - \frac{1}{6} = \frac{8}{12} + \frac{9}{12} - \frac{2}{12} = \frac{15}{12} = \frac{5}{4} = 1\frac{1}{4} = 1,25
-$$
-
-### Perkalian dan Pembagian
-
-$$
-\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}, \qquad \frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}
-$$
-
-**Contoh 3:**
-
-$$
-\frac{5}{8} \div \frac{15}{16} = \frac{5}{8} \times \frac{16}{15} = \frac{1 \times 2}{1 \times 3} = \frac{2}{3}
-$$
-
-## 4. Campuran Desimal, Pecahan, dan Persen
-
-Jika satu soal mencampur desimal, pecahan, dan persen, ubah semuanya ke satu bentuk yang paling mudah dicoret.
-
-**Contoh 4:** Hitung $0,75 \times \frac{8}{5} + 20\%$.
-
-$$
-\begin{aligned}
-0,75 \times \frac{8}{5} + 20\% &= \frac{3}{4} \times \frac{8}{5} + \frac{1}{5} \\
-&= \frac{6}{5} + \frac{1}{5} \\
-&= \frac{7}{5} = 1,4
-\end{aligned}
-$$
-
-## 5. Latihan Soal & Pembahasan
-
-### Soal 1
-
-Tentukan hasil dari:
-
-$$
-\frac{4}{5} \times 125 - \left(\frac{1}{2} + \frac{1}{4}\right) \times 40
-$$
-
-<details>
-<summary>Lihat Pembahasan Soal 1</summary>
-
-Kerjakan bagian perkalian di kiri dan operasi dalam kurung di kanan:
-
-$$\frac{4}{5} \times 125 = 4 \times 25 = 100$$
-
-$$\left(\frac{1}{2} + \frac{1}{4}\right) \times 40 = \frac{3}{4} \times 40 = 30$$
-
-Kurangkan kedua hasilnya: $100 - 30 = \mathbf{70}$.
-
-</details>
-
-### Soal 2
-
-Hitung cepat nilai dari $256 \times 73 - 256 \times 23$.
-
-<details>
-<summary>Lihat Pembahasan Soal 2</summary>
-
-Gunakan sifat distributif untuk mengeluarkan faktor yang sama ($256$):
-
-$$256 \times 73 - 256 \times 23 = 256 \times (73 - 23) = 256 \times 50 = 12.800$$
-
-Trik tambahan: mengalikan dengan $50$ sama dengan membagi $2$ lalu mengalikan $100$ ($\frac{256}{2} \times 100 = 12.800$).
-
-</details>
+1. **Jawaban: $12$**
+    - Aturan perkalian: $4 \times 3 = 12$.
+2. **Jawaban: $7$**
+    - Lewat B: $3 \times 2 = 6$. Jalur langsung: $1$. Aturan penjumlahan: $6 + 1 = 7$.
+3. **Jawaban: $60$**
+    - $P(5, 3) = \frac{5!}{2!} = 5 \times 4 \times 3 = 60$.
+4. **Jawaban: $336$**
+    - Jabatan berbeda berarti urutan penting: $P(8, 3) = 8 \times 7 \times 6 = 336$.
+5. **Jawaban: $56$**
+    - Anggota setara berarti urutan tidak penting: $\binom{8}{3} = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$.
+6. **Jawaban: $30$**
+    - Total 5 huruf dengan `L` muncul 2 kali dan `E` muncul 2 kali: $\frac{5!}{2! \cdot 2!} = \frac{120}{4} = 30$.
+7. **Jawaban: $120$**
+    - Permutasi siklis: $(6 - 1)! = 5! = 120$.
+8. **Jawaban: $60$**
+    - $\binom{6}{2} \times \binom{4}{1} = 15 \times 4 = 60$.
+9. **Jawaban: $60$**
+    - $P(5, 3) = 5 \times 4 \times 3 = 60$.
+10. **Jawaban: $24$**
+    - Syarat genap di satuan: ada 2 pilihan (`2` atau `4`). Sisa 4 angka untuk ratusan ($4$) dan 3 angka untuk puluhan ($3$). Total: $4 \times 3 \times 2 = 24$.
+11. **Jawaban: $45$**
+    - Jabat tangan tidak memedulikan urutan: $\binom{10}{2} = \frac{10 \times 9}{2} = 45$.
+12. **Jawaban: $80$**
+    - Total cara ambil 3 buku dari 9: $\binom{9}{3} = 84$. Tanpa buku matematika (semua fisika): $\binom{4}{3} = 4$. Hasil: $84 - 4 = 80$.
+13. **Jawaban: $12$**
+    - Anggap `(AB)` sebagai 1 blok $\rightarrow$ total 3 unit disusun berjajar: $3! = 6$. Internal `A` dan `B` bisa tertukar: $2! = 2$. Total: $6 \times 2 = 12$.
+14. **Jawaban: $600$**
+    - Huruf: $P(5, 2) = 5 \times 4 = 20$. Angka: $P(6, 2) = 6 \times 5 = 30$. Total: $20 \times 30 = 600$.
+15. **Jawaban: $35$**
+    - Segitiga terbentuk dari 3 titik non-kolinear: $\binom{7}{3} = \frac{7 \times 6 \times 5}{6} = 35$.
   </script>
 
   <script>

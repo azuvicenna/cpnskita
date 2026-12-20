@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahasa Indonesia — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bahasa Indonesia</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Bahasa Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bahasa Indonesia
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Kedudukan dan dasar hukum bahasa Indonesia, tonggak sejarah ejaan, kaidah inti EYD Edisi V, kata baku, kalimat efektif, penalaran paragraf, serta latihan soal HOTS.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Bahasa Indonesia
+
+### 1. Kedudukan, Dasar Hukum, dan Sejarah Bahasa Indonesia
+
+Bahasa Indonesia memiliki kedudukan ganda yang tidak boleh tertukar di soal TWK, ditambah status barunya di kancah internasional sebagai bahasa resmi Konferensi Umum UNESCO.
+
+| **Kedudukan** | **Dasar Historis / Konstitusional** | **Fungsi Utama** |
+| --- | --- | --- |
+| **Bahasa Nasional** | Ikrar Sumpah Pemuda (28 Oktober 1928) | 1. Lambang kebanggaan nasional<br>2. Lambang identitas nasional<br>3. Alat pemersatu berbagai masyarakat yang berbeda latar belakang sosial budaya dan bahasa<br>4. Alat perhubungan antardaerah dan antarbudaya |
+| **Bahasa Negara** | **Pasal 36 UUD NRI Tahun 1945** & **UU No. 24 Tahun 2009** | 1. Bahasa resmi kenegaraan<br>2. Bahasa pengantar di dunia pendidikan<br>3. Alat perhubungan pada tingkat nasional (administrasi pemerintahan & informasi publik)<br>4. Alat pengembangan kebudayaan, ilmu pengetahuan, dan teknologi |
+
+**Kewajiban Penggunaan Bahasa Negara (UU No. 24 Tahun 2009 & Perpres No. 63 Tahun 2019):**
+
+**UU No. 24 Tahun 2009** (9 bab, 74 pasal; Bahasa Negara diatur di **Bab III**) dan aturan turunannya **Perpres No. 63 Tahun 2019** (berlaku 30 September 2019, mencabut Perpres No. 16 Tahun 2010) menetapkan sejumlah kewajiban utama:
+
+- **Nota kesepahaman atau perjanjian (Pasal 31):** Wajib menggunakan bahasa Indonesia bila melibatkan lembaga negara, instansi pemerintah, lembaga swasta Indonesia, atau perseorangan WNI. Jika melibatkan pihak asing, ditulis **juga** dalam bahasa nasional pihak asing tersebut dan/atau bahasa Inggris.
+- **Komunikasi resmi lingkungan kerja (Pasal 33):** Wajib berbahasa Indonesia di instansi pemerintah dan swasta; pegawai yang dimaksud wajib menguasai bahasa Indonesia.
+- **Nama geografi & ruang publik (Pasal 36):** Nama geografi di Indonesia wajib berbahasa Indonesia dan hanya memiliki satu nama resmi, termasuk kewajiban bahasa Indonesia untuk nama gedung, jalan, lembaga usaha, merek dagang, organisasi milik WNI/badan hukum Indonesia, serta informasi produk dan spanduk layanan umum.
+
+Foto resmi dari sidang pleno di Paris berikut merekam momentum **Konferensi Umum ke-42 UNESCO (7–22 November 2023)** saat delegasi Indonesia tampil di layar utama (`INDONESIE`) ketika bahasa Indonesia disepakati menjadi **bahasa resmi ke-10 Konferensi Umum UNESCO**:
+
+**Tonggak Sejarah Bahasa dan Ejaan Indonesia:**
+
+Ejaan van Ophuijsen
+
+1901
+
+Disusun Charles A. van Ophuijsen dibantu Engku Nawawi Gelar Soetan Ma'moer dan Moehammad Taib Soetan Ibrahim. Ciri khas: `oe` (/u/), `dj` (/j/), `tj` (/c/), `nj` (/ny/), `sj` (/sy/), `ch` (/kh/), `j` (/y/), trema `ï`, dan apostrof `'` untuk bunyi hamzah (*ra'yat*, *ma'moer*).
+
+Kongres Bahasa Indonesia I (Solo)
+
+25–27 Juni 1938
+
+Membahas perlunya penyusunan tata bahasa baru, pembaharuan ejaan untuk kehematan dan kesederhanaan, pembentukan badan bahasa (*Instituut Bahasa Indonesia*), serta dorongan agar bahasa Indonesia dipakai dalam badan perwakilan.
+
+Ejaan Republik (Ejaan Soewandi)
+
+19 Maret 1947
+
+Ditetapkan Menteri PP dan K Soewandi melalui SK No. 264/Bhg. A/47. Perubahan kunci: `oe` menjadi `u` (*djoedjoer* → *djudjur*), penghapusan apostrof diganti `k` atau hilang (*ra'yat* → *rakyat*, *Jum'at* → *Jumat*), dan pemakaian angka `2` untuk kata ulang sempurna (*pura2*).
+
+Ejaan Melindo (Gagal Diresmikan)
+
+1959
+
+Singkatan dari Melayu-Indonesia sebagai kerja sama penyeragaman ejaan Indonesia dan Persekutuan Tanah Melayu (Malaysia), namun gagal diresmikan akibat ketegangan politik kedua negara.
+
+Ejaan yang Disempurnakan (EYD)
+
+16 Agustus 1972
+
+Diresmikan lewat Keppres No. 57 Tahun 1972 (mengganti Ejaan Soewandi). Perubahan utama: `tj` → `c`, `dj` → `j`, `j` → `y`, `nj` → `ny`, `sj` → `sy`, `ch` → `kh`.
+
+PUEBI
+
+26 Nov 2015
+
+Pedoman Umum Ejaan Bahasa Indonesia menggantikan EYD (sebelumnya sempat direvisi edisi 1988 & 2009), menegaskan 4 diftong (`ai, au, ei, oi`), diakritik `e` (taling tertutup, taling terbuka, pepet), dan pemakaian tanda titik koma yang lebih rinci.
+
+EYD Edisi V
+
+16 Agustus 2022
+
+PUEBI resmi dicabut dan diganti **EYD Edisi V** melalui SK Kepala Badan Bahasa (berlaku melalui laman resmi `ejaan.kemendikdasmen.go.id`).
+
+UNESCO & Pemutakhiran KBBI
+
+20 Nov 2023 & Okt 2025
+
+Melalui **Resolusi 42 C/28**, Konferensi Umum ke-42 UNESCO menetapkan bahasa Indonesia sebagai bahasa resmi ke-10. Sementara itu, pemutakhiran KBBI periode **Oktober 2025** menambah 3.259 entri baru sehingga totalnya mencapai **210.595 entri** (pemutakhiran rutin tiap 6 bulan; tidak semua entri bersifat baku karena KBBI juga memuat ragam *cak*, *ark*, atau *kas*).
+
+### 2. Kaidah Inti EYD Edisi V (Perubahan & Titik Rawan Ujian)
+
+**Lima Perubahan Penting dari PUEBI ke EYD Edisi V:**
+
+1. **Penambahan kaidah monoftong `eu`**: Gabungan huruf vokal yang melambangkan satu bunyi [ɘ], contoh: *eurih*, *seudati*, *sadeu* (sementara **diftong** tetap `ai, au, ei, oi`, dan **gabungan konsonan** `kh, ng, ny, sy`).
+2. **Penulisan `maha-` khusus Tuhan wajib terpisah dan berawal kapital**: Contoh `Yang Maha Esa`, `Tuhan Yang Maha Pengasih`, `Tuhan Yang Maha Pengampun`, `Tuhan Yang Maha Pemberi Rezeki`.
+3. **Perubahan redaksi**: Kata *dipakai* dalam penjelasan kaidah diganti menjadi *digunakan*.
+4. **Pemindahan kaidah imbuhan**: Sejumlah aturan penulisan imbuhan dipindahkan ke dalam **PUPI** (Pedoman Umum Pembentukan Istilah).
+5. **Diakritik pelafalan `e`**: Huruf `e` pepet dapat diberi tanda `ê` untuk membedakan pengucapan, misalnya *pejabat teras [têras]* vs *bermain di teras*, atau *seret [sêrêt]* vs *film seri*.
+
+**A. Huruf Kapital (Aturan yang Paling Sering Menjebak):**
+
+| **Kondisi** | **Benar** | **Salah** |
+| --- | --- | --- |
+| Gelar/jabatan + nama orang atau sapaan langsung | *Doktor Mohammad Hatta*; *Terima kasih, Kiai.* | *doktor Mohammad Hatta*; *Terima kasih, kiai.* |
+| Nama orang dipakai sebagai satuan ukuran/jenis | *5 ampere*, *mesin diesel* | *5 Ampere*, *mesin Diesel* |
+| Kata bermakna 'anak dari' di tengah nama | *Abdul bin Hasan*, *Siti binti Ali* | *Abdul Bin Hasan*, *Siti Binti Ali* |
+| Nama bangsa, suku, bahasa, aksara | *bahasa Tolaki*, *suku Sunda*, *aksara Kaganga* | *Bahasa Tolaki*, *Suku Sunda* |
+| Bangsa/suku/bahasa sebagai **kata turunan** | *pengindonesiaan*, *kesunda-sundaan* | *peng-Indonesia-an*, *ke-Sunda-sunda-an* |
+| Peristiwa sejarah **sebagai nama** vs **bukan nama** | *Proklamasi Kemerdekaan Indonesia* vs *memperingati proklamasi kemerdekaan* | *memperingati Proklamasi Kemerdekaan setiap tahun* |
+
+**B. Kata Turunan, Bentuk Terikat, Gabungan Kata, dan Partikel:**
+
+- **Bentuk terikat (`adi-`, `aero-`, `anti-`, `non-`, `pan-`, `pasca-`, `pro-`)**:
+    - Ditulis **serangkai** jika mengacu pada konsep keilmuan/kata biasa: *adibusana*, *aerodinamika*.
+    - Menggunakan **tanda hubung (`-`)** jika diikuti **huruf kapital** (*non-Indonesia*, *pan-Afrika*, *pro-Barat*) atau **huruf miring / kata asing** (*anti-mainstream*, *pasca-reshuffle*).
+- **Gabungan kata**:
+    - Unsur gabungan kata & istilah khusus **ditulis terpisah**: *cendera mata*, *duta besar*, *model linear*, *orang tua*.
+    - Hanya mendapat **awalan atau akhiran saja** → **terpisah**: *bertepuk tangan*, *menganak sungai*, *garis bawahi*, *sebar luaskan*.
+    - Mendapat **awalan dan akhiran sekaligus** → **serangkai**: *dilipatgandakan*, *menggarisbawahi*, *menyebarluaskan*, *penghancurleburan*, *pertanggungjawaban*.
+    - Menimbulkan salah pengertian → **pakai tanda hubung (`-`)**: *buku-sejarah baru* ('buku sejarah yang baru, bukan buku bekas'), *ibu-bapak kami* ('ibu dan bapak kami').
+    - Gabungan kata padu (sudah dianggap satu) → **serangkai**: *acapkali*, *adakala*, *darmabakti*, *dukacita*, *padahal*.
+- **Kata depan `di`, `ke`, `dari` vs imbuhan `di-`, `ke-`**:
+    - Menunjuk **tempat/arah/waktu** → **dipisah** (*di kantor*, *ke Bandung*, *dari desa*).
+    - Membentuk **kata kerja pasif / kata benda** → **disambung** (*dijual*, *ditulis*, *dipercepat*).
+- **Partikel `-lah`, `-kah`, `-tah`, `pun`, dan `per`**:
+    - `-lah`, `-kah`, `-tah` → selalu **serangkai** (*bacalah*, *apakah*, *apatah*).
+    - `pun` → **terpisah** (*apa pun*, *tengah malam pun*, *sekali pun* yang berarti 'walau satu kali'), **KECUALI 14 kata penghubung padu** yang wajib **serangkai**: *adapun*, *andaipun*, *ataupun*, *bagaimanapun*, *biarpun*, *jikapun*, *kalaupun*, *kendatipun*, *maupun*, *meskipun*, *sekalipun* (bermakna 'walaupun'), *sementangpun*, *sungguhpun*, *walaupun*.
+    - `per` yang berarti 'demi', 'tiap', 'mulai', atau 'melalui' → **terpisah** (*satu per satu*, *Rp50.000,00 per meter*, *per 1 Januari*, *per telepon*).
+
+**C. Tanda Baca Kunci (Koma, Titik Koma, Hubung vs Pisah):**
+
+| **Tanda Baca** | **Aturan Wajib EYD V** | **Contoh Benar** |
+| --- | --- | --- |
+| **Koma (`,`) — Kalimat Majemuk Bertingkat** | Pakai koma jika **anak kalimat mendahului induk kalimat**; **tanpa koma** jika induk mendahului anak. | *Karena baik hati, dia punya banyak teman.* vs *Dia punya banyak teman karena baik hati.* |
+| **Koma (`,`) — Konjungsi Pertentangan vs Antarkalimat** | **Sebelum** konjungsi intrakalimat pertentangan (*tetapi, melainkan, sedangkan*); **sesudah** konjungsi antarkalimat (*oleh karena itu, jadi, dengan demikian, meskipun demikian*). | *Dia rajin, tetapi adiknya lalai.* / *Oleh karena itu, rapat ditunda.* |
+| **Koma (`,`) — Kutipan & Aposisi** | Pisahkan aposisi/keterangan tambahan; **tanpa koma** bila kutipan berakhir `?` atau `!`. | *"Siapa namamu?" tanya Rina.* *(bukan `?,`)* |
+| **Titik Koma (`;`)** | Akhir perincian berupa **klausa**, serta memisahkan rincian dalam kalimat yang sudah memakai koma. | *Membeli buku, pensil, dan penggaris; mencuci baju; lalu tidur.* |
+| **Tanda Pisah (`—`) vs Hubung (`-`)** | **Hubung (`-`)** untuk kata ulang, pemenggalan, dan imbuhan + kapital/miring. **Pisah (`—`)** mengapit keterangan sisipan/aposisi atau bermakna **'sampai dengan' / 'sampai ke'**. | *Tahun 2019—2022*; *Tanggal 5—10 April 2022*; *Senin—Jumat*; *Jakarta—Bandung*. |
+
+### 3. Kata Baku vs Tidak Baku (Daftar Langganan TWK)
+
+| **Baku** | **Tidak Baku** | **Baku** | **Tidak Baku** |
+| --- | --- | --- | --- |
+| **analisis** | analisa | **kualitas / kuantitas** | kwalitas / kwantitas |
+| **apotek** | apotik | **kuitansi** | kwitansi |
+| **aktivitas / efektivitas / kreativitas** | aktifitas / efektifitas / kreatifitas | **memengaruhi** *(peluluhan `p`)* | mempengaruhi |
+| **autentik** | otentik | **mengubah** *(dasar: `ubah`)* | merubah |
+| **cendekiawan** | cendikiawan | **napas** | nafas |
+| **hierarki** | hirarki | **objek / subjek** | obyek / subyek |
+| **izin** | ijin | **praktik** | praktek |
+| **jadwal** | jadual | **risiko** | resiko |
+| **karier** | karir | **saksama / sekadar / silakan** | seksama / sekedar / silahkan |
+| **negeri** | negri | **sistem / teknik / utang** | sistim / tehnik / hutang |
+
+> **Ingat Kaidah Peluluhan K–T–S–P pada Awalan `meN-`:** Huruf **K, T, S, P** di awal kata dasar **luluh** bila huruf keduanya vokal (*me- + pengaruh → memengaruhi*; *me- + ubah → mengubah*; *me- + pesona → memesona*). **Pengecualian:** gugus konsonan seperti `pr-`, `kr-`, `tr-`, `st-` tidak luluh (*memproduksi*, *mengkristal*, *mentransfer*, *menstabilkan*).
+
+### 4. Kalimat Efektif & Penalaran Paragraf (Aspek Berbahasa)
+
+**Enam Ciri Kalimat Efektif:**
+
+1. **Kesepadanan struktur**: Memiliki minimal Subjek (S) dan Predikat (P) jelas. **Jebakan klasik:** mengawali kalimat dengan kata depan (*Bagi, Dalam, Untuk, Kepada*) sebelum subjek membuat subjek "hilang" (*"Dalam rapat itu membahas anggaran"* → salah; perbaiki: *"Rapat itu membahas anggaran"* atau *"Dalam rapat itu, dibahas anggaran"*).
+2. **Keparalelan bentuk**: Unsur perincian wajib setara kelas kata dan imbuhannya (*meliputi **penataan** arsip, **pemutakhiran** basis data, dan **pengawasan** akses* — bukan *penataan, memutakhirkan, dan pengawasan*).
+3. **Kehematan kata**: Hindari **pleonasme** (*naik ke atas*, *agar supaya*, *para hadirin sekalian*, *saling tolong-menolong*, *adalah merupakan*, *sangat penting sekali*).
+4. **Kecermatan diksi**: Bebas makna ganda (ambigu) dan tepat konteks (*anak-anak* vs *para anak*; *mengacuhkan* = mempedulikan, bukan mengabaikan!).
+5. **Kepaduan**: Gagasan tersambung padu dan tidak menyisipkan kata tidak perlu antara predikat dan objek (hindari *"membahas **tentang** isu"* → *"membahas isu"*).
+6. **Kelogisan**: Masuk akal secara nalar (*"Waktu dan tempat kami persilakan"* → tidak logis; yang dipersilakan adalah **pembicaranya**, bukan waktu dan tempat).
+
+**Strategi Membaca Cepat Teks & Evaluasi Paragraf:**
+
+- **Jenis Paragraf (letak kalimat utama)**:
+    - **Deduktif** → awal paragraf (umum ke khusus).
+    - **Induktif** → akhir paragraf (khusus ke umum; sering ditandai *jadi, oleh karena itu, dengan demikian*).
+    - **Campuran** → awal dan ditegaskan kembali di akhir.
+    - **Ineratif** → tengah paragraf.
+    - **Naratif/Deskriptif** → menyebar di seluruh kalimat (tanpa satu kalimat utama tunggal).
+- **Ide Pokok vs Kalimat Utama vs Simpulan**: Kalimat utama adalah kalimat utuh di dalam teks; **ide pokok** adalah inti/gagasan pokok dari kalimat utama (lebih ringkas); **simpulan** adalah pernyataan baru yang mencakup keseluruhan isi paragraf (boleh memadukan gagasan utama + rincian penting atau bersifat tersirat).
+- **Fakta vs Opini**: **Fakta** bersifat objektif, telah/sedang terjadi, dan dapat diverifikasi (angka, tanggal, lokasi, kutipan resmi, data statistik). **Opini** memuat penilaian, prediksi masa depan, saran, atau kata sifat relatif (*menurut saya, seharusnya, terbaik, cukup tinggi, sangat mengkhawatirkan, diprediksi*).
+- **Kohesi vs Koherensi**: **Kohesi** adalah keterpaduan **bentuk** (penggunaan kata ganti/rujukan *ini, tersebut, ia*, konjungsi, pengulangan kata kunci). **Koherensi** adalah keterpaduan **makna/logika** antar kalimat sehingga tidak melompat topik.
+
+## II. 15 Soal Latihan HOTS TWK Bahasa Indonesia
+
+**1.** Sebuah perusahaan nasional Indonesia menjalin perjanjian penyediaan layanan perangkat lunak dengan perusahaan teknologi asal Jepang untuk beroperasi di wilayah Jakarta. Berdasarkan ketentuan **Pasal 31 UU No. 24 Tahun 2009**, tata cara penggunaan bahasa yang wajib dipenuhi dalam perjanjian tersebut adalah...
+
+- **A.** Wajib ditulis hanya dalam bahasa Inggris sebagai bahasa bisnis internasional.
+- **B.** Cukup menggunakan bahasa Jepang karena pihak asing merupakan penyedia modal utama.
+- **C.** Wajib ditulis dalam bahasa Indonesia, serta ditulis juga dalam bahasa nasional pihak asing tersebut dan/atau bahasa Inggris.
+- **D.** Bebas menggunakan bahasa daerah tempat kantor pusat perusahaan Indonesia berdomisili tanpa terjemahan.
+- **E.** Boleh mengesampingkan bahasa Indonesia sepanjang kedua perusahaan sepakat lisan di hadapan notaris.
+
+**2.** Di kancah internasional, bahasa Indonesia mencatat tonggak bersejarah dalam Sidang Pleno Konferensi Umum ke-42 UNESCO di Paris pada **20 November 2023**. Keputusan yang lahir melalui adopsi **Resolusi 42 C/28** secara konsensus tersebut adalah...
+
+- **A.** Menetapkan bahasa Indonesia sebagai bahasa resmi ke-10 Konferensi Umum UNESCO.
+- **B.** Mengganti seluruh enam bahasa resmi PBB dengan bahasa Indonesia secara bertahap.
+- **C.** Mewajibkan seluruh negara anggota UNESCO menjadikan bahasa Indonesia sebagai pelajaran wajib sekolah dasar.
+- **D.** Menetapkan Ejaan Soewandi sebagai standar penulisan latin internasional di PBB.
+- **E.** Mengalihkan pengelolaan Kamus Besar Bahasa Indonesia langsung ke markas besar UNESCO di Paris.
+
+**3.** Salah satu pembaruan penting pada **EYD Edisi V** (16 Agustus 2022) dibandingkan PUEBI adalah dimasukkannya kaidah **monoftong**—gabungan huruf vokal yang melambangkan satu bunyi tunggal—untuk mengakui kekayaan bunyi dalam bahasa Indonesia. Kelompok kata berikut yang seluruhnya mengandung unsur **monoftong `eu`** yang tepat adalah...
+
+- **A.** *pandai, pulau, survei, amboi*
+- **B.** *khusus, ngarai, nyata, syarat*
+- **C.** *museum, teater, video, biologi*
+- **D.** *eurih, seudati, sadeu*
+- **E.** *seret, teras, seri, pedas*
+
+**4.** Perhatikan lima kalimat berikut:
+
+(1) Pemerintah setiap tahun memperingati Proklamasi Kemerdekaan di Istana Negara.
+
+(2) Upaya peng-Indonesia-an istilah teknis terus digiatkan oleh instansi bahasa.
+
+(3) Rangkaian acara tersebut dihadiri oleh Gubernur dan sejumlah Dokter spesialis.
+
+(4) Arus listrik bertegangan 5 Ampere mengalir melalui mesin Diesel tersebut.
+
+(5) Kami mempelajari bahasa Tolaki dan aksara Kaganga di perpustakaan daerah.
+
+Penulisan **huruf kapital** yang sepenuhnya sesuai kaidah **EYD Edisi V** terdapat pada kalimat...
+
+- **A.** (1) dan (2)
+- **B.** (5) saja
+- **C.** (2) dan (3)
+- **D.** (3) dan (4)
+- **E.** (1) dan (4)
+
+**5.** Cermati kalimat berikut ini:
+
+*"Dalam doa penutup upacara, pembina menyerukan syukur kepada Tuhan Yang Maha Pengampun sembari mengajak seluruh peserta tetap rasional menyikapi tren anti mainstream dan sikap non Indonesia pasca reshuffle kabinet."*
+
+Perbaikan penulisan **bentuk terikat** pada bagian yang dicetak tebal agar sesuai kaidah **EYD Edisi V** adalah...
+
+- **A.** *Tuhan Yang Mahapengampun*, *antimainstream*, *nonIndonesia*, *pascareshuffle*
+- **B.** *Tuhan yang maha pengampun*, *anti mainstream*, *non indonesia*, *pasca reshuffle*
+- **C.** *Tuhan Yang Maha-Pengampun*, *anti-Mainstream*, *Non-Indonesia*, *Pasca-Reshuffle*
+- **D.** *Tuhan Yang Mahapengampun*, *anti_mainstream*, *non indonesia*, *pasca-reshuffle*
+- **E.** *Tuhan Yang Maha Pengampun*, *anti-mainstream* (huruf miring pada kata asing), *non-Indonesia*, *pasca-reshuffle* (huruf miring pada kata asing)
+
+**6.** Seorang analis menyusun paragraf laporan kegiatan sebagai berikut:
+
+*"Panitia berusaha **sebar luaskan** jadwal rapat dan **menggaris bawahi** pentingnya **pertanggung jawaban** anggaran yang nilainya **dilipat gandakan** tanpa adanya **tanda tangan** pejabat berwenang."*
+
+Bentuk perbaikan yang **seluruhnya baku** menurut kaidah gabungan kata **EYD Edisi V** adalah...
+
+- **A.** *sebarluaskan*, *menggaris bawahi*, *pertanggung jawaban*, *dilipatgandakan*, *tandatangan*
+- **B.** *sebar luaskan*, *menggarisbawahi*, *pertanggung jawaban*, *dilipat gandakan*, *tanda tangan*
+- **C.** *sebar luaskan*, *menggarisbawahi*, *pertanggungjawaban*, *dilipatgandakan*, *tanda tangan*
+- **D.** *sebarluaskan*, *menggarisbawahi*, *pertanggungjawaban*, *dilipatgandakan*, *tandatangan*
+- **E.** *sebar luaskan*, *menggaris bawahi*, *pertanggungjawaban*, *dilipat gandakan*, *tanda tangan*
+
+**7.** Cermati penggunaan **partikel `pun` dan `per`** pada kalimat berikut:
+
+*"___ kendala yang muncul, ___ teman dekat, ia belum pernah ___ datang terlambat pada apel pagi yang dimulai ___ 1 Desember 2026."*
+
+Urutan pengisian yang **tepat** sesuai kaidah **EYD Edisi V** adalah...
+
+- **A.** *Apa pun — sekalipun — sekali pun — per*
+- **B.** *Apapun — sekali pun — sekalipun — per-*
+- **C.** *Apa pun — sekali pun — sekalipun — per*
+- **D.** *Apapun — sekalipun — sekalipun — per*
+- **E.** *Apa-pun — sekalipun — sekali pun — per-*
+
+**8.** Penggunaan **tanda koma (`,`)** yang **paling tepat** berdasarkan kaidah **EYD Edisi V** terdapat pada kalimat...
+
+- **A.** Dia tidak menghadiri rapat koordinasi, karena kendaraan dinasnya mengalami kerusakan.
+- **B.** Proyek itu hampir selesai tetapi, anggarannya masih menunggu pencairan tahap akhir.
+- **C.** Oleh karena itu rapat evaluasi kinerja harus segera dijadwalkan ulang minggu depan.
+- **D.** Karena membutuhkan validasi berlapis, laporan bulanan itu harus diperiksa sebelum dikirim.
+- **E.** "Apakah berkas ini sudah diverifikasi?," tanya petugas loket kepada pemohon.
+
+**9.** Cermati kalimat berikut ini:
+
+*"Pelatihan keamanan data berlangsung pada tanggal 5 s.d. 10 April 2026 untuk rute penugasan Jakarta - Bandung serta diikuti oleh pejabat - pejabat teknis terpilih."*
+
+Penggunaan **tanda pisah (`—`)** dan **tanda hubung (`-`)** yang paling tepat sesuai **EYD Edisi V** untuk menyunting kalimat tersebut adalah...
+
+- **A.** *tanggal 5-10 April 2026*; *Jakarta-Bandung*; *pejabat—pejabat*
+- **B.** *tanggal 5—10 April 2026*; *Jakarta—Bandung*; *pejabat-pejabat*
+- **C.** *tanggal 5—10 April 2026*; *Jakarta-Bandung*; *pejabat—pejabat*
+- **D.** *tanggal 5-10 April 2026*; *Jakarta—Bandung*; *pejabat—pejabat*
+- **E.** *tanggal 5—10 April 2026*; *Jakarta—Bandung*; *pejabat—pejabat*
+
+**10.** Kalimat dinas berikut yang **seluruh kosakata serapan dan kata berimbuhannya baku** menurut KBBI dan kaidah peluluhan bunyi adalah...
+
+- **A.** Tim auditor diminta menganalisa resiko kegagalan sistim sebelum merubah jadwal pemeliharaan.
+- **B.** Kami telah melakukan praktek lapangan guna mengukur efektifitas dan kreatifitas layanan apotik.
+- **C.** Silahkan ajukan kwitansi resmi sesuai hirarki organisasi agar tidak mempengaruhi ijin operasional.
+- **D.** Pejabat itu bekerja secara seksama demi menjaga karir dan mempesona para pemangku kepentingan.
+- **E.** Kepala dinas memengaruhi kebijakan unit dengan analisis risiko yang saksama demi efektivitas praktik kerja.
+
+**11.** Manakah di antara kalimat berikut yang memenuhi syarat **kesepadanan struktur** (memiliki subjek dan predikat yang jelas) sebagai **kalimat efektif**?
+
+- **A.** Penyusunan laporan semester ini memerlukan ketelitian tinggi dari seluruh pengelola data.
+- **B.** Bagi seluruh peserta seleksi diwajibkan membawa kartu ujian asli saat registrasi.
+- **C.** Dalam peraturan terbaru itu menegaskan pentingnya perlindungan data pribadi warga negara.
+- **D.** Kepada Bapak Kepala Badan kami persilakan waktu dan tempat untuk memberikan arahan.
+- **E.** Untuk memperoleh hasil audit yang akurat maka mengharuskan tim melakukan pemeriksaan ulang.
+
+**12.** Perhatikan kalimat tidak efektif berikut:
+
+*"Upaya peningkatan pelayanan publik mencakup **penataan** arsip digital, **memutakhirkan** basis data warga, dan **diawasinya** keamanan akses agar supaya seluruh para hadirin sekalian merasa nyaman."*
+
+Perbaikan paling tepat agar kalimat tersebut memenuhi syarat **keparalelan** sekaligus **kehematan kata** adalah...
+
+- **A.** Upaya peningkatan pelayanan publik mencakup menata arsip digital, pemutakhiran basis data warga, dan mengawasi keamanan akses agar supaya hadirin merasa nyaman.
+- **B.** Upaya peningkatan pelayanan publik mencakup penataan arsip digital, memutakhirkan basis data warga, dan pengawasan keamanan akses agar para hadirin sekalian merasa nyaman.
+- **C.** Upaya peningkatan pelayanan publik mencakup penataan arsip digital, pemutakhiran basis data warga, dan pengawasan keamanan akses agar hadirin merasa nyaman.
+- **D.** Upaya peningkatan pelayanan publik adalah merupakan penataan arsip digital, memutakhirkan basis data warga, dan pengawasan keamanan akses supaya seluruh hadirin merasa nyaman.
+- **E.** Upaya peningkatan pelayanan publik mencakup penataan arsip digital, pemutakhiran basis data warga, dan diawasinya keamanan akses agar supaya para hadirin merasa nyaman.
+
+**13.** Bacalah paragraf berikut dengan cermat!
+
+> *Integrasi sistem informasi kependudukan secara nasional mempercepat layanan publik di tingkat daerah. Warga yang dahulu harus berpindah dari satu loket ke loket lain selama berhari-hari kini dapat menyelesaikan pembaruan dokumen dalam hitungan jam melalui satu portal terpadu. Selain memangkas biaya perjalanan masyarakat, penyatuan basis data ini meminimalkan duplikasi pencatatan identitas yang kerap menghambat penyaluran bantuan sosial.*
+
+Jenis paragraf dan **ide pokok** yang paling tepat dari bacaan tersebut adalah...
+
+- **A.** Induktif — Penyaluran bantuan sosial kerap terhambat oleh pencatatan identitas ganda.
+- **B.** Naratif — Warga daerah sering mengalami kesulitan berpindah loket untuk mengurus dokumen.
+- **C.** Ineratif — Portal terpadu mampu memangkas biaya perjalanan warga desa.
+- **D.** Deduktif — Integrasi sistem informasi kependudukan nasional mempercepat layanan publik di daerah.
+- **E.** Campuran — Penyatuan basis data hanya bermanfaat bagi pengurangan anggaran biaya cetak.
+
+**14.** Cermati keempat pernyataan berikut dari sebuah artikel kebijakan publik:
+
+(1) Badan Pusat Statistik mencatat tingkat keterisian tenaga digital pada sektor pemerintahan meningkat 4,2 persen dibandingkan tahun sebelumnya.
+
+(2) Proses transformasi digital di lingkungan kementerian sebenarnya jauh lebih menyenangkan dibandingkan sistem kerja manual lama.
+
+(3) Peraturan Presiden Nomor 63 Tahun 2019 mulai berlaku sejak 30 September 2019.
+
+(4) Menurut sebagian pengamat, seluruh layanan publik daerah seharusnya sudah sepenuhnya bebas kertas pada awal tahun depan.
+
+Pasangan pernyataan yang seluruhnya tergolong **fakta** (objektif dan dapat diverifikasi) adalah...
+
+- **A.** (1) dan (2)
+- **B.** (1) dan (3)
+- **C.** (2) dan (4)
+- **D.** (3) dan (4)
+- **E.** (2) dan (3)
+
+**15.** Bacalah kutipan teks berikut dengan cermat!
+
+> *Banyak instansi daerah berlomba membeli perangkat keras server berkapasitas tinggi untuk mengejar predikat transformasi digital. Padahal, hasil evaluasi tahunan menunjukkan lebih dari separuh kapasitas penyimpanan tersebut dibiarkan kosong karena ketiadaan petugas terlatih dan standar interoperabilitas antaraplikasi. **(…)**, anggaran belanja teknologi informasi yang besar belum otomatis berbanding lurus dengan mutu layanan kepada masyarakat.*
+
+Konjungsi antarkalimat yang tepat untuk mengisi bagian rumpang dan **simpulan tersirat** yang paling selaras dengan isi paragraf adalah...
+
+- **A.** *Sebaliknya* — Seluruh instansi daerah wajib menghentikan penggunaan aplikasi digital secara total.
+- **B.** *Selanjutnya* — Pembelian server baru pasti menjamin kepuasan masyarakat secara instan.
+- **C.** *Meskipun demikian* — Ketiadaan petugas terlatih tidak pernah memengaruhi kinerja perangkat keras.
+- **D.** *Namun* — Interoperabilitas antaraplikasi hanya dibutuhkan oleh perusahaan swasta besar.
+- **E.** *Oleh karena itu* — Transformasi digital tidak cukup bertumpu pada pengadaan perangkat, tetapi harus diimbangi kesiapan SDM dan tata kelola data.
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| **1** | **C** | **6** | **C** | **11** | **A** |
+| **2** | **A** | **7** | **A** | **12** | **C** |
+| **3** | **D** | **8** | **D** | **13** | **D** |
+| **4** | **B** | **9** | **B** | **14** | **B** |
+| **5** | **E** | **10** | **E** | **15** | **E** |
+
+**1. Jawaban: C**
+
+Menurut **Pasal 31 ayat (1) UU No. 24 Tahun 2009**, bahasa Indonesia **wajib** digunakan dalam nota kesepahaman atau perjanjian yang melibatkan lembaga negara, instansi pemerintah RI, lembaga swasta Indonesia, atau perseorangan WNI. Selanjutnya **ayat (2)** menyatakan bahwa jika perjanjian melibatkan pihak asing, perjanjian ditulis **juga** dalam bahasa nasional pihak asing tersebut dan/atau bahasa Inggris. Jadi bahasa Indonesia tidak boleh dihilangkan.
+
+**2. Jawaban: A**
+
+Pada **20 November 2023**, sesi pleno Konferensi Umum ke-42 UNESCO di Paris mengadopsi **Resolusi 42 C/28** secara konsensus yang menetapkan bahasa Indonesia sebagai **bahasa resmi ke-10** Konferensi Umum UNESCO (melengkapi 6 bahasa resmi PBB dan 3 bahasa lain yang sebelumnya telah diakui). Opsi B, C, D, dan E tidak benar.
+
+**3. Jawaban: D**
+
+Dalam **EYD Edisi V**, **monoftong** dilambangkan dengan gabungan huruf vokal **`eu`** yang dilafalkan [ɘ]—contoh resmi pada pedoman EYD V adalah ***eurih*, *seudati*, dan *sadeu***. Opsi A adalah **diftong** (`ai, au, ei, oi`), opsi B adalah **gabungan huruf konsonan** (`kh, ng, ny, sy`), sedangkan opsi C dan E bukan monoftong `eu`.
+
+**4. Jawaban: B**
+
+Hanya kalimat **(5)** yang seluruhnya benar karena nama bahasa dan aksara ditulis kapital (*bahasa Tolaki*, *aksara Kaganga*), sementara kata *bahasa* dan *aksara*-nya huruf kecil. Kesalahan pada kalimat lain:
+
+- **(1)** *proklamasi kemerdekaan* bukan menunjuk nama resmi peristiwa sejarah tertentu dalam kalimat umum, sehingga ditulis nonkapital.
+- **(2)** Nama bangsa sebagai bentuk dasar kata turunan ditulis serangkai dan nonkapital: *pengindonesiaan*.
+- **(3)** *gubernur* dan *dokter* tidak diikuti nama orang maupun dipakai sebagai sapaan langsung, sehingga nonkapital.
+- **(4)** Nama orang yang dipakai sebagai satuan ukuran/nama jenis ditulis nonkapital: *5 ampere*, *mesin diesel*.
+
+**5. Jawaban: E**
+
+Menurut kaidah **kata turunan & bentuk terikat EYD Edisi V**:
+
+- Bentuk terikat `maha-` yang mengacu pada nama atau sifat Tuhan ditulis **terpisah dengan huruf awal kapital**: *Tuhan Yang Maha Pengampun*.
+- Bentuk terikat yang diikuti **huruf kapital** dirangkaikan dengan **tanda hubung (`-`)**: *non-Indonesia*.
+- Bentuk terikat yang diikuti **huruf miring (kata asing)** dirangkaikan dengan **tanda hubung (`-`)**: *anti-mainstream*, *pasca-reshuffle*.
+
+**6. Jawaban: C**
+
+Sesuai kaidah **gabungan kata EYD Edisi V**:
+
+- Gabungan kata yang **hanya mendapat akhiran atau awalan saja** ditulis **terpisah**: *sebar luaskan* (hanya akhiran *-kan*).
+- Gabungan kata yang mendapat **awalan dan akhiran sekaligus** ditulis **serangkai**: *menggarisbawahi*, *pertanggungjawaban*, *dilipatgandakan*.
+- Gabungan kata dasar biasa ditulis **terpisah**: *tanda tangan*.
+
+**7. Jawaban: A**
+
+Menurut aturan **partikel EYD Edisi V**:
+
+- *Apa pun* → partikel `pun` ditulis **terpisah** (tidak termasuk 14 kata penghubung padu).
+- *Sekalipun* → bermakna 'walaupun/meskipun' (termasuk 14 konjungsi padu), sehingga **serangkai**.
+- *Sekali pun* → bermakna 'walau satu kali' (bukan konjungsi), sehingga **terpisah**.
+- *per* yang berarti 'mulai' (*per 1 Desember 2026*) ditulis **terpisah**.
+
+**8. Jawaban: D**
+
+Kalimat **D** benar karena **anak kalimat** (*Karena membutuhkan validasi berlapis*) **mendahului induk kalimat**, sehingga wajib dipisahkan tanda koma. Kesalahan opsi lain:
+
+- **A:** Induk kalimat mendahului anak kalimat → **tanpa koma** sebelum *karena*.
+- **B:** Koma harus diletakkan **sebelum** konjungsi intrakalimat pertentangan *tetapi*, bukan sesudahnya.
+- **C:** Wajib ada koma **sesudah** konjungsi antarkalimat *Oleh karena itu,*.
+- **E:** Petikan langsung yang berakhir tanda tanya (`?`) **tidak diikuti tanda koma** sebelum bagian pengiring.
+
+**9. Jawaban: B**
+
+Menurut **EYD Edisi V**, **tanda pisah (`—`)** digunakan di antara dua bilangan, tanggal, atau tempat yang bermakna **'sampai dengan'** atau **'sampai ke'** (*tanggal 5—10 April 2026*, *Jakarta—Bandung*). Sementara itu, bentuk kata ulang (*pejabat-pejabat*) wajib memakai **tanda hubung (`-`)**.
+
+**10. Jawaban: E**
+
+Seluruh kata pada opsi **E** baku sesuai KBBI dan kaidah peluluhan: *memengaruhi* (`me-` + *pengaruh*, `p` luluh), *analisis*, *risiko*, *saksama*, *efektivitas*, dan *praktik*. Kesalahan pada opsi lain:
+
+- **A:** *menganalisa* (baku: *menganalisis*), *resiko* (*risiko*), *sistim* (*sistem*), *merubah* (*mengubah*).
+- **B:** *praktek* (*praktik*), *efektifitas* (*efektivitas*), *kreatifitas* (*kreativitas*), *apotik* (*apotek*).
+- **C:** *silahkan* (*silakan*), *kwitansi* (*kuitansi*), *hirarki* (*hierarki*), *ijin* (*izin*).
+- **D:** *seksama* (*saksama*), *karir* (*karier*), *mempesona* (*memesona*, `p` luluh).
+
+**11. Jawaban: A**
+
+Kalimat **A** memiliki **Subjek** (*Penyusunan laporan semester ini*), **Predikat** (*memerlukan*), dan **Objek** (*ketelitian tinggi*). Opsi **B, C, dan E** kehilangan subjek karena diawali preposisi (*Bagi*, *Dalam*, *Untuk ... maka*). Opsi **D** tidak logis (*mempersilakan waktu dan tempat*—yang semestinya dipersilakan adalah orangnya).
+
+**12. Jawaban: C**
+
+Kalimat **C** memenuhi **keparalelan** dengan menyetarakan ketiga rincian menjadi nomina berimbuhan `peN-an`: ***penataan***, ***pemutakhiran***, dan ***pengawasan***. Selain itu, kalimat **C** memenuhi **kehematan kata** karena menghapus pleonasme *agar supaya* → *agar* dan *seluruh para hadirin sekalian* → *hadirin*.
+
+**13. Jawaban: D**
+
+Kalimat pertama (*"Integrasi sistem informasi kependudukan secara nasional mempercepat layanan publik di tingkat daerah"*) merupakan pernyataan umum yang dijelaskan oleh kalimat kedua dan ketiga (perpindahan loket → satu portal, biaya turun, duplikasi berkurang). Oleh karena itu, paragraf tersebut berjenis **deduktif** dengan ide pokok yang sesuai pada opsi **D**.
+
+**14. Jawaban: B**
+
+Pernyataan **(1)** menyajikan data terukur lembaga resmi BPS (+4,2%) dan pernyataan **(3)** memuat tanggal berlakunya regulasi resmi (30 September 2019)—keduanya objektif dan dapat diverifikasi sebagai **fakta**. Sebaliknya, **(2)** memuat penilaian subjektif (*jauh lebih menyenangkan*) dan **(4)** memuat anjuran/harapan (*seharusnya*), sehingga keduanya adalah **opini**.
+
+**15. Jawaban: E**
+
+Hubungan antara dua kalimat sebelumnya (banyak instansi beli server mahal, namun separuhnya kosong akibat minimnya SDM & interoperabilitas) dengan kalimat terakhir (anggaran besar belum otomatis meningkatkan mutu layanan) adalah **hubungan sebab-akibat**. Maka konjungsi antarkalimat yang tepat adalah ***Oleh karena itu*** (wajib diikuti koma), dan simpulan tersirat yang paling utuh serta proporsional adalah opsi **E**.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

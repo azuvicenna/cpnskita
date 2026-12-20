@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skala — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Skala</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Skala
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar skala pengecilan &amp; perbesaran, konversi satuan 1D/2D/3D, perubahan skala, variasi peta geografi &amp; termometer, serta 15 soal latihan bertingkat dan pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+### 1. Konsep Dasar dan Rumus Inti
+
+**Skala ($S$)** adalah perbandingan antara jarak/ukuran pada peta atau gambar ($J_P$) terhadap jarak/ukuran sebenarnya ($J_S$) dalam **satuan yang sama** (standarnya sentimeter / cm).
+
+$$S = 1 : k \iff \frac{1}{k} = \frac{J_P}{J_S}$$
+
+Artinya, setiap **$1\text{ cm}$** pada gambar mewakili **$k\text{ cm}$** pada objek asli.
+
+| **Dicari** | **Rumus Dasar** | **Catatan Praktis** |
+| --- | --- | --- |
+| **Skala ($S$)** | $S = \frac{J_P}{J_S}$ | Samakan satuan ke cm, lalu sederhanakan pembilang menjadi $1$ |
+| **Jarak pada Peta ($J_P$)** | $J_P = S \times J_S = \frac{J_S}{k}$ | Ubah $J_S$ ke cm dulu agar hasil langsung cm |
+| **Jarak Sebenarnya ($J_S$)** | $J_S = \frac{J_P}{S} = J_P \times k$ | Konversi hasil akhir ke meter ($\div 10^2$) atau km ($\div 10^5$) |
+
+**Skala Pengecilan vs Skala Perbesaran:**
+
+- **Skala Pengecilan ($1 : k$, dengan $k$ lebih besar dari $1$):** dipakai pada peta, denah rumah, dan maket. Contoh: $1 : 100.000$.
+- **Skala Perbesaran ($k : 1$, dengan $k$ lebih besar dari $1$):** dipakai pada gambar mikroskop, serangga, atau komponen elektronik kecil. Pada skala $50 : 1$, **$50\text{ cm}$** pada gambar mewakili **$1\text{ cm}$** ukuran asli ($J_G = k \times J_S$).
+
+**Membandingkan Besar Kecilnya Skala:**
+
+Skala dinilai dari nilai pecahannya. Maka skala **$1 : 50.000$ lebih besar** daripada $1 : 500.000$ karena $\frac{1}{50.000}$ bernilai lebih besar daripada $\frac{1}{500.000}$. Semakin kecil angka penyebut $k$, semakin besar skalanya dan semakin detail gambarnya.
+
+### 2. Tangga Konversi Satuan (Panjang, Luas, Volume)
+
+Gunakan pangkat 10 saat berhitung supaya tidak kurang atau kelebihan nol.
+
+| **Dimensi** | **Konversi yang Paling Sering Muncul di TIU** |
+| --- | --- |
+| **Panjang (1D)** | $1\text{ km} = 10^5\text{ cm}$ ($100.000\text{ cm}$) · $1\text{ hm} = 10^4\text{ cm}$ · $1\text{ dam} = 10^3\text{ cm}$ · $1\text{ m} = 10^2\text{ cm}$ · $1\text{ cm} = 10\text{ mm}$ |
+| **Luas (2D)** | $1\text{ km}^2 = 10^{10}\text{ cm}^2$ · $1\text{ ha (hektare)} = 1\text{ hm}^2 = 10^4\text{ m}^2 = 10^8\text{ cm}^2$ · $1\text{ are} = 1\text{ dam}^2 = 10^2\text{ m}^2 = 10^6\text{ cm}^2$ · $1\text{ m}^2 = 10^4\text{ cm}^2$ |
+| **Volume (3D)** | $1\text{ m}^3 = 10^6\text{ cm}^3$ · $1\text{ dm}^3 = 1\text{ liter} = 10^3\text{ cm}^3$ · $1\text{ cm}^3 = 1\text{ ml}$ |
+
+**Trik Hitung Cepat Peta ke Kilometer:**
+
+Karena $1\text{ km} = 10^5\text{ cm}$, rumus jarak sebenarnya dalam **km** bisa langsung ditulis:
+
+$$J_S\text{ (km)} = \frac{J_P\text{ (cm)} \times k}{10^5}$$
+
+Contoh: $k = 1.500.000$ cukup dibagi $10^5$ menjadi **$15\text{ km}$ per $1\text{ cm}$ peta**.
+
+### 3. Skala pada Dimensi 1D, 2D (Luas), dan 3D (Volume)
+
+Untuk skala $1 : k$:
+
+| **Besaran** | **Hubungan Sebenarnya dan Peta/Model** |
+| --- | --- |
+| **Panjang / Keliling (1D)** | $P_S = k \times P_P$ dan $K_S = k \times K_P$ |
+| **Luas (2D)** | $L_S = k^2 \times L_P$ dan $L_P = \frac{L_S}{k^2}$ (sehingga $k = \sqrt{\frac{L_S}{L_P}}$) |
+| **Volume (3D)** | $V_S = k^3 \times V_P$ dan $V_P = \frac{V_S}{k^3}$ (sehingga $k = \sqrt[3]{\frac{V_S}{V_P}}$) |
+
+- **Tips untuk persegi panjang / segitiga:** jika panjang dan lebar pada denah diketahui, **ubah dulu setiap sisi ke ukuran sebenarnya** (meter), baru kalikan untuk mendapatkan luas dalam $\text{m}^2$. Cara ini jauh lebih minim salah daripada mengalikan $k^2$ lalu mengonversi $\text{cm}^2$ ke $\text{m}^2$.
+- **Tips untuk bentuk bebas / hanya diketahui luasnya:** wajib memakai faktor **$k^2$** dengan menyamakan satuan ke $\text{cm}^2$ terlebih dahulu.
+
+### 4. Mengubah Skala (Dua Peta dan Fotokopi)
+
+Jika dua peta menggambarkan objek yang sama ($J_S$ tetap):
+
+$$J_1 \times k_1 = J_2 \times k_2 \implies k_2 = \frac{J_1}{J_2} \times k_1$$
+
+- **Fotokopi diperbesar $m$ kali (secara panjang):** jarak di gambar menjadi $J_2 = m \times J_1$, maka penyebut skala baru mengecil menjadi:
+
+$$k_2 = \frac{k_1}{m}$$
+
+- **Fotokopi diperkecil ke $p\%$ dari panjang awal:** misal menjadi $80\%$ ($m = 0,8$), maka $J_2 = 0,8 \times J_1$ dan $k_2 = \frac{k_1}{0,8}$.
+- **Jebakan luas fotokopi:** jika soal menyatakan **luas** peta diperbesar menjadi $A$ kali lipat, maka perubahan ukuran **panjang** (dan pembagi skala) hanyalah **$\sqrt{A}$** kali!
+
+### 5. Variasi Skala Peta Geografi dan Skala Termometer
+
+1. **Peta Kontur (Topografi):**
+   Jika diketahui selisih tinggi dua garis kontur berurutan (*contour interval* / $CI$ dalam **meter**):
+
+$$k = 2.000 \times CI \quad (\text{Skala} = 1 : k)$$
+
+2. **Selisih Garis Lintang / Bujur:**
+   Secara umum pada soal TIU/Geografi, setiap selisih $1^\circ$ lintang (atau bujur di ekuator) setara dengan **$J_S \approx 111\text{ km}$** (sebagian soal membulatkan ke $110\text{ km}$; ikuti keterangan di soal jika tercantum).
+
+$$J_S = \Delta\theta \times 111\text{ km}$$
+
+3. **Skala Termometer (variasi "skala" pada bank soal numerik):**
+   - Perbandingan empat skala standar:
+
+$$C : R : (F - 32) : (K - 273) = 5 : 4 : 9 : 5$$
+
+   - Perbandingan dengan termometer buatan **$X$** (titik beku/bawah $T_{bX}$, titik didih/atas $T_{aX}$):
+
+$$\frac{X - T_{bX}}{T_{aX} - T_{bX}} = \frac{C - 0}{100 - 0} = \frac{R - 0}{80 - 0} = \frac{F - 32}{212 - 32}$$
+
+### 6. Daftar Jebakan Klasik TIU Skala
+
+- **Lupa menyamakan satuan:** langsung membagi $5\text{ cm}$ dengan $10\text{ km}$ tanpa mengonversi km ke cm.
+- **Mengalikan luas dengan $k$, bukan $k^2$:** kesalahan paling sering pada soal sawah, taman, dan kebun.
+- **Tertukar keliling vs luas di soal biaya:** pagar/tembok/pohon sekeliling menggunakan **keliling** ($\text{m}$), sedangkan keramik/rumput/cat/harga jual tanah menggunakan **luas** ($\text{m}^2$).
+- **Jalur di dalam vs di luar kavling:** jalur selebar $d$ di sekeliling *bagian dalam* mengurangi panjang dan lebar sebesar **$2d$** (sisi kiri dan kanan, serta atas dan bawah).
+- **Terbalik pada skala perbesaran ($k : 1$):** mengalikan lagi dengan skala padahal sudah ditanya ukuran asli, atau sebaliknya.
+
+## 15 Soal Latihan TIU: Skala (Bertingkat)
+
+> Kunci jawaban cepat dan pembahasan lengkap berada di bagian paling bawah agar kamu bisa mencoba mengerjakan terlebih dahulu.
+
+### Level 1: Dasar (Soal 1–5)
+
+**1.** Jarak antara kota A dan kota B pada sebuah peta adalah $6\text{ cm}$. Jika jarak sebenarnya kedua kota tersebut adalah $150\text{ km}$, berapakah skala peta tersebut?
+
+- A. $1 : 250.000$
+- B. $1 : 1.500.000$
+- C. $1 : 2.500.000$
+- D. $1 : 3.000.000$
+- E. $1 : 25.000.000$
+
+**2.** Pada sebuah peta berskala $1 : 1.250.000$, jarak antara kota X dan kota Y terukur $8,4\text{ cm}$. Berapa kilometer jarak sebenarnya antara kota X dan kota Y?
+
+- A. $95\text{ km}$
+- B. $105\text{ km}$
+- C. $112\text{ km}$
+- D. $120\text{ km}$
+- E. $125\text{ km}$
+
+**3.** Sebuah jalan lurus memiliki panjang sebenarnya $2,7\text{ km}$. Jika jalan tersebut akan digambar pada denah dengan skala $1 : 15.000$, berapa sentimeter panjang jalan tersebut pada denah?
+
+- A. $1,8\text{ cm}$
+- B. $12\text{ cm}$
+- C. $15\text{ cm}$
+- D. $16\text{ cm}$
+- E. $18\text{ cm}$
+
+**4.** Sebuah komponen mikrochip memiliki panjang sebenarnya $0,8\text{ mm}$. Jika komponen tersebut digambar pada buku panduan teknis menggunakan skala perbesaran $75 : 1$, berapa sentimeter panjang gambar komponen tersebut?
+
+- A. $6\text{ cm}$
+- B. $7,5\text{ cm}$
+- C. $12\text{ cm}$
+- D. $45\text{ cm}$
+- E. $60\text{ cm}$
+
+**5.** Sebidang tanah berbentuk persegi panjang digambar pada denah berskala $1 : 400$ dengan panjang $9\text{ cm}$ dan lebar $6,5\text{ cm}$. Berapa meter persegi luas sebenarnya tanah tersebut?
+
+- A. $234\text{ m}^2$
+- B. $468\text{ m}^2$
+- C. $836\text{ m}^2$
+- D. $936\text{ m}^2$
+- E. $1.036\text{ m}^2$
+
+### Level 2: Menengah (Soal 6–10)
+
+**6.** Sebidang lahan pertanian memiliki luas sebenarnya $50\text{ hektare}$. Jika pada sebuah peta lahan tersebut tergambar seluas $8\text{ cm}^2$, berapakah skala peta yang digunakan?
+
+- A. $1 : 25.000$
+- B. $1 : 40.000$
+- C. $1 : 50.000$
+- D. $1 : 250.000$
+- E. $1 : 625.000$
+
+**7.** Pada peta A yang berskala $1 : 450.000$, jarak pelabuhan M dan pelabuhan N adalah $12\text{ cm}$. Jika kedua pelabuhan tersebut digambar kembali pada peta B sehingga jaraknya menjadi $18\text{ cm}$, berapakah skala peta B?
+
+- A. $1 : 240.000$
+- B. $1 : 270.000$
+- C. $1 : 300.000$
+- D. $1 : 600.000$
+- E. $1 : 675.000$
+
+**8.** Sebuah peta daerah berskala $1 : 200.000$ difotokopi dengan pengaturan diperkecil menjadi $80\%$ dari ukuran panjang aslinya. Jika pada hasil fotokopi jarak dua kecamatan terukur $6\text{ cm}$, berapa kilometer jarak sebenarnya kedua kecamatan tersebut?
+
+- A. $9,6\text{ km}$
+- B. $10,8\text{ km}$
+- C. $12\text{ km}$
+- D. $14\text{ km}$
+- E. $15\text{ km}$
+
+**9.** Sebuah taman kota berbentuk persegi digambar pada denah berskala $1 : 250$ dengan luas pada denah sebesar $64\text{ cm}^2$. Di sekeliling taman tersebut akan dipasang pagar besi dengan biaya Rp120.000 per meter. Berapa total biaya pemasangan pagar yang dibutuhkan?
+
+- A. Rp2.400.000
+- B. Rp4.800.000
+- C. Rp7.200.000
+- D. Rp9.600.000
+- E. Rp48.000.000
+
+**10.** Raka berkendara dari kota P ke kota Q. Pada peta berskala $1 : 1.500.000$, jarak kota P ke kota Q adalah $14\text{ cm}$. Raka berangkat pukul 07.30 WIB dengan kecepatan rata-rata $60\text{ km/jam}$ dan beristirahat di perjalanan sebanyak dua kali masing-masing selama $15$ menit. Pada pukul berapa Raka tiba di kota Q?
+
+- A. 11.00 WIB
+- B. 11.30 WIB
+- C. 11.45 WIB
+- D. 12.00 WIB
+- E. 12.30 WIB
+
+### Level 3: Sulit / HOTS (Soal 11–15)
+
+**11.** Sebuah gedung kantor memiliki rancangan tangki air penampungan berkapasitas sebenarnya $120.000\text{ liter}$. Arsitek membuat maket gedung beserta replika tangki air tersebut dengan skala $1 : 50$. Berapa sentimeter kubik ($\text{cm}^3$) volume replika tangki air pada maket?
+
+- A. $960\text{ cm}^3$
+- B. $1.200\text{ cm}^3$
+- C. $2.400\text{ cm}^3$
+- D. $4.800\text{ cm}^3$
+- E. $48.000\text{ cm}^3$
+
+**12.** Sebuah peta kota berskala $1 : 100.000$ diperbesar sehingga **luas** gambarnya menjadi $6,25$ kali luas semula. Jika jarak dua stasiun pada peta sebelum diperbesar adalah $4\text{ cm}$, berapakah skala peta yang baru dan jarak kedua stasiun pada peta baru?
+
+- A. $1 : 16.000$ dan $25\text{ cm}$
+- B. $1 : 250.000$ dan $1,6\text{ cm}$
+- C. $1 : 250.000$ dan $10\text{ cm}$
+- D. $1 : 40.000$ dan $10\text{ cm}$
+- E. $1 : 40.000$ dan $25\text{ cm}$
+
+**13.** Pada sebuah peta topografi (peta kontur), selisih ketinggian antara dua garis kontur yang berurutan (*contour interval*) tertulis $25\text{ meter}$. Di peta tersebut, jarak antara puncak bukit R dan pos pendakian S terukur $6\text{ cm}$. Berapa kilometer jarak mendatar sebenarnya antara puncak bukit R dan pos pendakian S?
+
+- A. $1,25\text{ km}$
+- B. $1,5\text{ km}$
+- C. $2,0\text{ km}$
+- D. $2,5\text{ km}$
+- E. $3,0\text{ km}$
+
+**14.** Sebuah kavling perumahan berbentuk persegi panjang berukuran $10\text{ cm} \times 8\text{ cm}$ pada denah berskala $1 : 300$. Di bagian **dalam** sekeliling kavling akan dibuat jalur pejalan kaki selebar $2\text{ m}$ (menempel pada keempat sisi dalam), dan sisa bagian tengahnya akan ditanami rumput sintetis. Jika biaya penanaman rumput adalah Rp85.000 per $\text{m}^2$, berapa total biaya penanaman rumput tersebut?
+
+- A. Rp38.400.000
+- B. Rp40.800.000
+- C. Rp44.200.000
+- D. Rp52.360.000
+- E. Rp61.200.000
+
+**15.** Sebuah termometer buatan X memiliki titik beku air pada suhu $20^\circ\text{X}$ dan titik didih air pada suhu $140^\circ\text{X}$ pada tekanan $1\text{ atm}$. Jika suatu cairan bersuhu $77^\circ\text{F}$ ketika diukur dengan termometer Fahrenheit, berapa derajat suhu cairan tersebut pada termometer X?
+
+- A. $45^\circ\text{X}$
+- B. $50^\circ\text{X}$
+- C. $55^\circ\text{X}$
+- D. $60^\circ\text{X}$
+- E. $65^\circ\text{X}$
+
+## Kunci Jawaban Cepat
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Kunci** | **C** | **B** | **E** | **A** | **D** | **A** | **C** | **E** | **D** | **B** | **A** | **D** | **E** | **C** | **B** |
+
+## Pembahasan Lengkap (Soal 1–15)
+
+<details>
+<summary>Lihat Pembahasan Lengkap (Soal 1–15)</summary>
+
+**1. Jawaban: C ($1 : 2.500.000$)**
+
+- Samakan satuan ke cm: $J_S = 150\text{ km} = 150 \times 10^5\text{ cm} = 15.000.000\text{ cm}$.
+- Hitung skala:
+
+$$S = \frac{J_P}{J_S} = \frac{6}{15.000.000} = \frac{1}{2.500.000}$$
+
+Jadi skala peta adalah **$1 : 2.500.000$**.
+
+**2. Jawaban: B ($105\text{ km}$)**
+
+- Gunakan trik $1\text{ km} = 10^5\text{ cm}$:
+
+$$J_S = \frac{J_P \times k}{10^5} = \frac{8,4 \times 1.250.000}{100.000} = 8,4 \times 12,5$$
+
+- Trik hitung: $12,5 = \frac{100}{8}$, maka $8,4 \times \frac{100}{8} = 1,05 \times 100 = \mathbf{105\text{ km}}$.
+
+**3. Jawaban: E ($18\text{ cm}$)**
+
+- Ubah $J_S$ ke cm: $2,7\text{ km} = 2,7 \times 100.000 = 270.000\text{ cm}$.
+- Hitung jarak pada denah:
+
+$$J_P = \frac{J_S}{k} = \frac{270.000}{15.000} = \frac{270}{15} = \mathbf{18\text{ cm}}$$
+
+**4. Jawaban: A ($6\text{ cm}$)**
+
+- Skala perbesaran $75 : 1$ berarti panjang gambar $= 75 \times$ panjang sebenarnya.
+- Ubah ke satuan gambar (atau kalikan dulu baru konversi):
+
+$$J_G = 75 \times 0,8\text{ mm} = 60\text{ mm} = \mathbf{6\text{ cm}}$$
+
+**5. Jawaban: D ($936\text{ m}^2$)**
+
+- Ubah masing-masing sisi ke meter (skala $1 : 400$ berarti $1\text{ cm} = 4\text{ m}$):
+  - $p_S = 9 \times 4 = 36\text{ m}$
+  - $l_S = 6,5 \times 4 = 26\text{ m}$
+- Luas sebenarnya: $L_S = 36 \times 26 = \mathbf{936\text{ m}^2}$.
+
+**6. Jawaban: A ($1 : 25.000$)**
+
+- Ubah luas sebenarnya ke $\text{cm}^2$:
+
+$$50\text{ ha} = 50 \times 10^4\text{ m}^2 = 50 \times 10^8\text{ cm}^2 = 5 \times 10^9\text{ cm}^2$$
+
+- Gunakan rumus dimensi 2D ($L_S = k^2 \times L_P$):
+
+$$k^2 = \frac{5 \times 10^9}{8} = 0,625 \times 10^9 = 625 \times 10^6$$
+
+$$k = \sqrt{625 \times 10^6} = 25 \times 10^3 = 25.000$$
+
+Jadi skala peta adalah **$1 : 25.000$**.
+
+**7. Jawaban: C ($1 : 300.000$)**
+
+- Karena jarak sebenarnya sama, berlaku $J_1 \times k_1 = J_2 \times k_2$:
+
+$$12 \times 450.000 = 18 \times k_2$$
+
+$$k_2 = \frac{12 \times 450.000}{18} = \frac{2}{3} \times 450.000 = 300.000$$
+
+Jadi skala peta B adalah **$1 : 300.000$**.
+
+**8. Jawaban: E ($15\text{ km}$)**
+
+- Karena panjang peta diperkecil menjadi $80\% = 0,8$ dari semula, jarak pada peta asli sebelum difotokopi adalah:
+
+$$J_1 = \frac{6}{0,8} = 7,5\text{ cm}$$
+
+- Hitung jarak sebenarnya menggunakan skala asli ($1 : 200.000$, artinya $1\text{ cm} = 2\text{ km}$):
+
+$$J_S = 7,5 \times 2 = \mathbf{15\text{ km}}$$
+
+*(Cara alternatif: skala fotokopi baru $k_2 = \frac{200.000}{0,8} = 250.000$, lalu $6 \times 2,5 = 15\text{ km}$.)*
+
+**9. Jawaban: D (Rp9.600.000)**
+
+- Cari panjang sisi persegi pada denah: $s_P = \sqrt{64} = 8\text{ cm}$.
+- Dengan skala $1 : 250$ ($1\text{ cm} = 2,5\text{ m}$), panjang sisi sebenarnya:
+
+$$s_S = 8 \times 2,5 = 20\text{ m}$$
+
+- Pagar dipasang mengelilingi taman, maka gunakan **keliling**:
+
+$$K_S = 4 \times 20 = 80\text{ m}$$
+
+- Total biaya: $80 \times \text{Rp}120.000 = \mathbf{\text{Rp}9.600.000}$.
+
+**10. Jawaban: B (11.30 WIB)**
+
+- Skala $1 : 1.500.000$ artinya $1\text{ cm} = 15\text{ km}$.
+- Jarak sebenarnya: $J_S = 14 \times 15 = 210\text{ km}$.
+- Waktu berkendara: $t = \frac{210}{60} = 3,5\text{ jam} = 3\text{ jam } 30\text{ menit}$.
+- Total waktu istirahat: $2 \times 15\text{ menit} = 30\text{ menit}$.
+- Total durasi perjalanan: $3\text{ jam } 30\text{ menit} + 30\text{ menit} = 4\text{ jam}$.
+- Waktu tiba: $07.30 + 04.00 = \mathbf{11.30\text{ WIB}}$.
+
+**11. Jawaban: A ($960\text{ cm}^3$)**
+
+- Konversi kapasitas ke $\text{cm}^3$ ($1\text{ liter} = 1\text{ dm}^3 = 1.000\text{ cm}^3$):
+
+$$V_S = 120.000 \times 1.000 = 120.000.000\text{ cm}^3 = 1,2 \times 10^8\text{ cm}^3$$
+
+- Volume merupakan besaran 3D, sehingga faktor pembaginya adalah $k^3$:
+
+$$k^3 = 50^3 = 125.000$$
+
+- Volume replika pada maket:
+
+$$V_{\text{model}} = \frac{120.000.000}{125.000} = \frac{120.000}{125} = 120 \times 8 = \mathbf{960\text{ cm}^3}$$
+
+**12. Jawaban: D ($1 : 40.000$ dan $10\text{ cm}$)**
+
+- Luas menjadi $6,25$ kali lipat, maka faktor perbesaran **panjang** ($m$) adalah:
+
+$$m = \sqrt{6,25} = 2,5\text{ kali}$$
+
+- Skala peta baru (pembesarannya membagi penyebut skala):
+
+$$k_2 = \frac{100.000}{2,5} = 40.000 \implies \mathbf{1 : 40.000}$$
+
+- Jarak kedua stasiun pada peta baru:
+
+$$J_2 = 4 \times 2,5 = \mathbf{10\text{ cm}}$$
+
+**13. Jawaban: E ($3,0\text{ km}$)**
+
+- Gunakan rumus peta kontur ($CI = 25\text{ m}$):
+
+$$k = 2.000 \times CI = 2.000 \times 25 = 50.000$$
+
+Skala peta adalah $1 : 50.000$ ($1\text{ cm} = 0,5\text{ km}$).
+
+- Jarak mendatar sebenarnya:
+
+$$J_S = 6 \times 0,5 = \mathbf{3,0\text{ km}}$$
+
+**14. Jawaban: C (Rp44.200.000)**
+
+- Skala $1 : 300$ artinya $1\text{ cm} = 3\text{ m}$, sehingga ukuran kavling sebenarnya:
+  - $p_S = 10 \times 3 = 30\text{ m}$
+  - $l_S = 8 \times 3 = 24\text{ m}$
+- Karena jalur selebar $2\text{ m}$ berada di bagian **dalam** pada keempat sisi, panjang dan lebar masing-masing berkurang $2 \times 2 = 4\text{ m}$:
+  - $p_{\text{rumput}} = 30 - 4 = 26\text{ m}$
+  - $l_{\text{rumput}} = 24 - 4 = 20\text{ m}$
+- Luas area rumput: $26 \times 20 = 520\text{ m}^2$.
+- Total biaya: $520 \times \text{Rp}85.000 = \mathbf{\text{Rp}44.200.000}$. *(Catatan jebakan: opsi D adalah hasil jika hanya dikurangi $2\text{ m}$, bukan $4\text{ m}$, sedangkan E adalah luas kavling utuh.)*
+
+**15. Jawaban: B ($50^\circ\text{X}$)**
+
+- Ubah suhu Fahrenheit ke skala perbandingan dasar (Celcius):
+
+$$C = \frac{5}{9} \times (77 - 32) = \frac{5}{9} \times 45 = 25^\circ\text{C}$$
+
+- Bandingkan dengan termometer buatan X ($T_{bX} = 20$, $T_{aX} = 140$, rentang $= 120$):
+
+$$\frac{X - 20}{140 - 20} = \frac{25 - 0}{100 - 0}$$
+
+$$\frac{X - 20}{120} = \frac{1}{4} \implies X - 20 = 30 \implies X = \mathbf{50^\circ\text{X}}$$
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

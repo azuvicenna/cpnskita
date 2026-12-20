@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pancasila — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Pancasila</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Pilar Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Pancasila
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Etimologi, kedudukan dan fungsi, sejarah perumusan, makna lambang Garuda Pancasila, kausa dan tingkatan nilai, 45 butir pengamalan, dinamika tiap era, serta 15 soal latihan HOTS beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Pancasila
+
+### 1. Etimologi, Kedudukan, dan Fungsi Pancasila
+
+Istilah *Pancasila* berasal dari bahasa Sanskerta: **panca** (lima) dan **sila** (dasar, batu sendi, atau asas). Secara historis istilah ini muncul pada masa Majapahit dalam kitab *Negarakertagama* (Mpu Prapanca) dan *Sutasoma* (Mpu Tantular) sebagai lima pantangan moral (*Pancasila Krama*), sebelum kemudian dirumuskan ulang sebagai dasar negara Indonesia modern.
+
+| **Kedudukan / Fungsi** | **Makna Inti** | **Landasan / Istilah Kunci** |
+| --- | --- | --- |
+| **Dasar Negara** | Pondasi penyelenggaraan ketatanegaraan dan pemerintahan | Pembukaan UUD 1945 alinea ke-4; *Philosophische Grondslag* |
+| **Pandangan Hidup Bangsa** | Pedoman sikap, etika, dan arah perilaku masyarakat sehari-hari | *Weltanschauung* / *Way of Life* |
+| **Sumber dari Segala Sumber Hukum** | Tolok ukur tertinggi; tidak ada peraturan di bawahnya yang boleh bertentangan | Pasal 2 UU No. 12 Tahun 2011 (*Staatsfundamentalnorm*) |
+| **Ideologi Negara (Terbuka)** | Nilai dasar tetap, namun penerjemahan dan penerapannya mengikuti dinamika zaman | Bukan dogma kaku yang memaksa masyarakat |
+| **Perjanjian Luhur Bangsa** | Konsensus bersama para pendiri bangsa untuk menjaga keutuhan Indonesia | Disepakati PPKI pada 18 Agustus 1945 |
+| **Kepribadian & Jiwa Bangsa** | Ciri khas yang membedakan bangsa Indonesia dari bangsa lain | *Volksgeist* (jiwa bangsa) |
+
+> **Catatan penting ujian:** Pancasila **tidak** tercantum dalam daftar hierarki peraturan perundang-undangan Pasal 7 ayat (1) UU No. 12 Tahun 2011 (yang dimulai dari UUD 1945 hingga Perda Kabupaten/Kota). Posisinya berada **di atas seluruh peraturan** sebagai *sumber dari segala sumber hukum negara* (Pasal 2).
+
+### 2. Sejarah Perumusan dan Penetapan Pancasila
+
+Pembentukan BPUPKI (Dokuritsu Junbi Cosakai)
+
+29 April 1945
+
+Dibentuk sebagai bagian janji kemerdekaan Jepang. Diketuai dr. K.R.T. Radjiman Wedyodiningrat dengan wakil Ichibangase Yosio (Jepang) dan R.P. Soeroso (Indonesia). Sidang pertamanya menjawab pertanyaan utama Ketua: *"Apa dasar negara Indonesia merdeka?"*
+
+Sidang I BPUPKI: Tiga Tokoh Perumus
+
+29 Mei – 1 Juni 1945
+
+- **29 Mei — Mr. Muhammad Yamin:** Usulan lisan meliputi *Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat*. (Dalam catatan sejarah terdapat variasi naskah tertulis yang sering diperdebatkan sejarawan karena kemiripannya dengan Piagam Jakarta).
+- **31 Mei — Prof. Dr. Mr. Soepomo:** Mengusung konsep **negara integralistik** dengan 5 prinsip: *Persatuan, Kekeluargaan, Keseimbangan lahir dan batin, Musyawarah, Keadilan rakyat*.
+- **1 Juni — Ir. Soekarno:** Menamai rumusan dengan **Pancasila**: *Kebangsaan Indonesia, Internasionalisme atau Perikemanusiaan, Mufakat atau Demokrasi, Kesejahteraan Sosial, Ketuhanan yang Berkebudayaan*. Ia juga menawarkan pemerasan menjadi **Trisila** (*Sosionasionalisme, Sosiodemokrasi, Ketuhanan*) dan **Ekasila** (*Gotong Royong*).
+
+Piagam Jakarta oleh Panitia Sembilan
+
+22 Juni 1945
+
+Kompromi golongan kebangsaan dan golongan Islam menghasilkan *Jakarta Charter*. Anggota: Ir. Soekarno (ketua), Drs. Moh. Hatta (wakil), Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdoel Kahar Moezakir, H. Agus Salim, Mr. Achmad Soebardjo, K.H. Abdul Wahid Hasyim, dan Mr. Muhammad Yamin. Sila ke-1 berbunyi *"Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya."*
+
+Sidang II BPUPKI & Pembentukan PPKI
+
+10 Juli – 7 Agustus 1945
+
+Sidang II BPUPKI (10–17 Juli 1945) merancang batang tubuh UUD, bentuk negara, wilayah, dan kewarganegaraan. Pada 7 Agustus 1945 BPUPKI dibubarkan dan diganti **PPKI** (*Dokuritsu Junbi Inkai*) yang diketuai Ir. Soekarno dan wakil Drs. Moh. Hatta (21 anggota ditambah 6 orang tanpa sepengetahuan Jepang).
+
+Sidang I PPKI: Pengesahan Resmi
+
+18 Agustus 1945
+
+UUD 1945 disahkan beserta rumusan resmi Pancasila di Pembukaan alinea ke-4. Tujuh kata pada sila ke-1 Piagam Jakarta diubah menjadi **"Ketuhanan Yang Maha Esa"** atas aspirasi wakil Indonesia Timur yang disampaikan melalui Drs. Moh. Hatta serta musyawarah bersama tokoh Islam (antara lain Ki Bagus Hadikusumo, K.H. Abdul Wahid Hasyim, Mr. Kasman Singodimedjo, dan Mr. Teuku Mohammad Hasan) demi menjaga persatuan bangsa.
+
+Penetapan Hari Besar Pancasila
+
+1965 – 2016
+
+**1 Oktober** diperingati sebagai **Hari Kesaktian Pancasila** pasca peristiwa G30S/PKI 1965. Sementara **1 Juni** resmi ditetapkan sebagai **Hari Lahir Pancasila** melalui Keputusan Presiden No. 24 Tahun 2016.
+
+### 3. Makna Lambang Negara Garuda Pancasila
+
+Garuda Pancasila dirancang oleh **Sultan Hamid II** dari Pontianak (disempurnakan Ir. Soekarno dan pelukis Dullah) serta diatur dalam **UU No. 24 Tahun 2009**. Perhatikan posisi tiap elemen pada ilustrasi perisai berikut: kepala Garuda menoleh lurus ke arah **kanannya sendiri** (kiri pengamat), melambangkan kebaikan dan kebajikan; garis hitam tebal mendatar di tengah perisai mewakili garis **khatulistiwa**; dan kedua cakar mencengkeram pita semboyan *Bhinneka Tunggal Ika* (dari kitab *Sutasoma*).
+
+- **Jumlah Bulu (Tanggal Proklamasi 17-8-1945):** Masing-masing sayap **17** helai, ekor **8** helai, pangkal ekor/bawah perisai **19** helai, dan leher **45** helai.
+- **Susunan 5 Simbol di Perisai:**
+    1. **Bintang emas berlatar hitam (tengah)** — Sila ke-1: cahaya kerohanian yang memancar bagi setiap manusia.
+    2. **Rantai emas berlatar merah (kanan bawah pengamat / kiri bawah Garuda)** — Sila ke-2: mata rantai persegi (laki-laki) dan bulat (perempuan) saling berkaitan (total 17 mata rantai), melambangkan kesetaraan dan keterikatan kemanusiaan.
+    3. **Pohon beringin berlatar putih (kanan atas pengamat / kiri atas Garuda)** — Sila ke-3: tempat berteduh bangsa yang majemuk; akar gantung melambangkan keragaman suku dan budaya yang menyatu.
+    4. **Kepala banteng berlatar merah (kiri atas pengamat / kanan atas Garuda)** — Sila ke-4: satwa sosial yang suka berkumpul, melambangkan musyawarah untuk mengambil keputusan bersama.
+    5. **Padi dan kapas berlatar putih (kiri bawah pengamat / kanan bawah Garuda)** — Sila ke-5: sandang dan pangan sebagai syarat pokok kemakmuran serta keadilan sosial merata.
+- **Makna Warna:** Emas (keagungan dan kejayaan), Merah (keberanian), Putih (kesucian dan kebenaran), Hitam (keabadian dan nilai kodrati), Hijau (kesuburan dan kemakmuran).
+
+### 4. Asal Mula (Kausa), Susunan Piramidal, dan Tingkatan Nilai
+
+Menurut **Prof. Dr. Notonagoro**, terdapat empat asal mula (kausa) Pancasila:
+
+- **Kausa Materialis (bahan):** Nilai adat istiadat, kebudayaan, serta kepercayaan/agama yang sudah hidup dalam masyarakat Indonesia sendiri.
+- **Kausa Formalis (bentuk):** Proses perumusan bentuk dan susunan Pancasila dalam BPUPKI/Panitia Sembilan hingga tercantum di Pembukaan UUD 1945.
+- **Kausa Efisien (karya):** Proses pengesahan resmi oleh PPKI pada 18 Agustus 1945 sehingga menjadi dasar negara yang mengikat secara hukum.
+- **Kausa Finalis (tujuan):** Tujuan didirikannya Pancasila sebagai pedoman bernegara demi terwujudnya masyarakat adil dan makmur.
+
+**Susunan Hierarkis Piramidal (Kesatuan Majemuk Tunggal):** Kelima sila saling mengunci dan tidak dapat dipisahkan. Sila ke-1 meliputi dan menjiwai sila ke-2, 3, 4, dan 5; sila ke-2 diliputi sila ke-1 serta menjiwai sila ke-3, 4, dan 5; begitu seterusnya hingga sila ke-5 diliputi dan dijiwai oleh keempat sila di atasnya.
+
+**Tiga Tingkatan Nilai dalam Ideologi Terbuka:**
+
+- **Nilai Dasar:** Prinsip abstrak dan tetap (tidak berubah) yang termuat dalam Pembukaan UUD 1945 (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).
+- **Nilai Instrumental:** Penjabaran lebih operasional dalam bentuk aturan/kebijakan (pasal UUD 1945, UU, PP, Perda) yang boleh disesuaikan mengikuti perkembangan zaman.
+- **Nilai Praksis:** Wujud nyata pelaksanaan nilai dasar dan instrumental dalam sikap serta tindakan sehari-hari warga negara.
+
+*(Bedakan juga dengan **macam nilai menurut Notonagoro**: **Nilai Material** bagi kebutuhan jasmani, **Nilai Vital** bagi alat bantu aktivitas/produktivitas, dan **Nilai Kerohanian** yang meliputi kebenaran, keindahan, moral, serta religius).*
+
+### 5. Dimensi Ideologi Terbuka & Perbandingan Ideologi
+
+Sebagai ideologi terbuka, Pancasila memenuhi tiga dimensi (dalam buku teks PPKn/kajian Moerdiono disebut **Realitas, Idealitas, dan Normatif**; dalam rumusan Alfian disebut **Realitas, Idealisme, dan Fleksibilitas**):
+
+- **Realitas:** Bersumber dari nilai nyata yang sudah tumbuh dalam masyarakat, bukan impor asing.
+- **Idealitas / Idealisme:** Menyimpan cita-cita luhur yang membangkitkan harapan serta optimisme masa depan.
+- **Normatif / Fleksibilitas:** Terjabar dalam norma hukum serta sanggup berkembang lewat penafsiran baru tanpa mengorbankan nilai dasarnya.
+
+**Perbandingan Ringkas dengan Ideologi Lain:**
+
+- **Liberalisme:** Mengagungkan kebebasan individu di atas segalanya; pasar bebas mutlak, negara sekadar "penjaga malam". Pancasila justru membatasi kebebasan dengan hak orang lain dan tanggung jawab sosial.
+- **Komunisme / Sosialisme Ekstrem:** Kolektivisme mutlak, menghapus kepemilikan pribadi atas alat produksi, dominasi satu partai, dan menolak nilai keagamaan (ateisme negara). Pancasila mengakui hak milik pribadi yang berfungsi sosial serta berketuhanan.
+- **Teokrasi:** Hukum negara tunduk penuh pada tafsir satu agama resmi tertentu. Pancasila bersifat bukan negara agama dan bukan pula negara sekuler murni—negara menjamin kemerdekaan beragama seluruh warga tanpa mengistimewakan satu agama menjadi hukum positif eksklusif.
+
+### 6. Pemetaan 45 Butir Pengamalan Pancasila (Anti-Jebakan HOTS)
+
+> **Catatan akurasi hukum:** Sering kali buku latihan menulis *"45 butir tercantum dalam Tap MPR No. I/MPR/2003"*. Faktanya, **Tap MPR No. II/MPR/1978** (P-4) awalnya menetapkan **36 butir**, lalu dicabut melalui **Tap MPR No. XVIII/MPR/1998**. Lampiran Tap MPR No. I/MPR/2003 hanya mengatur klasifikasi status hukum Tap MPRS/MPR terdahulu. Angka **45 butir** berasal dari pembaruan materi pedagogis BP-7 (7 + 10 + 7 + 10 + 11 = 45) yang hingga kini tetap dipakai sebagai acuan pemilahan sikap antar-sila dalam ujian TWK.
+
+| **Sila (Jumlah Butir)** | **Kata Kunci Inti** | **Jebakan Klasik yang Sering Tertukar** |
+| --- | --- | --- |
+| **Sila 1 (7 butir)** | Takwa, kerukunan antarumat beragama, kebebasan beribadah, tidak memaksakan agama | **Toleransi agama = Sila 1** (bukan Sila 3 jika konteksnya ibadah/keyakinan) |
+| **Sila 2 (10 butir)** | Persamaan derajat/hak/kewajiban **asasi**, tenggang rasa, tidak semena-mena, **kegiatan kemanusiaan** (tanggap bencana, donor darah), berani membela kebenaran | Jangan tertukar dengan Sila 5: pertolongan **darurat empati** = Sila 2; pertolongan **pemberdayaan agar mandiri** = Sila 5 |
+| **Sila 3 (7 butir)** | Kepentingan bangsa di atas pribadi/golongan, **rela berkorban**, **cinta tanah air** (produk lokal, budaya), bangga berbangsa, ketertiban dunia | Menempatkan persatuan lintas suku/daerah = Sila 3 (bukan Sila 2) |
+| **Sila 4 (10 butir)** | Tidak memaksakan kehendak, **musyawarah mufakat**, **itikad baik & tanggung jawab** menjalankan hasil keputusan, kepercayaan kepada wakil | Mengutamakan kepentingan bersama dalam konteks **pengambilan keputusan/rapat** = Sila 4 |
+| **Sila 5 (11 butir)** | **Keseimbangan hak & kewajiban**, adil, kekeluargaan/gotong royong, menghormati **hak orang lain**, membantu agar **berdiri sendiri** (beasiswa/UMKM), tidak memeras, tidak boros/mewah, tidak merugikan **kepentingan umum**, kerja keras, menghargai **hasil karya (HaKI)** | Tidak merugikan fasilitas umum/trotoar & menghargai karya cipta = **Sila 5** |
+
+### 7. Dinamika, Penyimpangan, dan Tantangan Tiap Era
+
+- **Orde Lama (1945–1966):**
+    - Ancaman penggantian ideologi: pemberontakan **PKI Madiun 1948**, **DI/TII Kartosuwiryo**, RMS, PRRI/Permesta, serta peristiwa **G30S/PKI 1965**.
+    - Penyimpangan **Demokrasi Terpimpin (1959–1966):** pengangkatan Presiden Soekarno seumur hidup (**Tap MPRS No. III/MPRS/1963**), pembubaran DPR hasil Pemilu 1955 dan pembentukan DPR-GR, serta konsep **Nasakom** yang menyatukan ideologi yang saling bertentangan (termasuk komunisme) dengan Pancasila.
+- **Orde Baru (1966–1998):** Penyederhanaan paksa partai politik menjadi 3 (Golkar, PPP, PDI), tafsir tunggal negara atas Pancasila melalui indoktrinasi P-4, pembatasan kebebasan pers/berpendapat, sentralisasi kekuasaan eksekutif, serta praktik KKN.
+- **Era Reformasi (1998–sekarang):** Ditandai demokratisasi, otonomi daerah, dan **4 kali amandemen UUD 1945** (1999, 2000, 2001, 2002). Tantangan utama bergeser ke arah polarisasi politik identitas, hoaks dan disinformasi, intoleransi/ekstremisme, individualisme akibat arus globalisasi, serta korupsi.
+
+## II. 15 Soal Latihan HOTS TWK Pancasila
+
+**1.** Dalam sidang PPKI tanggal 18 Agustus 1945, tujuh kata dalam sila pertama Piagam Jakarta dihapus dan diubah menjadi *"Ketuhanan Yang Maha Esa"*. Keputusan bersejarah tersebut terutama diambil berdasarkan pertimbangan...
+
+- A. Menyesuaikan tuntutan pemerintah militer Jepang sebelum menyerah kepada Sekutu
+- B. Mengikuti usulan lisan Prof. Dr. Mr. Soepomo dalam Sidang I BPUPKI
+- C. Menjaga keutuhan dan integrasi nasional bangsa yang majemuk di atas kepentingan golongan
+- D. Menghilangkan seluruh unsur keagamaan agar Indonesia menjadi negara sekuler murni
+- E. Menjalankan amanat hasil jajak pendapat rakyat di seluruh wilayah Nusantara
+
+**2.** Nilai gotong royong, musyawarah adat di balai desa, serta sikap religius yang telah mengakar jauh sebelum Indonesia merdeka merupakan bahan baku pembentuk Pancasila. Dalam kajian asal mula Pancasila menurut Notonagoro, kenyataan ini disebut sebagai...
+
+- A. Kausa materialis
+- B. Kausa formalis
+- C. Kausa efisien
+- D. Kausa finalis
+- E. Kausa transendental
+
+**3.** Sebuah pemerintah daerah menerbitkan peraturan daerah (Perda) yang mewajibkan syarat diskriminatif berbasis latar belakang tertentu bagi pelaku usaha lokal. Berdasarkan ketentuan UU No. 12 Tahun 2011 mengenai kedudukan Pancasila dalam sistem hukum Indonesia, analisis yang paling tepat adalah...
+
+- A. Perda tersebut sah selama mendapat persetujuan mayoritas anggota DPRD setempat
+- B. Pancasila menempati urutan pertama dalam Pasal 7 ayat (1) tepat di atas UUD 1945
+- C. Perda hanya dapat dibatalkan apabila bertentangan dengan keputusan presiden, bukan dengan Pancasila
+- D. Perda tersebut cacat filosofis karena Pancasila adalah sumber dari segala sumber hukum negara sebagaimana Pasal 2
+- E. Pancasila hanya berfungsi sebagai pedoman moral sehingga tidak berdaya menguji norma tertulis
+
+**4.** Sebagai tindak lanjut prinsip kemanusiaan dan keadilan dalam Pembukaan UUD 1945, DPR bersama Presiden menyusun Undang-Undang tentang Pelindungan Data Pribadi untuk mencegah penyalahgunaan identitas warga di era digital. Dalam struktur tingkatan nilai ideologi terbuka, undang-undang tersebut mencerminkan...
+
+- A. Nilai dasar
+- B. Nilai instrumental
+- C. Nilai praksis
+- D. Nilai vital
+- E. Nilai material
+
+**5.** Kemajuan pesat ekonomi digital dan transaksi lintas batas tidak memaksa Indonesia mengganti dasar negaranya. Sebaliknya, pemerintah mengatur lokapasar dan perlindungan pekerja digital melalui regulasi turunan baru tanpa mengubah kelima sila. Kemampuan Pancasila beradaptasi mengikuti perkembangan zaman ini menunjukkan salah satu dimensi ideologi terbuka, yaitu...
+
+- A. Dimensi dogmatis
+- B. Dimensi utopis
+- C. Dimensi monistik
+- D. Dimensi realitas
+- E. Dimensi fleksibilitas
+
+**6.** Menjelang rapat koordinasi persiapan HUT RI tingkat RT yang biasanya digelar Minggu pagi, ketua RT memindahkan waktu pertemuan ke Minggu siang setelah mengetahui sejumlah warga harus mengikuti ibadah pagi di gereja. Sikap ketua RT tersebut merupakan pengamalan paling tepat dari...
+
+- A. Sila ke-1, karena memberi kesempatan dan menghormati kebebasan umat agama lain menjalankan ibadah
+- B. Sila ke-2, karena memberikan perlindungan terhadap kelompok rentan di lingkungan sosial
+- C. Sila ke-3, karena mendorong semangat cinta tanah air dalam perayaan kemerdekaan
+- D. Sila ke-4, karena mengutamakan hasil voting sebelum jadwal ditetapkan secara sepihak
+- E. Sila ke-5, karena menyeimbangkan pembagian biaya konsumsi warga yang hadir
+
+**7.** Sebuah yayasan sosial tidak hanya memberikan paket sembako kepada keluarga prasejahtera, tetapi juga menyediakan pelatihan servis elektronik, pendampingan pemasaran daring, serta modal usaha tanpa bunga agar penerima manfaat dapat mengelola penghasilan mandiri di tahun berikutnya. Praktik ini paling tepat dikaitkan dengan butir pengamalan...
+
+- A. Sila ke-1, karena melatih sikap pasrah dan sabar dalam menghadapi ujian ekonomi
+- B. Sila ke-2, karena murni didasari respon tanggap darurat kemanusiaan
+- C. Sila ke-3, karena mengedepankan promosi produk buatan dalam negeri
+- D. Sila ke-5, karena memberi pertolongan kepada orang lain agar dapat berdiri sendiri
+- E. Sila ke-4, karena mendidik penerima manfaat agar aktif menyampaikan aspirasi
+
+**8.** Saat rapat evaluasi proyek, seorang pegawai senior melontarkan candaan yang merendahkan kondisi fisik rekan kerjanya yang merupakan penyandang disabilitas. Seorang pegawai junior dengan tegas menghentikan candaan tersebut dan menyatakan bahwa setiap anggota tim memiliki harkat dan martabat yang setara. Sikap pegawai junior tersebut paling mencerminkan pengamalan...
+
+- A. Sila ke-1
+- B. Sila ke-2
+- C. Sila ke-3
+- D. Sila ke-4
+- E. Sila ke-5
+
+**9.** Seorang dokter muda ASN lulusan terbaik di Jakarta secara sukarela mengajukan penempatan di puskesmas daerah kepulauan terpencil yang kekurangan tenaga medis selama tiga tahun, meninggalkan kenyamanan kota dan tawaran karier di rumah sakit swasta demi memastikan layanan negara menjangkau seluruh pelosok Nusantara. Tindakan ini paling menonjolkan nilai...
+
+- A. Sila ke-1, berupa kewajiban menyebarkan nilai spiritual ke pelosok daerah
+- B. Sila ke-2, berupa pengakuan hak cipta dan profesi medis di ruang publik
+- C. Sila ke-4, berupa pelaksanaan hasil keputusan musyawarah kementerian
+- D. Sila ke-5, berupa larangan hidup mewah bagi seluruh aparatur negara
+- E. Sila ke-3, berupa kerelaan berkorban menempatkan kepentingan bangsa di atas kepentingan pribadi
+
+**10.** Dalam musyawarah warga membahas renovasi taman lingkungan, usulan Pak Riko mengenai lapangan olahraga tidak dipilih karena forum sepakat memprioritaskan pembangunan saluran drainase guna mencegah banjir. Walaupun usulannya ditolak, Pak Riko tetap aktif hadir membantu pelaksanaan proyek drainase tersebut. Sikap Pak Riko sesuai dengan butir pengamalan sila ke-4, yaitu...
+
+- A. Memberikan kepercayaan kepada wakil-wakil yang dipercayai untuk melaksanakan musyawarah
+- B. Menjaga keseimbangan antara hak menggunakan fasilitas dan kewajiban membayar iuran
+- C. Dengan itikad baik dan rasa tanggung jawab menerima serta melaksanakan hasil keputusan musyawarah
+- D. Menghargai hasil karya warga lain yang bermanfaat bagi kemajuan bersama
+- E. Mengembangkan rasa cinta tanah air dengan menjaga kebersihan lingkungan
+
+**11.** Pemilik sebuah kedai kopi yang sedang ramai menolak membuka lahan parkir di atas trotoar pejalan kaki dan memilih menyewa lahan kosong berjarak 100 meter meski biayanya lebih besar, karena tidak ingin mengganggu kenyamanan serta keselamatan pengguna jalan. Perilaku tersebut merupakan wujud pengamalan...
+
+- A. Sila ke-1, karena menjunjung tinggi kejujuran dalam berniaga sesuai ajaran agama
+- B. Sila ke-5, karena tidak menggunakan hak milik untuk hal yang merugikan kepentingan umum dan menghormati hak orang lain
+- C. Sila ke-3, karena membangun citra pariwisata kota yang ramah wisatawan
+- D. Sila ke-4, karena mengutamakan mufakat bersama organisasi pemilik kedai kopi
+- E. Sila ke-2, karena mendorong partisipasi warga dalam kegiatan donor darah
+
+**12.** Pemerintah merancang kebijakan pajak progresif bagi pemilik kendaraan mewah dan memanfaatkan hasilnya untuk subsidi transportasi umum di berbagai daerah. Dalam perancangan tersebut, rancangan kebijakan dibahas secara terbuka bersama DPR, memperhatikan persatuan antarwilayah, serta menjamin hak dasar warga tanpa merendahkan martabat siapa pun. Hal ini menegaskan sifat Pancasila sebagai sistem yang hierarkis piramidal karena...
+
+- A. Sila ke-5 dapat berdiri sendiri dan meniadakan kebutuhan terhadap sila ke-1 hingga ke-4
+- B. Setiap sila dapat dipertukarkan urutannya sesuai kebutuhan anggaran pemerintah saat itu
+- C. Sila ke-5 merupakan puncak yang meliputi dan menjiwai seluruh sila di atasnya
+- D. Pelaksanaan sila ke-5 harus dijiwai dan tidak boleh bertentangan dengan nilai sila ke-1 sampai ke-4
+- E. Hanya sila ke-1 yang bersifat mengikat secara hukum, sementara sila ke-2 sampai ke-5 bersifat anjuran
+
+**13.** Di tengah pesatnya inovasi bioteknologi dan rekayasa genetika, suatu lembaga riset di Indonesia menetapkan kode etik yang melarang eksperimen berpotensi merendahkan martabat manusia serta merusak kelestarian lingkungan, sekalipun riset tersebut menjanjikan keuntungan komersial besar. Sikap ini mencerminkan kedudukan Pancasila sebagai...
+
+- A. Paradigma dan landasan etis pembangunan IPTEK yang berpusat pada kemanusiaan dan moralitas
+- B. Doktrin tertutup yang membatasi kemajuan ilmu pengetahuan modern di Indonesia
+- C. Instrumen proteksionisme ekonomi agar produk penelitian asing tidak masuk ke dalam negeri
+- D. Penolakan total terhadap metode ilmiah yang dikembangkan di luar Indonesia
+- E. Upaya menyeragamkan seluruh kurikulum riset di bawah kontrol satu partai politik
+
+**14.** Pada masa Demokrasi Terpimpin (1959–1966), terjadi sejumlah praktik ketatanegaraan yang menyimpang dari nilai-nilai Pancasila, khususnya sila ke-4 dan kedaulatan rakyat. Bukti historis yang paling tepat menunjukkan penyimpangan tersebut adalah...
+
+- A. Penerapan sistem multipartai yang memicu pergantian kabinet berulang kali pada 1950–1959
+- B. Pelaksanaan amandemen UUD 1945 sebanyak empat kali berturut-turut untuk membatasi masa jabatan presiden
+- C. Penyederhanaan paksa partai politik menjadi tiga kekuatan (Golkar, PPP, PDI)
+- D. Pembentukan Komisi Pemberantasan Korupsi melalui undang-undang khusus
+- E. Pengangkatan presiden seumur hidup melalui Tap MPRS No. III/MPRS/1963 dan pembubaran DPR hasil Pemilu 1955
+
+**15.** Negara Indonesia melindungi hak kepemilikan pribadi atas properti dan usaha, namun secara konstitusional mewajibkan cabang-cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak untuk dikuasai oleh negara (Pasal 33 UUD 1945). Ciri perekonomian ini menegaskan perbedaan Pancasila dari ideologi lain karena...
+
+- A. Mengadopsi mekanisme pasar bebas mutlak sebagaimana negara liberal kapitalis
+- B. Menghapus seluruh bentuk kepemilikan pribadi seperti sistem komunisme totaliter
+- C. Mengambil jalan tengah antara pengakuan hak individu dan tanggung jawab kepentingan bersama
+- D. Menyerahkan seluruh pengelolaan sumber daya alam kepada otoritas keagamaan tunggal
+- E. Melarang keras keterlibatan sektor swasta dalam setiap jenis aktivitas ekonomi
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **C** | 6 | **A** | 11 | **B** |
+| 2 | **A** | 7 | **D** | 12 | **D** |
+| 3 | **D** | 8 | **B** | 13 | **A** |
+| 4 | **B** | 9 | **E** | 14 | **E** |
+| 5 | **E** | 10 | **C** | 15 | **C** |
+
+1. **Jawaban: C.** Perubahan tujuh kata sila pertama Piagam Jakarta merupakan wujud kenegarawanan pendiri bangsa untuk mencegah perpecahan (sebagaimana aspirasi masyarakat Indonesia Timur) dan menjaga persatuan negara yang majemuk. Opsi A keliru karena bukan tekanan Jepang; opsi D keliru karena negara Indonesia tetap berketuhanan, bukan sekuler murni.
+2. **Jawaban: A.** *Kausa materialis* merujuk pada asal mula bahan Pancasila yang digali dari budaya, adat, serta nilai hidup bangsa Indonesia sendiri. *Kausa formalis* (B) berkaitan dengan proses perumusan bentuk; *efisien* (C) dengan pengesahan PPKI; *finalis* (D) dengan tujuan pembentukannya.
+3. **Jawaban: D.** Pasal 2 UU No. 12 Tahun 2011 menegaskan Pancasila adalah sumber dari segala sumber hukum negara sehingga semua produk hukum—termasuk Perda—wajib selaras dengannya. Opsi B merupakan jebakan klasik karena Pancasila tidak dimasukkan ke dalam daftar Pasal 7 ayat (1).
+4. **Jawaban: B.** Undang-undang, peraturan pemerintah, dan regulasi operasional lain merupakan **nilai instrumental**, yakni penjabaran tertulis dari nilai dasar Pembukaan UUD 1945 yang dapat diperbarui mengikuti perkembangan zaman. Nilai praksis (C) adalah penerapannya dalam tindakan sehari-hari.
+5. **Jawaban: E.** Kemampuan beradaptasi dan menghasilkan regulasi baru sesuai tuntutan zaman tanpa meninggalkan nilai dasarnya merupakan ciri **dimensi fleksibilitas** (disebut juga bagian dari keterbukaan normatif). Opsi A, B, dan C justru identik dengan ideologi tertutup.
+6. **Jawaban: A.** Karena konteksnya secara langsung memberi ruang dan menghormati pelaksanaan **ibadah** pemeluk agama lain, sikap ini secara spesifik merupakan butir **Sila ke-1** (bukan sekadar persatuan suku di Sila ke-3 atau voting di Sila ke-4).
+7. **Jawaban: D.** Perhatikan perbedaan kunci: memberi bantuan darurat seperti sembako korban bencana mengarah pada kegiatan kemanusiaan (**Sila ke-2**), sedangkan **melatih keterampilan dan memberi modal agar penerima dapat mandiri** tepat sesuai butir **Sila ke-5**: *"suka memberi pertolongan kepada orang lain agar dapat berdiri sendiri."*
+8. **Jawaban: B.** Membela rekan disabilitas dari pelecehan dan menegaskan kesetaraan harkat martabat manusia mencerminkan butir **Sila ke-2**: mengakui persamaan derajat, menjunjung nilai kemanusiaan, tidak semena-mena, serta berani membela kebenaran dan keadilan.
+9. **Jawaban: E.** Pilihan rela meninggalkan kenyamanan demi pemerataan pelayanan bagi seluruh wilayah NKRI merupakan cerminan kuat butir **Sila ke-3**: *sanggup dan rela berkorban untuk kepentingan negara dan bangsa* serta menjaga persatuan nasional.
+10. **Jawaban: C.** Menerima hasil mufakat meskipun bertentangan dengan usulan pribadi, lalu turut mengeksekusinya dengan tanggung jawab penuh, adalah ciri khas butir **Sila ke-4** mengenai etika pasca-musyawarah.
+11. **Jawaban: B.** Tidak memarkir kendaraan di trotoar merupakan bentuk ketaatan pada butir **Sila ke-5**: *menghormati hak orang lain* serta *tidak menggunakan hak milik untuk hal-hal yang bersifat merugikan kepentingan umum*.
+12. **Jawaban: D.** Dalam susunan hierarkis piramidal Notonagoro, sila ke-5 menempati dasar paling bawah secara piramida (atau turunan operasional) yang **diliputi dan dijiwai** oleh sila ke-1 sampai ke-4. Kebijakan keadilan sosial tidak boleh melanggar nilai ketuhanan, kemanusiaan, persatuan, dan kerakyatan.
+13. **Jawaban: A.** Dalam posisi sebagai paradigma pengembangan IPTEK, Pancasila menjadi rambu nilai (etika, kemanusiaan, keberlanjutan lingkungan, dan ketuhanan) agar ilmu pengetahuan tidak merusak martabat manusia—bukan menolak kemajuan sains.
+14. **Jawaban: E.** Pengangkatan presiden seumur hidup (Tap MPRS No. III/MPRS/1963) dan pembubaran DPR hasil Pemilu 1955 terjadi pada masa Demokrasi Terpimpin (1959–1966). Opsi A terjadi pada era Demokrasi Liberal (1950–1959), opsi C pada era Orde Baru, sedangkan opsi B dan D terjadi pada era Reformasi.
+15. **Jawaban: C.** Ekonomi Pancasila menolak laissez-faire mutlak ala liberalisme (opsi A) maupun penghapusan kepemilikan pribadi ala komunisme (opsi B), dengan mengombinasikan pengakuan hak individu dan penguasaan sektor strategis demi kemakmuran bersama.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

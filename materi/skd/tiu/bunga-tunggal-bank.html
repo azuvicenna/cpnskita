@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunga Tunggal (Bank) — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bunga Tunggal (Bank)</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Aritmatika Sosial
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bunga Tunggal (Bank)
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar bunga tunggal, rumus inti dan rumus balik, variasi kasus angsuran dan pajak bunga, trik cepat hitung, serta latihan 15 soal TIU beserta pembahasannya.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep & Istilah Dasar
+
+Dalam aritmatika sosial TIU, **bunga tunggal** adalah bunga yang **hanya dihitung dari modal awal** di setiap periode (nominal bunga yang dihasilkan per bulan atau per tahun selalu tetap, tidak ikut berbunga). Kenali lima variabel utamanya:
+
+- **Modal Awal / Pokok Pinjaman ($M_0$):** jumlah uang yang pertama kali ditabung atau dipinjam. **Selalu dianggap $100\%$** sebagai basis perhitungan.
+- **Suku Bunga ($p\%$):** persentase bunga per periode. Jika soal tidak menyebut satuannya, patokan baku TIU adalah **per tahun** (*per annum*).
+- **Lama Menabung / Meminjam ($t$, $b$, atau $h$):** durasi uang mengendap atau dicicil, dinyatakan dalam tahun ($t$), bulan ($b$), atau hari ($h$).
+- **Besar Bunga ($B$):** tambahan uang yang diperoleh penabung atau biaya jasa yang ditanggung peminjam dalam rupiah.
+- **Modal Akhir / Total Pengembalian ($M_t$):** jumlah modal awal ditambah seluruh bunga ($M_t = M_0 + B$).
+
+> **Beda singkat dengan bunga majemuk:** pada bunga tunggal, bunga bulan ke-2 dan seterusnya **tetap dihitung dari $M_0$**. Pada bunga majemuk, bunga sebelumnya ikut ditambahkan ke pokok (*bunga berbunga*).
+
+## 2. Rumus Inti Bunga Tunggal
+
+Misalkan suku bunga adalah $p\%$ per tahun:
+
+| **Yang Dicari** | **Rumus** |
+| --- | --- |
+| Bunga ($B$) untuk $t$ tahun | $$B = M_0 \times \frac{p}{100} \times t$$ |
+| Bunga ($B$) untuk $b$ bulan | $$B = M_0 \times \frac{p}{100} \times \frac{b}{12}$$ |
+| Bunga ($B$) untuk $h$ hari *(bank komersial)* | $$B = M_0 \times \frac{p}{100} \times \frac{h}{360}$$ |
+| Modal Akhir ($M_t$) | $$M_t = M_0 + B = M_0 \left(1 + \frac{\%B_{\text{total}}}{100}\right)$$ |
+| Modal Awal ($M_0$) dari $M_t$ | $$M_0 = \frac{100}{100 + \%B_{\text{total}}} \times M_t$$ |
+| Suku Bunga per Tahun ($p$) | $$p = \frac{B}{M_0} \times \frac{12}{b} \times 100\%$$ |
+| Lama Menabung ($b$ bulan) | $$b = \frac{B}{M_0 \times \frac{p}{100}} \times 12$$ |
+
+*(Catatan: $\%B_{\text{total}}$ adalah persentase bunga selama seluruh durasi, yaitu $p \times t$, $p \times \frac{b}{12}$, atau $p \times \frac{h}{360}$. Untuk hitungan harian, standar bank komersial memakai pembagi **$360$ hari**; pakai $365$ atau $366$ hanya jika soal menegaskan tahun eksak/kabisat.)*
+
+**Perhatikan rumus balik:** untuk mencari modal awal ($M_0$) dari modal akhir ($M_t$), kamu **tidak boleh** mengurangkan $\%B_{\text{total}}$ dari $M_t$. Contoh: setelah bunga $8\%$ (total selama $8$ bulan), saldo menjadi Rp2.160.000. Modal awalnya adalah $\frac{100}{108} \times 2.160.000 = \text{Rp2.000.000}$, **bukan** $2.160.000 - (8\% \times 2.160.000) = \text{Rp1.987.200}$.
+
+## 3. Variasi Kasus yang Sering Keluar di TIU
+
+### A. Angsuran / Cicilan Tetap Pinjaman (Bunga Flat)
+
+Jika pinjaman sebesar $M_0$ dilunasi secara merata selama $b$ bulan dengan bunga tunggal $p\%$ per tahun:
+
+$$A = \frac{M_0 + B}{b} \qquad \text{dengan} \qquad B = M_0 \times \frac{p}{100} \times \frac{b}{12}$$
+
+*Jika yang diketahui justru cicilan per bulan ($A$), kalikan dulu $M_{\text{total}} = A \times b$, lalu kurangkan $M_0$ untuk mendapat nominal bunga $B$.*
+
+### B. Tabungan dengan Pajak Bunga
+
+Pajak bunga $q\%$ (biasanya $10\%$ atau $20\%$) **hanya memotong nominal bunga ($B$)**, bukan memotong modal awal ataupun total saldo akhir:
+
+$$B_{\text{bersih}} = B_{\text{kotor}} \times \left(1 - \frac{q}{100}\right) \qquad M_{\text{akhir}} = M_0 + B_{\text{bersih}}$$
+
+### C. Konversi Periode Suku Bunga
+
+Selalu samakan satuan periode bunga dengan satuan waktu. Patokan **1 tahun**:
+
+- **$12$ bulan** → jika bunga $r\%$ per bulan, maka $p = 12r\%$ per tahun.
+- **$4$ triwulan** *(per $3$ bulan)* → jika bunga $r\%$ per triwulan, maka $p = 4r\%$ per tahun.
+- **$3$ caturwulan** *(per $4$ bulan)* → jika bunga $r\%$ per caturwulan, maka $p = 3r\%$ per tahun.
+- **$2$ semester** *(per $6$ bulan)* → jika bunga $r\%$ per semester, maka $p = 2r\%$ per tahun.
+
+### D. Menyamakan Saldo Dua Orang (Dua Bank)
+
+Jika saldo awal orang pertama lebih kecil tetapi bunganya per bulan lebih besar, gunakan selisih modal dibagi selisih nominal bunga per periode:
+
+$$b = \frac{M_2 - M_1}{B_{1,\text{per bulan}} - B_{2,\text{per bulan}}}$$
+
+### E. Penempatan Dana Terbagi di Dua Rekening
+
+Total modal $M$ dibagi menjadi $x$ (di bank bunga $p_1\%$) dan $M - x$ (di bank bunga $p_2\%$). Susun persamaan total bunga lalu substitusi:
+
+$$\left(x \times \frac{p_1}{100} \times t\right) + \left((M - x) \times \frac{p_2}{100} \times t\right) = B_{\text{total}}$$
+
+### F. Menghitung Jumlah Hari Antar Tanggal
+
+Dalam perhitungan hari antar tanggal setor dan tanggal tarik, **hari setor tidak dihitung sedangkan hari tarik dihitung** (atau sebaliknya, sehingga rumusnya selisih kalender langsung):
+
+- Jumlah hari tiap bulan: **31 hari** (Jan, Mar, Mei, Jul, Agu, Okt, Des), **30 hari** (Apr, Jun, Sep, Nov), **28/29 hari** (Feb).
+- Contoh: dari 10 Maret ke 21 Mei $\rightarrow (31 - 10) + 30 + 21 = 72$ hari.
+
+### G. Penarikan atau Setoran di Tengah Periode
+
+Pecah durasi menjadi beberapa segmen waktu berdasarkan **perubahan saldo pokok**. Hitung bunga di tiap segmen secara terpisah, lalu jumlahkan seluruh bunganya. Pada bunga tunggal, bunga segmen awal **tidak** ditambahkan ke pokok untuk menghitung bunga segmen berikutnya.
+
+## 4. Trik Cepat Hitung & Patokan Pecahan
+
+Ubah pasangan suku bunga dan durasi menjadi satu angka **Total $\%$ Bunga** terlebih dahulu supaya perkalian lebih cepat:
+
+| **Suku Bunga / Tahun (p)** | **Bunga / Bulan** | **Patokan Cepat** |
+| --- | --- | --- |
+| $6\%$ | $0{,}5\%$ | $8$ bln $= 4\%$, $10$ bln $= 5\%$ |
+| $9\%$ | $0{,}75\%$ | $8$ bln $= 6\%$, $16$ bln $= 12\%$ |
+| $12\%$ | $1\%$ | $b$ bln $= b\%$ |
+| $15\%$ | $1{,}25\%$ | $8$ bln $= 10\%$, $16$ bln $= 20\%$ |
+| $18\%$ | $1{,}5\%$ | $6$ bln $= 9\%$, $8$ bln $= 12\%$ |
+| $24\%$ | $2\%$ | $b$ bln $= 2b\%$ |
+
+**Patokan pembagi $360$ hari** untuk mempercepat soal bunga harian:
+
+$36$ hari $= \frac{1}{10}$ thn | $45$ hari $= \frac{1}{8}$ thn | $60$ hari $= \frac{1}{6}$ thn | $72$ hari $= \frac{1}{5}$ thn | $90$ hari $= \frac{1}{4}$ thn | $120$ hari $= \frac{1}{3}$ thn | $180$ hari $= \frac{1}{2}$ thn.
+
+## 5. Jebakan Klasik Soal Bunga Tunggal
+
+1. Lupa membagi durasi bulan dengan **$12$** (atau hari dengan **$360$**) saat suku bunga dinyatakan per tahun.
+2. Salah baca pertanyaan: yang ditanyakan **nominal bunga ($B$)** saja, tetapi dijawab **modal akhir ($M_t$)** — atau sebaliknya.
+3. Memakai rumus balik yang keliru saat mencari modal awal dari modal akhir ($M_0 = M_t \times (1 - \%B_{\text{total}})$).
+4. Mengira **pajak bunga** memotong modal awal atau total saldo akhir, padahal hanya memotong besaran bunganya.
+5. Terkecoh satuan **per bulan / per triwulan / per semester** yang langsung dianggap per tahun.
+6. Menghitung hari setor **dan** hari tarik secara bersamaan (selalu kelebihan $1$ hari), atau mencampurkan bunga segmen awal ke pokok baru (jebakan bunga majemuk).
+
+## 6. Latihan 15 Soal TIU Bunga Tunggal (Bank)
+
+*Komposisi: Soal 1–5 (Dasar), Soal 6–10 (Menengah), Soal 11–15 (Sulit/HOTS).*
+
+**1.** Raka menabung di bank sebesar Rp3.000.000 dengan suku bunga tunggal $8\%$ per tahun. Jika ia menabung selama $9$ bulan, berapa jumlah seluruh tabungan Raka?
+
+A. Rp3.120.000
+
+B. Rp3.160.000
+
+C. Rp3.180.000
+
+D. Rp3.240.000
+
+E. Rp5.160.000
+
+**2.** Setelah menabung selama $10$ bulan di bank yang memberikan bunga tunggal $12\%$ per tahun, tabungan Nadia menjadi Rp5.500.000. Besar tabungan awal Nadia adalah...
+
+A. Rp4.500.000
+
+B. Rp4.840.000
+
+C. Rp4.950.000
+
+D. Rp5.000.000
+
+E. Rp5.060.000
+
+**3.** Dito menyimpan uang sebesar Rp4.000.000 di sebuah bank. Setelah $16$ bulan, jumlah uangnya menjadi Rp4.480.000. Persentase suku bunga tunggal **per tahun** yang diberikan bank tersebut adalah...
+
+A. $6\%$
+
+B. $8\%$
+
+C. $9\%$
+
+D. $10\%$
+
+E. $12\%$
+
+**4.** Bu Tini menabung di bank sebesar Rp2.400.000 dengan suku bunga tunggal $15\%$ per tahun. Jika ia menarik seluruh uangnya saat jumlah tabungan mencapai Rp2.640.000, berapa lama Bu Tini menabung?
+
+A. $6$ bulan
+
+B. $8$ bulan
+
+C. $9$ bulan
+
+D. $10$ bulan
+
+E. $12$ bulan
+
+**5.** Setelah menabung selama $6$ bulan dengan suku bunga tunggal $16\%$ per tahun, Fajar memperoleh **bunga saja** sebesar Rp320.000. Besar tabungan awal Fajar adalah...
+
+A. Rp2.000.000
+
+B. Rp3.500.000
+
+C. Rp3.680.000
+
+D. Rp4.000.000
+
+E. Rp4.320.000
+
+**6.** Pak Hendra menempatkan uang sebesar Rp12.000.000 pada deposito jangka pendek dengan bunga tunggal $9\%$ per tahun. Jika ia mencairkan dananya tepat setelah $72$ hari (dengan asumsi $1\text{ tahun} = 360\text{ hari}$), berapa besar **bunga kotor** yang diperoleh Pak Hendra?
+
+A. Rp180.000
+
+B. Rp216.000
+
+C. Rp270.000
+
+D. Rp1.080.000
+
+E. Rp12.216.000
+
+**7.** Sari meminjam uang di bank sebesar Rp18.000.000 dengan bunga tunggal $12\%$ per tahun yang akan diangsur secara merata setiap bulan selama $15$ bulan. Besar angsuran yang harus dibayar Sari setiap bulannya adalah...
+
+A. Rp1.200.000
+
+B. Rp1.296.000
+
+C. Rp1.344.000
+
+D. Rp1.380.000
+
+E. Rp1.440.000
+
+**8.** Andi menabung sebesar Rp10.000.000 di bank dengan suku bunga tunggal $12\%$ per tahun. Jika setiap bunga yang diterima dikenakan pajak sebesar $20\%$, berapa jumlah uang bersih (modal dan bunga setelah pajak) yang diterima Andi setelah $10$ bulan?
+
+A. Rp8.800.000
+
+B. Rp10.800.000
+
+C. Rp10.960.000
+
+D. Rp11.000.000
+
+E. Rp11.200.000
+
+**9.** Bayu meminjam uang sebesar Rp6.000.000 di bank yang akan dilunasi dengan angsuran tetap Rp825.000 per bulan selama $8$ bulan. Suku bunga tunggal **per tahun** yang dibebankan bank tersebut adalah...
+
+A. $1{,}25\%$
+
+B. $9{,}09\%$
+
+C. $10\%$
+
+D. $12\%$
+
+E. $15\%$
+
+**10.** Sebuah lembaga keuangan menawarkan jasa simpanan dengan bunga tunggal sebesar **$2{,}25\%$ per triwulan** (per $3$ bulan). Jika Maya menabung Rp8.000.000 pada tanggal 1 Februari 2026 dan menarik seluruh dananya pada tanggal 1 Oktober 2026, berapa jumlah bunga yang diperoleh Maya?
+
+A. Rp480.000
+
+B. Rp540.000
+
+C. Rp720.000
+
+D. Rp960.000
+
+E. Rp1.440.000
+
+**11.** Pada hari yang sama, Adi menabung Rp6.000.000 di Bank X dengan bunga tunggal $15\%$ per tahun, sedangkan Bagas menabung Rp6.600.000 di Bank Y dengan bunga tunggal $10\%$ per tahun. Setelah berapa bulan jumlah tabungan keduanya menjadi **sama besar**?
+
+A. $20$ bulan
+
+B. $24$ bulan
+
+C. $30$ bulan
+
+D. $36$ bulan
+
+E. $40$ bulan
+
+**12.** Putri menyimpan uang sebesar Rp18.000.000 di bank pada tanggal **10 Maret 2026** dan menarik seluruhnya beserta bunganya pada tanggal **21 Mei 2026**. Jika bank memberikan bunga tunggal $10\%$ per tahun dengan perhitungan $1\text{ tahun} = 360\text{ hari}$, berapa total uang yang diterima Putri?
+
+A. Rp360.000
+
+B. Rp18.355.000
+
+C. Rp18.360.000
+
+D. Rp18.365.000
+
+E. Rp18.450.000
+
+**13.** Pak Ridwan memiliki uang sebesar Rp20.000.000. Sebagian uangnya ditabung di **Bank A** dengan bunga tunggal $8\%$ per tahun, dan sisanya ditabung di **Bank B** dengan bunga tunggal $12\%$ per tahun. Jika setelah $1$ tahun total bunga yang diterima Pak Ridwan dari kedua bank tersebut adalah Rp2.080.000, berapa besar uang yang ditabung di **Bank A**?
+
+A. Rp8.000.000
+
+B. Rp9.000.000
+
+C. Rp10.000.000
+
+D. Rp12.000.000
+
+E. Rp14.000.000
+
+**14.** Lina menabung uang sebesar Rp10.000.000 di bank dengan bunga tunggal $12\%$ per tahun. Setelah $6$ bulan, Lina mengambil Rp4.000.000 dari pokok tabungannya (bunga yang sudah terbentuk dibiarkan mengendap tanpa ikut berbunga). Berapa **jumlah seluruh uang Lina** (sisa pokok ditambah seluruh bunga) setelah $18$ bulan sejak pertama kali menabung?
+
+A. Rp7.320.000
+
+B. Rp7.392.000
+
+C. Rp7.500.000
+
+D. Rp7.680.000
+
+E. Rp7.800.000
+
+**15.** Seorang pegawai hendak meminjam uang sebesar **Rp24.000.000** dengan jangka waktu pelunasan **$10$ bulan** (diangsur tetap setiap bulan) dari tiga bank berikut:
+
+- **Bank P:** bunga tunggal $12\%$ per tahun, bebas biaya admin.
+- **Bank Q:** bunga tunggal $0{,}8\%$ per bulan, ditambah biaya admin awal sebesar Rp600.000 (ditambahkan ke total cicilan).
+- **Bank R:** bunga tunggal $15\%$ per tahun, tetapi diberikan diskon $30\%$ **khusus atas nominal bunganya**, bebas biaya admin.
+
+Urutan bank dari besar **angsuran per bulan paling murah ke paling mahal** adalah...
+
+A. P – Q – R
+
+B. P – R – Q
+
+C. Q – P – R
+
+D. Q – R – P
+
+E. R – P – Q
+
+## 7. Kunci Jawaban & Pembahasan
+
+<details>
+<summary>Lihat Kunci Jawaban &amp; Pembahasan Lengkap</summary>
+
+**Rekap Kunci Jawaban:**
+
+1. C | 2. D | 3. C | 4. B | 5. D | 6. B | 7. D | 8. B | 9. E | 10. A | 11. C | 12. C | 13. A | 14. A | 15. E
+
+**1. Jawaban: C (Rp3.180.000)**
+
+- Hitung total persentase bunga untuk $9$ bulan:
+
+$$\%B_{\text{total}} = 8\% \times \frac{9}{12} = 8\% \times \frac{3}{4} = 6\%$$
+
+- Nominal bunga: $B = 6\% \times 3.000.000 = 180.000$.
+- Jumlah tabungan akhir: $M_t = 3.000.000 + 180.000 = \text{Rp3.180.000}$.
+- *(Opsi D adalah jebakan bunga 1 tahun penuh $8\%$; opsi E adalah jebakan lupa membagi $9$ bulan dengan $12$.)*
+
+**2. Jawaban: D (Rp5.000.000)**
+
+- Total persentase bunga $10$ bulan: $12\% \times \frac{10}{12} = 10\%$, sehingga $M_t = 110\% \times M_0$.
+- Gunakan rumus balik:
+
+$$M_0 = \frac{100}{110} \times 5.500.000 = 100 \times 50.000 = \text{Rp5.000.000}$$
+
+- *(Opsi B adalah jebakan mengurangi $12\%$ dari $M_t$; opsi C adalah jebakan memakai $5.500.000 \times 0{,}9$.)*
+
+**3. Jawaban: C ($9\%$)**
+
+- Besar bunga: $B = 4.480.000 - 4.000.000 = 480.000$.
+- Total persentase bunga selama $16$ bulan: $\frac{480.000}{4.000.000} \times 100\% = 12\%$.
+- Konversi ke suku bunga per tahun:
+
+$$p = 12\% \times \frac{12}{16} = 12\% \times \frac{3}{4} = 9\%$$
+
+- *(Opsi E adalah jebakan lupa mengonversi bunga $16$ bulan ke satuan tahun.)*
+
+**4. Jawaban: B ($8$ bulan)**
+
+- Besar bunga: $B = 2.640.000 - 2.400.000 = 240.000$, yaitu $10\%$ dari modal awal Rp2.400.000.
+- Karena bunga per tahun $15\%$:
+
+$$b = \frac{10}{15} \times 12 = \frac{2}{3} \times 12 = 8\text{ bulan}$$
+
+- *(Opsi D adalah jebakan menganggap suku bunga $1\%$ per bulan.)*
+
+**5. Jawaban: D (Rp4.000.000)**
+
+- Total persentase bunga selama $6$ bulan: $16\% \times \frac{6}{12} = 8\%$.
+- Karena yang diketahui adalah nominal **bunga saja**:
+
+$$M_0 = \frac{100}{8} \times 320.000 = 100 \times 40.000 = \text{Rp4.000.000}$$
+
+- *(Opsi A adalah jebakan lupa faktor $\frac{6}{12}$; opsi E menambahkan bunga ke modal awal.)*
+
+**6. Jawaban: B (Rp216.000)**
+
+- Sederhanakan pecahan hari: $\frac{72}{360} = \frac{1}{5}$.
+- Hitung bunga kotor:
+
+$$B = 12.000.000 \times \frac{9}{100} \times \frac{1}{5} = 120.000 \times \frac{9}{5} = 24.000 \times 9 = \text{Rp216.000}$$
+
+- *(Opsi D adalah bunga 1 tahun penuh; opsi E adalah total saldo akhir, padahal ditanya bunga kotor.)*
+
+**7. Jawaban: D (Rp1.380.000)**
+
+- Total persentase bunga $15$ bulan: $12\% \times \frac{15}{12} = 15\%$.
+- Besar bunga: $B = 15\% \times 18.000.000 = 1.800.000 + 900.000 = 2.700.000$.
+- Total pengembalian: $18.000.000 + 2.700.000 = 20.700.000$.
+- Angsuran per bulan: $\frac{20.700.000}{15} = 1.200.000 + 180.000 = \text{Rp1.380.000}$.
+- *(Opsi A adalah angsuran pokok saja; opsi C hanya menghitung bunga $12\%$ untuk 1 tahun penuh.)*
+
+**8. Jawaban: B (Rp10.800.000)**
+
+- Total persentase bunga $10$ bulan: $12\% \times \frac{10}{12} = 10\%$, sehingga $B_{\text{kotor}} = 1.000.000$.
+- Pajak bunga: $20\% \times 1.000.000 = 200.000$, sehingga $B_{\text{bersih}} = 800.000$.
+- Uang bersih yang diterima: $10.000.000 + 800.000 = \text{Rp10.800.000}$.
+- *(Opsi A adalah jebakan memotong pajak $20\%$ dari total saldo Rp11.000.000; opsi C lupa durasi $10$ bulan; opsi D lupa pajak.)*
+
+**9. Jawaban: E ($15\%$)**
+
+- Total pengembalian: $8 \times 825.000 = 6.600.000$.
+- Nominal bunga: $B = 6.600.000 - 6.000.000 = 600.000$ (setara $10\%$ dari pokok Rp6.000.000 untuk $8$ bulan).
+- Konversi ke bunga per tahun:
+
+$$p = 10\% \times \frac{12}{8} = 15\%$$
+
+- *(Opsi A adalah bunga per bulan; opsi B membagi bunga dengan total pengembalian Rp6.600.000; opsi C berhenti di bunga $8$ bulan.)*
+
+**10. Jawaban: A (Rp480.000)**
+
+- Konversi suku bunga per triwulan ke per tahun: $4 \times 2{,}25\% = 9\%$ per tahun.
+- Durasi dari 1 Februari ke 1 Oktober $= 8$ bulan.
+- Besar bunga:
+
+$$B = 8.000.000 \times \frac{9}{100} \times \frac{8}{12} = 80.000 \times 6 = \text{Rp480.000}$$
+
+- *(Opsi B adalah jebakan menghitung durasi menjadi $9$ bulan; opsi C adalah bunga 1 tahun penuh; opsi E mengira $2{,}25\%$ per bulan.)*
+
+**11. Jawaban: C ($30$ bulan)**
+
+- Bunga Adi per bulan: $6.000.000 \times \frac{15\%}{12} = 6.000.000 \times 1{,}25\% = 75.000$.
+- Bunga Bagas per bulan: $6.600.000 \times \frac{10\%}{12} = 55.000$.
+- Selisih modal awal $= 6.600.000 - 6.000.000 = 600.000$; selisih bunga per bulan $= 75.000 - 55.000 = 20.000$.
+- Lama waktu hingga saldo sama:
+
+$$b = \frac{600.000}{20.000} = 30\text{ bulan}$$
+
+- Cek: setelah $30$ bulan ($2{,}5$ tahun), saldo Adi $= 6.000.000 + 2.250.000 = 8.250.000$ dan saldo Bagas $= 6.600.000 + 1.650.000 = 8.250.000$. *(Opsi B membagi selisih modal dengan $5\%$ modal Adi saja per tahun.)*
+
+**12. Jawaban: C (Rp18.360.000)**
+
+- Hitung jumlah hari (hari setor tidak dihitung, hari tarik dihitung):
+  - Sisa Maret (31 hari): $31 - 10 = 21$ hari
+  - April: $30$ hari
+  - Mei: $21$ hari
+  - Total $= 21 + 30 + 21 = 72$ hari $\left(\frac{72}{360} = \frac{1}{5}\text{ tahun}\right)$.
+- Besar bunga: $B = 18.000.000 \times \frac{10}{100} \times \frac{1}{5} = 360.000$.
+- Total uang diterima: $18.000.000 + 360.000 = \text{Rp18.360.000}$.
+- *(Opsi A hanya nominal bunga; opsi B salah hitung $71$ hari; opsi D kelebihan $1$ hari karena menghitung kedua tanggal batas.)*
+
+**13. Jawaban: A (Rp8.000.000)**
+
+- Misalkan uang di Bank A $= x$, sehingga uang di Bank B $= 20.000.000 - x$.
+- Susun persamaan total bunga $1$ tahun:
+
+$$0{,}08x + 0{,}12(20.000.000 - x) = 2.080.000$$
+
+$$0{,}08x + 2.400.000 - 0{,}12x = 2.080.000$$
+
+$$-0{,}04x = -320.000 \Rightarrow x = \frac{320.000}{0{,}04} = \text{Rp8.000.000}$$
+
+- Cek: Bank A $= 8\% \times 8.000.000 = 640.000$; Bank B $= 12\% \times 12.000.000 = 1.440.000$; total $= 2.080.000$. *(Opsi D adalah jebakan menjawab tabungan di Bank B.)*
+
+**14. Jawaban: A (Rp7.320.000)**
+
+- **Tahap 1 ($6$ bulan pertama, pokok Rp10.000.000):**
+
+$$B_1 = 10.000.000 \times 12\% \times \frac{6}{12} = 600.000$$
+
+- Setelah diambil pokok Rp4.000.000, sisa pokok menjadi Rp6.000.000.
+- **Tahap 2 ($12$ bulan sisanya, pokok Rp6.000.000):**
+
+$$B_2 = 6.000.000 \times 12\% \times \frac{12}{12} = 720.000$$
+
+- Total uang akhir bulan ke-18: $6.000.000 + 600.000 + 720.000 = \text{Rp7.320.000}$.
+- *(Opsi B adalah jebakan bunga majemuk karena membungakan $B_1$; opsi D menghitung tahap 2 selama $18$ bulan; opsi E mengabaikan penarikan Rp4.000.000 saat menghitung bunga.)*
+
+**15. Jawaban: E (R – P – Q)**
+
+- **Bank P:** total bunga $12\% \times \frac{10}{12} = 10\% \rightarrow B_P = 2.400.000$. Total $= 26.400.000 \rightarrow$ angsuran $= \mathbf{\text{Rp2.640.000}}$.
+- **Bank Q:** total bunga $0{,}8\% \times 10 = 8\% \rightarrow B_Q = 1.920.000$. Ditambah biaya admin Rp600.000 $\rightarrow$ total tambahan $= 2.520.000$. Total $= 26.520.000 \rightarrow$ angsuran $= \mathbf{\text{Rp2.652.000}}$.
+- **Bank R:** total bunga $15\% \times \frac{10}{12} = 12{,}5\% \rightarrow B_{R,\text{awal}} = 3.000.000$. Setelah diskon $30\%$ khusus bunga: $0{,}7 \times 3.000.000 = 2.100.000$. Total $= 26.100.000 \rightarrow$ angsuran $= \mathbf{\text{Rp2.610.000}}$.
+- Urutan dari angsuran paling murah ke paling mahal: **R (Rp2.610.000) – P (Rp2.640.000) – Q (Rp2.652.000)**.
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 3]

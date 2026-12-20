@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangkat (Eksponen) — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Pangkat (Eksponen)</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Eksponen
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Pangkat (Eksponen)
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar dan aturan tanda, sifat-sifat eksponen, tabel hafalan pangkat, pola soal TIU, 15 soal latihan, serta kunci dan pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep Dasar & Aturan Tanda
+
+Bentuk umum: `aⁿ = a × a × ... × a` sebanyak `n` faktor, dengan `a` sebagai **basis** (bilangan pokok) dan `n` sebagai **pangkat** (eksponen).
+
+- **Basis negatif di dalam kurung:**
+    - `(−a)^(genap)` = **positif**. Contoh: `(−2)⁴ = (−2) × (−2) × (−2) × (−2) = 16`
+    - `(−a)^(ganjil)` = **negatif**. Contoh: `(−2)³ = (−2) × (−2) × (−2) = −8`
+- **Tanda minus di luar kurung vs di dalam kurung:**
+    - `−2⁴ = −(2 × 2 × 2 × 2) =` **−16**
+    - `(−2)⁴ = (−2) × (−2) × (−2) × (−2) =` **+16**
+- **Pangkat nol:** `a⁰ = 1` untuk setiap `a ≠ 0`. *(Bentuk `0⁰` tidak terdefinisi.)*
+
+## 2. Sifat-Sifat Pangkat (Eksponen)
+
+| **Sifat** | **Rumus** | **Contoh** |
+| --- | --- | --- |
+| Perkalian basis sama | `aᵐ × aⁿ = a^(m + n)` | `2³ × 2⁴ = 2⁷ = 128` |
+| Pembagian basis sama | `aᵐ ÷ aⁿ = a^(m − n)` *(a ≠ 0)* | `3⁵ ÷ 3² = 3³ = 27` |
+| Pangkat dipangkatkan | `(aᵐ)ⁿ = a^(m × n)` | `(2³)² = 2⁶ = 64` |
+| Perkalian dipangkatkan | `(a × b)ⁿ = aⁿ × bⁿ` | `(2 × 3)² = 2² × 3² = 36` |
+| Pembagian dipangkatkan | `(a / b)ⁿ = aⁿ / bⁿ` *(b ≠ 0)* | `(3/4)² = 9/16` |
+| Pangkat nol | `a⁰ = 1` *(a ≠ 0)* | `2026⁰ = 1` |
+| Pangkat negatif | `a⁻ⁿ = 1 / aⁿ` dan `(a/b)⁻ⁿ = (b/a)ⁿ` | `2⁻³ = 1/8` · `(2/3)⁻² = 9/4` |
+| Pangkat pecahan | `a^(m/n) = (ⁿ√a)ᵐ` | `8^(2/3) = (∛8)² = 2² = 4` |
+
+> **Jebakan Umum TIU:**
+>
+> - **Beda tanda kurung:** `(2³)² = 2⁶ = 64`, sedangkan `2^(3²) = 2⁹ = 512`.
+> - **Penjumlahan ≠ perkalian:** `2³ + 2² = 8 + 4 = 12` *(bukan `2⁵ = 32`)*. Pangkat hanya bisa dijumlahkan jika operasinya **perkalian** dengan basis sama.
+> - **Penjumlahan suku kembar:** `2³ + 2³ = 2 × 2³ = 2⁴ = 16`.
+
+## 3. Tabel Hafalan Pangkat Wajib
+
+**Kuadrat (`1²` – `25²`):**
+
+| **n** | **n²** | **n** | **n²** | **n** | **n²** | **n** | **n²** | **n** | **n²** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 6 | 36 | 11 | 121 | 16 | 256 | 21 | 441 |
+| 2 | 4 | 7 | 49 | 12 | 144 | 17 | 289 | 22 | 484 |
+| 3 | 9 | 8 | 64 | 13 | 169 | 18 | 324 | 23 | 529 |
+| 4 | 16 | 9 | 81 | 14 | 196 | 19 | 361 | 24 | 576 |
+| 5 | 25 | 10 | 100 | 15 | 225 | 20 | 400 | 25 | 625 |
+
+**Pangkat Tiga (`1³` – `10³`):** `1³=1` · `2³=8` · `3³=27` · `4³=64` · `5³=125` · `6³=216` · `7³=343` · `8³=512` · `9³=729` · `10³=1.000`
+
+**Pangkat Basis Prima Penting:**
+
+- **Basis 2:** `2¹=2` · `2²=4` · `2³=8` · `2⁴=16` · `2⁵=32` · `2⁶=64` · `2⁷=128` · `2⁸=256` · `2⁹=512` · `2¹⁰=1.024`
+- **Basis 3:** `3¹=3` · `3²=9` · `3³=27` · `3⁴=81` · `3⁵=243` · `3⁶=729`
+- **Basis 5:** `5¹=5` · `5²=25` · `5³=125` · `5⁴=625` · `5⁵=3.125`
+- **Basis 7:** `7¹=7` · `7²=49` · `7³=343`
+
+## 4. Pola Soal Pangkat yang Sering Muncul di TIU
+
+1. **Persamaan eksponen dasar:** Jika `a^(f(x)) = a^(g(x))` (`a` lebih besar dari `0` dan `a ≠ 1`), maka **`f(x) = g(x)`**. Biasakan mengubah basis ke bilangan prima terkecil (`4 → 2²`, `8 → 2³`, `16 → 2⁴`, `9 → 3²`, `27 → 3³`, `25 → 5²`, `125 → 5³`).
+2. **Pemfaktoran pangkat besar:** Pada penjumlahan atau pengurangan basis sama, keluarkan **pangkat terkecil**, lalu hitung angka di dalam kurung.
+    - *Contoh:* `2¹⁰ − 2⁹ = 2⁹ × (2 − 1) = 2⁹ = 512`.
+3. **Membandingkan bilangan berpangkat besar:** Cari **FPB dari seluruh eksponen**, ubah menjadi pangkat luar yang sama, lalu bandingkan bilangan basis di dalamnya.
+4. **Mencari angka satuan (digit terakhir) pangkat besar:** Lihat digit terakhir basis dan sisa pembagian eksponen (untuk siklus 4, cukup bagi **2 digit terakhir eksponen** dengan `4`).
+
+| **Satuan Basis** | **Pola Siklus** | **Cara Tentukan Angka Satuan** |
+| --- | --- | --- |
+| **0, 1, 5, 6** | 1 (tetap) | Selalu **0, 1, 5, 6** *(untuk n ≥ 1)* |
+| **4** | 2 → `4, 6` | n ganjil → **4** · n genap → **6** |
+| **9** | 2 → `9, 1` | n ganjil → **9** · n genap → **1** |
+| **2** | 4 → `2, 4, 8, 6` | Sisa bagi 4: `1→2`, `2→4`, `3→8`, `0→6` |
+| **3** | 4 → `3, 9, 7, 1` | Sisa bagi 4: `1→3`, `2→9`, `3→7`, `0→1` |
+| **7** | 4 → `7, 9, 3, 1` | Sisa bagi 4: `1→7`, `2→9`, `3→3`, `0→1` |
+| **8** | 4 → `8, 4, 2, 6` | Sisa bagi 4: `1→8`, `2→4`, `3→2`, `0→6` |
+
+## 5. Contoh Soal & Pembahasan
+
+**1. Penyederhanaan Basis Prima**
+
+Nilai dari `(8² × 4⁻¹) ÷ 2³` adalah ...
+
+- Ubah ke basis `2`: `8² = (2³)² = 2⁶` dan `4⁻¹ = (2²)⁻¹ = 2⁻²`.
+- Hitung pangkat: `2^(6 + (−2) − 3) = 2¹` = **2**
+
+**2. Persamaan Eksponen**
+
+Jika `9^(x − 1) = 27²`, maka nilai `x` adalah ...
+
+- Samakan ke basis `3`: `(3²)^(x − 1) = (3³)²` → `3^(2x − 2) = 3⁶`.
+- Samakan pangkat: `2x − 2 = 6` → `2x = 8` → `x` = **4**
+
+**3. Pemfaktoran Pangkat**
+
+Nilai dari `(3⁸ + 3⁷) ÷ 3⁶` adalah ...
+
+- Faktorkan `3⁷`: `3⁷ × (3¹ + 1) ÷ 3⁶ = 3^(7 − 6) × 4 = 3 × 4` = **12**
+
+## 6. Latihan Soal (15 Soal)
+
+*(Target waktu: 12–15 menit. Kerjakan tanpa kalkulator.)*
+
+**1.** Hasil dari `(−2)⁴ − 2⁴ + (−3)³ + 5⁰` adalah ...
+
+A. −28
+
+B. −26
+
+C. 5
+
+D. 6
+
+E. 28
+
+**2.** Nilai dari `(5⁴ × 5⁻²) ÷ (5³ × 5⁻³)` adalah ...
+
+A. 1/5
+
+B. 1
+
+C. 5
+
+D. 10
+
+E. 25
+
+**3.** Nilai dari `(2²)³ + 2^(3²)` adalah ...
+
+A. 128
+
+B. 256
+
+C. 512
+
+D. 576
+
+E. 1.024
+
+**4.** Hasil dari `(2/3)⁻² + (1/2)⁻³ − 4⁻¹` adalah ...
+
+A. 6
+
+B. 7
+
+C. 8
+
+D. 9
+
+E. 10
+
+**5.** Nilai dari `16^(3/4) + 27^(2/3) − 81^(1/4)` adalah ...
+
+A. 14
+
+B. 15
+
+C. 17
+
+D. 20
+
+E. 23
+
+**6.** Hasil dari `(32^(−2/5) × 9^(3/2)) ÷ 27^(1/3)` adalah ...
+
+A. 3/4
+
+B. 3/2
+
+C. 9/4
+
+D. 9/2
+
+E. 27/4
+
+**7.** Nilai dari `(4³ × 8⁻²) ÷ (16^(1/2) × 2⁻³)` adalah ...
+
+A. 1/2
+
+B. 1
+
+C. 2
+
+D. 4
+
+E. 8
+
+**8.** Nilai dari `(6⁴ × 10²) ÷ (12² × 5²)` adalah ...
+
+A. 12
+
+B. 18
+
+C. 24
+
+D. 36
+
+E. 72
+
+**9.** Jika `8^(x + 1) = 4^(2x − 1)`, maka nilai `x` adalah ...
+
+A. 1
+
+B. 2
+
+C. 3
+
+D. 4
+
+E. 5
+
+**10.** Jika `25^(2x − 1) = 1/125`, maka nilai `x` adalah ...
+
+A. −1/2
+
+B. −1/4
+
+C. 1/4
+
+D. 1/2
+
+E. 5/4
+
+**11.** Nilai dari `(4⁵ + 4⁵ + 4⁵ + 4⁵) ÷ (2⁶ + 2⁶)` adalah ...
+
+A. 32
+
+B. 64
+
+C. 128
+
+D. 256
+
+E. 512
+
+**12.** Nilai dari `(5²⁰²⁶ − 5²⁰²⁵) ÷ 5²⁰²⁴` adalah ...
+
+A. 4
+
+B. 5
+
+C. 15
+
+D. 20
+
+E. 25
+
+**13.** Jika `2^(x + 2) − 2^x = 48`, maka nilai `x` adalah ...
+
+A. 2
+
+B. 3
+
+C. 4
+
+D. 5
+
+E. 6
+
+**14.** Diketahui `p = 2⁶⁰`, `q = 3⁴⁵`, `r = 5³⁰`, dan `s = 30¹⁵`. Urutan bilangan dari yang terkecil ke terbesar adalah ...
+
+A. p; q; r; s
+
+B. p; r; q; s
+
+C. r; p; q; s
+
+D. s; q; r; p
+
+E. s; r; p; q
+
+**15.** Angka satuan dari `3²⁰²⁷ + 7²⁰²⁶ − 2²⁰²⁵` adalah ...
+
+A. 0
+
+B. 2
+
+C. 4
+
+D. 6
+
+E. 8
+
+## 7. Kunci & Pembahasan
+
+1. **B (−26)**
+   Hitung tiap suku: `(−2)⁴ = 16`, `−2⁴ = −16`, `(−3)³ = −27`, dan `5⁰ = 1`.
+   Total: `16 − 16 + (−27) + 1` = **−26**
+2. **E (25)**
+   Pembilang: `5^(4 + (−2)) = 5² = 25`.
+   Penyebut: `5^(3 + (−3)) = 5⁰ = 1`.
+   Bagi: `25 ÷ 1` = **25**
+3. **D (576)**
+   `(2²)³ = 2^(2 × 3) = 2⁶ = 64` dan `2^(3²) = 2⁹ = 512`.
+   Jumlahkan: `64 + 512` = **576**
+4. **E (10)**
+   `(2/3)⁻² = (3/2)² = 9/4`, `(1/2)⁻³ = 2³ = 8`, dan `4⁻¹ = 1/4`.
+   Kelompokkan pecahan: `(9/4 − 1/4) + 8 = 8/4 + 8 = 2 + 8` = **10**
+5. **A (14)**
+   Ubah ke basis prima:
+   - `16^(3/4) = (2⁴)^(3/4) = 2³ = 8`
+   - `27^(2/3) = (3³)^(2/3) = 3² = 9`
+   - `81^(1/4) = (3⁴)^(1/4) = 3¹ = 3`
+   Total: `8 + 9 − 3` = **14**
+6. **C (9/4)**
+   Ubah ke basis prima:
+   - `32^(−2/5) = (2⁵)^(−2/5) = 2⁻² = 1/4`
+   - `9^(3/2) = (3²)^(3/2) = 3³ = 27`
+   - `27^(1/3) = (3³)^(1/3) = 3`
+   Hitung: `(1/4 × 27) ÷ 3 = (27/4) × (1/3)` = **9/4**
+7. **C (2)**
+   Ubah semua ke basis `2`:
+   - Pembilang: `4³ × 8⁻² = 2⁶ × 2⁻⁶ = 2⁰ = 1`
+   - Penyebut: `16^(1/2) × 2⁻³ = 2² × 2⁻³ = 2⁻¹ = 1/2`
+   Bagi: `1 ÷ (1/2)` = **2**
+8. **D (36)**
+   Pecah ke faktor prima `2`, `3`, dan `5`:
+   - Pembilang: `6⁴ × 10² = (2⁴ × 3⁴) × (2² × 5²) = 2⁶ × 3⁴ × 5²`
+   - Penyebut: `12² × 5² = (2⁴ × 3²) × 5² = 2⁴ × 3² × 5²`
+   Kurangkan eksponen: `2^(6 − 4) × 3^(4 − 2) × 5⁰ = 2² × 3² × 1 = 4 × 9` = **36**
+9. **E (5)**
+   Samakan ke basis `2`: `(2³)^(x + 1) = (2²)^(2x − 1)` → `2^(3x + 3) = 2^(4x − 2)`.
+   Samakan pangkat: `3x + 3 = 4x − 2` → `x` = **5**
+10. **B (−1/4)**
+    Samakan ke basis `5`: `(5²)^(2x − 1) = 5⁻³` → `5^(4x − 2) = 5⁻³`.
+    Samakan pangkat: `4x − 2 = −3` → `4x = −1` → `x` = **−1/4**
+11. **A (32)**
+    Sederhanakan penjumlahan suku kembar:
+    - Pembilang: `4 × 4⁵ = 4⁶ = (2²)⁶ = 2¹²`
+    - Penyebut: `2 × 2⁶ = 2⁷`
+    Bagi: `2¹² ÷ 2⁷ = 2⁵` = **32**
+12. **D (20)**
+    Faktorkan `5²⁰²⁵` di pembilang: `5²⁰²⁵ × (5¹ − 1) ÷ 5²⁰²⁴`.
+    Hitung: `5^(2025 − 2024) × 4 = 5 × 4` = **20**
+13. **C (4)**
+    Faktorkan `2^x`: `2^x × (2² − 1) = 48` → `2^x × 3 = 48` → `2^x = 16 = 2⁴`.
+    Jadi `x` = **4**
+14. **B (p; r; q; s)**
+    Cari `FPB(60, 45, 30, 15) = 15`, lalu ubah ke pangkat luar `15`:
+    - `p = 2⁶⁰ = (2⁴)¹⁵ = 16¹⁵`
+    - `q = 3⁴⁵ = (3³)¹⁵ = 27¹⁵`
+    - `r = 5³⁰ = (5²)¹⁵ = 25¹⁵`
+    - `s = 30¹⁵`
+    Bandingkan basis dalam (`16, 25, 27, 30`): urutan terkecil ke terbesar adalah **p; r; q; s**
+15. **C (4)**
+    Bagi 2 digit terakhir eksponen dengan `4` untuk menentukan sisa:
+    - `3²⁰²⁷`: `27 ÷ 4` sisa `3` → satuan `3³ = 27` → **7**
+    - `7²⁰²⁶`: `26 ÷ 4` sisa `2` → satuan `7² = 49` → **9**
+    - `2²⁰²⁵`: `25 ÷ 4` sisa `1` → satuan `2¹ = 2` → **2**
+    Gabungkan angka satuan: `7 + 9 − 2 = 14` → angka satuannya **4**
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPB dan KPK — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">FPB dan KPK</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Bilangan
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        FPB dan KPK
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar faktor, kelipatan, dan bilangan prima, tiga cara mencari FPB dan KPK, sifat penting, trik membedakan soal cerita, serta latihan 15 soal TIU beserta pembahasannya.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep Dasar: Faktor, Kelipatan & Bilangan Prima
+
+- **Faktor:** bilangan yang membagi habis suatu bilangan tanpa sisa. Contoh: faktor `12` adalah `1, 2, 3, 4, 6, 12`.
+- **Kelipatan:** hasil kali suatu bilangan dengan bilangan asli (`1, 2, 3, ...`). Contoh: kelipatan `6` adalah `6, 12, 18, 24, ...`.
+- **Bilangan prima:** bilangan bulat lebih besar dari `1` yang hanya memiliki tepat 2 faktor (`1` dan dirinya sendiri).
+  - Hafalan prima kurang dari `50`: `2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47`.
+  - Catatan penting: **`2` satu-satunya prima genap** dan **`1` bukan bilangan prima**.
+- **FPB (Faktor Persekutuan Terbesar):** bilangan bulat positif **terbesar** yang dapat membagi habis semua bilangan yang diberikan.
+- **KPK (Kelipatan Persekutuan Terkecil):** bilangan bulat positif **terkecil** yang habis dibagi oleh semua bilangan yang diberikan.
+
+## 2. Tiga Cara Mencari FPB dan KPK
+
+### A. Faktorisasi Prima (Paling Umum di TIU)
+
+Ubah setiap bilangan ke bentuk perkalian faktor prima, lalu terapkan aturan:
+
+- **FPB:** kalikan faktor prima **yang sama saja**, ambil **pangkat terkecil**.
+- **KPK:** kalikan **semua faktor prima** (yang sama maupun tidak sama), ambil **pangkat terbesar**.
+
+*Contoh:* `24` dan `36`
+
+- `24 = 2³ × 3`
+- `36 = 2² × 3²`
+- `FPB(24, 36) = 2² × 3 =` **12**
+- `KPK(24, 36) = 2³ × 3² = 8 × 9 =` **72**
+
+### B. Tabel Sengkedan (Pembagian Bersama)
+
+Bagi semua bilangan secara bersamaan dengan bilangan prima terkecil (`2, 3, 5, ...`) sampai semua baris menjadi `1`:
+
+- **Tandai** pembagi yang berhasil membagi habis **seluruh** bilangan pada baris tersebut.
+- **FPB** = hasil kali pembagi yang **ditandai**.
+- **KPK** = hasil kali **seluruh** pembagi.
+
+*Contoh:* `24` dan `36`
+
+| **Pembagi** | **24** | **36** | **Keterangan** |
+| --- | --- | --- | --- |
+| **`2`** | 12 | 18 | Bagi habis keduanya ✓ |
+| **`2`** | 6 | 9 | Bagi habis keduanya ✓ |
+| `2` | 3 | 9 | Hanya membagi `6` |
+| **`3`** | 1 | 3 | Bagi habis keduanya ✓ |
+| `3` | 1 | 1 | Hanya membagi `3` |
+
+- `FPB = 2 × 2 × 3 =` **12**
+- `KPK = 2 × 2 × 2 × 3 × 3 =` **72**
+
+### C. Algoritma Euclidean (Trik Cepat Angka Besar)
+
+Cocok saat angka sulit difaktorkan (ratusan atau ganjil besar) untuk mencari **FPB**:
+
+1. Bagi bilangan besar dengan bilangan kecil, catat **sisanya**.
+2. Ulangi dengan membagi **pembagi sebelumnya** dengan **sisa**, hingga sisanya `0`.
+3. **Sisa terakhir sebelum `0`** adalah FPB-nya.
+
+*Contoh:* `FPB(168, 120)`
+
+- `168 = 1 × 120 + 48`
+- `120 = 2 × 48 + 24`
+- `48 = 2 × 24 + 0` → jadi `FPB(168, 120) =` **24**
+
+## 3. Sifat Penting & Rumus Khusus
+
+| **Sifat / Rumus** | **Keterangan** | **Contoh** |
+| --- | --- | --- |
+| **`FPB(a, b) × KPK(a, b) = a × b`** | Hanya berlaku untuk **2 bilangan** *(tidak berlaku untuk 3 bilangan)* | `FPB(24, 36) × KPK(24, 36) = 12 × 72 = 864 = 24 × 36` |
+| **Koprima (Relatif Prima)** | Dua bilangan dengan `FPB = 1`, maka `KPK = a × b` | `8` dan `15` → `FPB = 1`, `KPK = 120` |
+| **FPB Pecahan** | `FPB(a/b, c/d) = FPB(a, c) / KPK(b, d)` *(wajib bentuk paling sederhana)* | `FPB(2/3, 4/5) = FPB(2,4)/KPK(3,5) = 2/15` |
+| **KPK Pecahan** | `KPK(a/b, c/d) = KPK(a, c) / FPB(b, d)` *(wajib bentuk paling sederhana)* | `KPK(2/3, 4/5) = KPK(2,4)/FPB(3,5) = 4/1 = 4` |
+| **Pemodelan Dua Bilangan** | Jika `FPB(a, b) = k`, tulis `a = kx` dan `b = ky` dengan `FPB(x, y) = 1` | `a + b = k(x + y)` dan `KPK(a, b) = k × x × y` |
+| **Bilangan Bersisa Sama** | Habis dibagi `a, b, c` dengan sisa `r` → berbentuk **`n × KPK(a, b, c) + r`** | Bagi `4` dan `6` sisa `3` → `12n + 3` (`15, 27, 39, ...`) |
+
+## 4. Trik Cepat Membedakan Soal Cerita FPB vs KPK
+
+| **Aspek** | **Ciri Soal FPB** | **Ciri Soal KPK** |
+| --- | --- | --- |
+| **Kata Kunci** | *dibagi sama banyak, paling banyak, ukuran terbesar/terpanjang, tanpa sisa, jarak sama dan sejauh mungkin* | *bersama-sama lagi, bertemu lagi, berbunyi/menyala bersamaan, jadwal berulang, setiap ... hari/menit/jam* |
+| **Hasil** | Lebih kecil dari atau sama dengan bilangan terkecil | Lebih besar dari atau sama dengan bilangan terbesar |
+| **Contoh Kasus** | Bingkisan paket, kelompok siswa, potongan tali/kayu, jarak tanam pohon/tiang | Jadwal bus, lampu lalu lintas, alarm, latihan rutin bersama |
+
+> **Jebakan Umum Soal Cerita TIU:**
+>
+> - **Pertemuan ke-`n` (KPK):** jika bertemu pertama kali di waktu `t₀`, maka pertemuan ke-`n` terjadi pada **`t₀ + (n − 1) × KPK`**. *(Pertemuan ke-2 = `+1 × KPK`, pertemuan ke-3 = `+2 × KPK`, bukan `3 × KPK`.)*
+> - **Pemasangan tiang/pohon (FPB):**
+>   - Lintasan **tertutup** (keliling lapangan/taman): banyak tiang = **`Keliling ÷ FPB`**.
+>   - Lintasan **terbuka** (satu sisi jalan lurus): banyak tiang = **`(Panjang ÷ FPB) + 1`**.
+> - **Cek pertanyaan akhir:** pada soal FPB, perhatikan apakah yang ditanya **jumlah paket** (`FPB`), **isi per paket** (`jumlah barang ÷ FPB`), atau **total potongan**.
+> - **Kalender & tahun kabisat:** tahun kabisat habis dibagi `4` (untuk kelipatan `100` harus habis dibagi `400`). Februari `2024` = `29` hari; Februari `2026` = `28` hari. Jumlah hari bulan lain: `Jan/Mar/Mei/Jul/Agu/Okt/Des = 31`, `Apr/Jun/Sep/Nov = 30`.
+
+## 5. Contoh Soal & Pembahasan
+
+**1. FPB dan KPK 3 Bilangan**
+
+Tentukan FPB dan KPK dari `18`, `24`, dan `30`.
+
+- `18 = 2 × 3²` · `24 = 2³ × 3` · `30 = 2 × 3 × 5`
+- `FPB` (faktor sama, pangkat terkecil): `2 × 3 =` **6**
+- `KPK` (semua faktor, pangkat terbesar): `2³ × 3² × 5 = 8 × 9 × 5 =` **360**
+
+**2. Soal Cerita KPK (Jadwal Bersamaan)**
+
+Lampu A menyala setiap `12` menit, lampu B setiap `15` menit, dan lampu C setiap `20` menit. Jika ketiga lampu menyala bersamaan pukul `08.15`, pukul berapa menyala bersama lagi?
+
+- `12 = 2² × 3` · `15 = 3 × 5` · `20 = 2² × 5`
+- `KPK = 2² × 3 × 5 = 60` menit = `1` jam.
+- Waktu berikutnya: `08.15 + 01.00 =` **09.15**
+
+**3. Soal Cerita FPB (Pembagian Paket)**
+
+Tersedia `48` apel dan `72` jeruk yang akan dimasukkan ke dalam beberapa bingkisan dengan isi tiap jenis sama banyak. Berapa maksimal bingkisan dan banyak apel per bingkisan?
+
+- `48 = 2⁴ × 3` · `72 = 2³ × 3²`
+- Maksimal bingkisan (`FPB`): `2³ × 3 =` **24 bingkisan**
+- Banyak apel per bingkisan: `48 ÷ 24 =` **2 buah** *(dan jeruk `72 ÷ 24 = 3 buah`)*
+
+## 6. Latihan Soal (15 Soal)
+
+*(Target waktu: 12–15 menit. Kerjakan tanpa kalkulator.)*
+
+**1.** Selisih antara KPK dan FPB dari bilangan `36` dan `48` adalah ...
+
+A. 108
+
+B. 120
+
+C. 132
+
+D. 144
+
+E. 156
+
+**2.** FPB dari `42`, `63`, dan `84` adalah ...
+
+A. 14
+
+B. 21
+
+C. 28
+
+D. 42
+
+E. 63
+
+**3.** KPK dari `16`, `24`, dan `36` adalah ...
+
+A. 72
+
+B. 96
+
+C. 108
+
+D. 144
+
+E. 288
+
+**4.** Dua bilangan memiliki `FPB = 12` dan `KPK = 240`. Jika salah satu bilangan adalah `48`, maka bilangan lainnya adalah ...
+
+A. 60
+
+B. 72
+
+C. 80
+
+D. 96
+
+E. 120
+
+**5.** Diketahui `A = 2³ × 3² × 5` dan `B = 2² × 3³ × 7`. Nilai dari `KPK(A, B) ÷ FPB(A, B)` adalah ...
+
+A. 36
+
+B. 70
+
+C. 105
+
+D. 180
+
+E. 210
+
+**6.** Panitia memiliki `72` buku tulis, `96` pulpen, dan `120` penghapus yang akan dibagikan ke dalam beberapa paket santunan dengan jumlah tiap jenis sama banyak. Banyaknya **buku tulis dan pulpen** (gabungan) dalam setiap paket adalah ...
+
+A. 5
+
+B. 7
+
+C. 8
+
+D. 12
+
+E. 24
+
+**7.** Tiga batang besi masing-masing panjangnya `108 cm`, `144 cm`, dan `180 cm` akan dipotong menjadi beberapa bagian sama panjang dengan ukuran sepanjang mungkin tanpa sisa. Total banyaknya potongan besi yang diperoleh adalah ...
+
+A. 9
+
+B. 10
+
+C. 12
+
+D. 15
+
+E. 36
+
+**8.** Sebuah lapangan berbentuk persegi panjang berukuran `48 m × 36 m` akan dipasang tiang lampu di sekelilingnya dengan jarak antar tiang sama dan sejauh mungkin. Jika setiap sudut wajib dipasang tiang, banyaknya tiang lampu yang dibutuhkan adalah ...
+
+A. 12
+
+B. 14
+
+C. 15
+
+D. 16
+
+E. 18
+
+**9.** Bus jurusan X berangkat setiap `18` menit, bus Y setiap `24` menit, dan bus Z setiap `30` menit. Jika ketiga bus berangkat bersamaan pertama kali pukul `07.15`, maka ketiganya akan berangkat bersamaan untuk **kedua kalinya** pada pukul ...
+
+A. 11.15
+
+B. 11.45
+
+C. 12.15
+
+D. 12.45
+
+E. 13.15
+
+**10.** Raka berlatih lari setiap `4` hari sekali, Dito setiap `6` hari sekali, dan Bima setiap `9` hari sekali. Jika mereka berlatih bersama pada tanggal `20 Februari 2026`, maka mereka akan berlatih bersama lagi pada tanggal ...
+
+A. 25 Maret 2026
+
+B. 26 Maret 2026
+
+C. 27 Maret 2026
+
+D. 28 Maret 2026
+
+E. 29 Maret 2026
+
+**11.** Tiga alarm berbunyi masing-masing setiap `6` jam, `10` jam, dan `15` jam. Jika ketiga alarm berbunyi bersamaan pertama kali pada hari **Selasa pukul 09.00**, maka ketiga alarm akan berbunyi bersamaan untuk **ketiga kalinya** pada ...
+
+A. Rabu pukul 15.00
+
+B. Kamis pukul 09.00
+
+C. Kamis pukul 15.00
+
+D. Kamis pukul 21.00
+
+E. Jumat pukul 21.00
+
+**12.** Nilai dari `KPK(3/4, 9/10) ÷ FPB(3/4, 9/10)` adalah ...
+
+A. 6
+
+B. 12
+
+C. 15
+
+D. 24
+
+E. 30
+
+**13.** FPB dari `323` dan `391` adalah ...
+
+A. 17
+
+B. 19
+
+C. 23
+
+D. 29
+
+E. 34
+
+**14.** Bilangan asli **terkecil** yang lebih besar dari `100` dan jika dibagi `6`, `8`, maupun `12` selalu bersisa `5` adalah ...
+
+A. 77
+
+B. 96
+
+C. 101
+
+D. 105
+
+E. 125
+
+**15.** Jumlah dua bilangan bulat positif adalah `96` dan FPB kedua bilangan tersebut adalah `12`. Nilai **KPK terbesar** yang mungkin dari kedua bilangan tersebut adalah ...
+
+A. 84
+
+B. 96
+
+C. 144
+
+D. 180
+
+E. 192
+
+## 7. Kunci & Pembahasan
+
+<details>
+<summary>Lihat Kunci Jawaban &amp; Pembahasan Lengkap</summary>
+
+1. **C (132)** — `36 = 2² × 3²` dan `48 = 2⁴ × 3`. `FPB = 2² × 3 = 12` dan `KPK = 2⁴ × 3² = 16 × 9 = 144`. Selisih: `144 − 12 =` **132**.
+
+2. **B (21)** — `42 = 2 × 3 × 7`, `63 = 3² × 7`, `84 = 2² × 3 × 7`. Faktor prima sama dengan pangkat terkecil: `3 × 7 =` **21**.
+
+3. **D (144)** — `16 = 2⁴`, `24 = 2³ × 3`, `36 = 2² × 3²`. Semua faktor prima dengan pangkat terbesar: `2⁴ × 3² = 16 × 9 =` **144**.
+
+4. **A (60)** — Gunakan sifat `FPB × KPK = a × b`: `12 × 240 = 48 × b` → `b = (12 × 240) ÷ 48 = 240 ÷ 4 =` **60**. *(Cek: `FPB(48, 60) = 12` dan `KPK(48, 60) = 240`.)*
+
+5. **E (210)**
+   - `FPB(A, B) = 2² × 3²`
+   - `KPK(A, B) = 2³ × 3³ × 5 × 7`
+   - Rasio: `KPK ÷ FPB = 2^(3−2) × 3^(3−2) × 5 × 7 = 2 × 3 × 5 × 7 =` **210**
+
+6. **B (7)** — `72 = 2³ × 3²`, `96 = 2⁵ × 3`, `120 = 2³ × 3 × 5`. Jumlah paket (`FPB`) = `2³ × 3 = 24` paket.
+   - Buku tulis per paket: `72 ÷ 24 = 3`
+   - Pulpen per paket: `96 ÷ 24 = 4`
+   - Gabungan buku tulis dan pulpen: `3 + 4 =` **7**
+
+7. **C (12)** — `108 = 2² × 3³`, `144 = 2⁴ × 3²`, `180 = 2² × 3² × 5`. Panjang potongan terpanjang (`FPB`) = `2² × 3² = 36 cm`. Banyak potongan: `(108 ÷ 36) + (144 ÷ 36) + (180 ÷ 36) = 3 + 4 + 5 =` **12**.
+
+8. **B (14)** — Jarak tiang sejauh mungkin (`FPB` dari `48` dan `36`): `2² × 3 = 12 m`. Keliling lapangan: `2 × (48 + 36) = 168 m`. Karena lintasan tertutup (keliling), banyak tiang: `168 ÷ 12 =` **14**.
+
+9. **E (13.15)** — `18 = 2 × 3²`, `24 = 2³ × 3`, `30 = 2 × 3 × 5`. `KPK = 2³ × 3² × 5 = 360` menit = `6` jam. Keberangkatan bersamaan ke-2: `07.15 + 06.00 =` **13.15**.
+
+10. **D (28 Maret 2026)** — `4 = 2²`, `6 = 2 × 3`, `9 = 3²` → `KPK = 2² × 3² = 36` hari. Tahun `2026` bukan tahun kabisat, jadi Februari memiliki `28` hari. Sisa hari di Februari: `28 − 20 = 8` hari. Sisa ke Maret: `36 − 8 = 28` → **28 Maret 2026**.
+
+11. **D (Kamis pukul 21.00)** — `6 = 2 × 3`, `10 = 2 × 5`, `15 = 3 × 5` → `KPK = 2 × 3 × 5 = 30` jam (`1 hari 6 jam`).
+    - Ke-1: Selasa pukul `09.00`
+    - Ke-2 (`+30` jam): Rabu pukul `15.00`
+    - Ke-3 (`+60` jam): **Kamis pukul 21.00**
+
+12. **E (30)** — Pecahan sudah paling sederhana (`3/4` dan `9/10`):
+    - `KPK = KPK(3, 9) / FPB(4, 10) = 9/2`
+    - `FPB = FPB(3, 9) / KPK(4, 10) = 3/20`
+    - Bagi: `(9/2) ÷ (3/20) = (9/2) × (20/3) = 3 × 10 =` **30**
+
+13. **A (17)** — Gunakan Algoritma Euclidean:
+    - `391 = 1 × 323 + 68`
+    - `323 = 4 × 68 + 51`
+    - `68 = 1 × 51 + 17`
+    - `51 = 3 × 17 + 0`
+    - Sisa terakhir sebelum `0` adalah **17**. *(Cek: `323 = 17 × 19` dan `391 = 17 × 23`.)*
+
+14. **C (101)** — `6 = 2 × 3`, `8 = 2³`, `12 = 2² × 3` → `KPK = 2³ × 3 = 24`. Bilangan berbentuk `24n + 5`:
+    - Untuk `n = 3`: `24(3) + 5 = 77` *(masih kurang dari 100)*
+    - Untuk `n = 4`: `24(4) + 5 = 96 + 5 =` **101** *(terkecil yang lebih besar dari 100)*
+
+15. **D (180)** — Misalkan kedua bilangan adalah `12x` dan `12y` dengan `x, y` bulat positif dan `FPB(x, y) = 1`. `12x + 12y = 96` → `x + y = 8`. Pasangan `(x, y)` dengan `x ≤ y` yang memenuhi `FPB(x, y) = 1`:
+    - `(1, 7)` → bilangan `(12, 84)` → `KPK = 12 × 1 × 7 = 84`
+    - `(3, 5)` → bilangan `(36, 60)` → `KPK = 12 × 3 × 5 = 180` *(Pasangan `(2, 6)` dan `(4, 4)` tidak memenuhi karena FPB-nya bukan `1`.)*
+    - Jadi KPK terbesar yang mungkin adalah **180**
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 5]

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untung dan Rugi — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Untung dan Rugi</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Untung dan Rugi
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar aritmatika sosial, rumus inti untung dan rugi, variasi kasus TIU, trik hitung cepat, serta 15 soal latihan lengkap dengan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep & Istilah Dasar
+
+Dalam aritmatika sosial TIU, untung dan rugi muncul saat membandingkan total modal yang dikeluarkan dengan total uang hasil penjualan. Kenali variabel utamanya:
+
+- **Harga Beli / Total Modal ($H_B$):** seluruh biaya untuk memperoleh barang hingga siap dijual—termasuk harga beli awal, ongkos kirim, biaya perbaikan, pengepakan, atau penyimpanan. **Selalu dianggap $100\%$** sebagai basis utama.
+- **Harga Jual ($H_J$):** jumlah uang yang diterima penjual dari pembeli.
+- **Untung ($U$):** terjadi saat $H_J$ lebih besar dari $H_B$, yaitu $U = H_J - H_B$.
+- **Rugi ($R$):** terjadi saat $H_J$ lebih kecil dari $H_B$, yaitu $R = H_B - H_J$.
+- **Impas / Balik Modal:** terjadi saat $H_J = H_B$ (untung dan rugi sama dengan nol).
+
+> **Kunci utama:** Persentase untung dan rugi **selalu dihitung terhadap Harga Beli ($H_B$)**, kecuali soal secara eksplisit menulis *"dari harga jual"*.
+
+## 2. Rumus Inti Untung & Rugi
+
+| **Yang Dicari** | **Rumus Untung (%U)** | **Rumus Rugi (%R)** |
+| --- | --- | --- |
+| Nominal Selisih | $U = H_J - H_B$ | $R = H_B - H_J$ |
+| Persentase (Basis Modal) | $\%U = \frac{U}{H_B} \times 100\%$ | $\%R = \frac{R}{H_B} \times 100\%$ |
+| Harga Jual ($H_J$) | $H_J = \frac{100 + \%U}{100} \times H_B$ | $H_J = \frac{100 - \%R}{100} \times H_B$ |
+| Harga Beli ($H_B$) dari $H_J$ | $H_B = \frac{100}{100 + \%U} \times H_J$ | $H_B = \frac{100}{100 - \%R} \times H_J$ |
+| Harga Beli ($H_B$) dari Nominal | $H_B = \frac{100}{\%U} \times U$ | $H_B = \frac{100}{\%R} \times R$ |
+
+**Perhatikan rumus balik:** untuk mencari $H_B$ dari $H_J$, kamu **tidak boleh** mengurangkan $\%U$ dari $H_J$ atau menambahkan $\%R$ ke $H_J$. Contoh: barang dijual Rp120.000 dengan untung $20\%$. Modalnya adalah $\frac{100}{120} \times 120.000 = \text{Rp100.000}$, **bukan** $120.000 - (20\% \times 120.000) = \text{Rp96.000}$.
+
+## 3. Variasi Kasus yang Sering Keluar di TIU
+
+### A. Dua Barang: Harga Jual Sama vs Harga Beli Sama
+
+Perhatikan kalimat soal dengan cermat karena hasilnya sangat berbeda:
+
+1. **Harga Jual sama**, satu barang untung $x\%$ dan barang lain rugi $x\%$ → **pasti rugi**, dengan persentase rugi total:
+
+$$\%R_{\text{total}} = \left(\frac{x}{10}\right)^2\% = \frac{x^2}{100}\%$$
+
+*(Contoh: masing-masing dijual Rp600.000, satu untung $20\%$, satu rugi $20\%$ → pasti rugi $\frac{400}{100}\% = 4\%$ dari total modal, **bukan** impas.)*
+
+2. **Harga Beli sama**, satu barang untung $x\%$ dan barang lain rugi $x\%$ → hasilnya **impas** ($0\%$).
+
+### B. Target Untung / Rugi Baru Tanpa Cari Modal
+
+Jika sebuah barang awalnya terjual di harga $H_{J1}$ (dengan kondisi persentase $p_1$) dan ingin diubah ke target kondisi $p_2$, gunakan perbandingan langsung:
+
+$$H_{J2} = \frac{100 \pm p_2}{100 \pm p_1} \times H_{J1}$$
+
+*(Pakai tanda $+$ untuk untung dan $-$ untuk rugi. Contoh: dari rugi $15\%$ ke untung $20\%$, pengalinya $\frac{120}{85}$.)*
+
+### C. Barang Rusak, Susut, atau Sisa
+
+- **Total Modal ($H_B$)** tetap dihitung dari **seluruh barang yang dibeli** (ditambah ongkos/biaya lain).
+- **Total Penjualan ($H_J$)** hanya dihitung dari **jumlah barang yang laku terjual**.
+- Untuk mencari harga jual minimal sisa barang demi mencapai target untung tertentu:
+
+$$H_{J,\text{sisa per unit}} = \frac{\text{Target Total } H_J - H_{J,\text{tahap awal}}}{\text{Jumlah Sisa Barang}}$$
+
+### D. Transaksi Gabungan & Rata-rata Campuran
+
+Jangan pernah merata-rata persentase untung/rugi dua barang jika modalnya berbeda:
+
+$$\%U\text{ atau }\%R_{\text{total}} = \frac{\text{Total } H_J - \text{Total } H_B}{\text{Total } H_B} \times 100\%$$
+
+Untuk pencampuran dua jenis barang (misal beras jenis A dan B), hitung dulu modal rata-rata per satuan:
+
+$$H_{B,\text{campuran}} = \frac{n_1 H_1 + n_2 H_2}{n_1 + n_2}$$
+
+### E. Selisih Harga Jual dari Dua Kondisi Persentase
+
+Jika selisih harga jual $\Delta H_J$ mengubah kondisi penjualan:
+
+- **Beda tanda** (dari rugi $r\%$ ke untung $u\%$): persentase dijumlahkan → $(u + r)\% \times H_B = \Delta H_J$.
+- **Sama tanda** (untung $u_1\%$ ke $u_2\%$, atau rugi $r_1\%$ ke $r_2\%$): persentase dikurangkan → $\vert{}p_2 - p_1\vert{}\% \times H_B = \Delta H_J$.
+
+### F. Basis Terbalik: "Untung $p\%$ dari Harga Jual"
+
+Jika soal secara eksplisit menyatakan untung $p\%$ dihitung dari **harga jual ($H_J$)**:
+
+- Nominal untung: $U = \frac{p}{100} \times H_J$.
+- Harga beli: $H_B = H_J - U = \frac{100 - p}{100} \times H_J$.
+- Konversi ke persentase untung dari modal: $\%U_B = \frac{U}{H_B} \times 100\% = \frac{p}{100 - p} \times 100\%$.
+
+*(Penghubung dengan bab Diskon: saat pedagang menaikkan harga lalu memberi diskon $d\%$ agar tetap untung $u\%$ dari modal, berlaku $H_{\text{label}} = \frac{100 + u}{100 - d} \times H_B$.)*
+
+## 4. Trik Cepat Hitung & Pecahan Istimewa
+
+Mengubah persentase menjadi pecahan jauh lebih cepat untuk mencari rumus balik ($H_B$ dari $H_J$):
+
+| **Kondisi** | **Faktor HJ dari HB** | **Kebalikan: HB dari HJ** |
+| --- | --- | --- |
+| Untung $10\%$ | $\frac{11}{10}$ | $\frac{10}{11}$ |
+| Untung $20\%$ | $\frac{6}{5}$ | $\frac{5}{6}$ |
+| Untung $25\%$ | $\frac{5}{4}$ | $\frac{4}{5}$ |
+| Untung $33\frac{1}{3}\%$ | $\frac{4}{3}$ | $\frac{3}{4}$ |
+| Untung $50\%$ | $\frac{3}{2}$ | $\frac{2}{3}$ |
+| Rugi $10\%$ | $\frac{9}{10}$ | $\frac{10}{9}$ |
+| Rugi $15\%$ | $\frac{17}{20}$ | $\frac{20}{17}$ |
+| Rugi $20\%$ | $\frac{4}{5}$ | $\frac{5}{4}$ |
+| Rugi $25\%$ | $\frac{3}{4}$ | $\frac{4}{3}$ |
+
+*Satuan kuantitas yang sering diselipkan di soal TIU:* **$1\text{ lusin} = 12$**, **$1\text{ kodi} = 20$**, **$1\text{ gross} = 144$** ($12\text{ lusin}$), **$1\text{ rim} = 500$**.
+
+## 5. Jebakan Klasik Soal Untung dan Rugi
+
+1. Lupa memasukkan **biaya tambahan** (perbaikan, cat, ongkir, admin) ke dalam total modal atau pengurang penjualan bersih.
+2. Membagi nominal untung/rugi dengan **harga jual ($H_J$)** alih-alih harga beli ($H_B$).
+3. Mengira dua barang dengan **harga jual sama** (satu untung $x\%$, satu rugi $x\%$) hasilnya impas.
+4. Menggunakan rumus balik secara keliru: $H_B = H_J \times (1 - \%U)$ atau $H_B = H_J \times (1 + \%R)$.
+5. Tertukar antara apa yang ditanyakan (**harga beli** vs **harga jual**, atau **nominal** vs **persentase**).
+6. Salah mengonversi **kodi** (20) dengan **lusin** (12), atau lupa mengurangi barang yang rusak saat menghitung pendapatan penjualan.
+
+## Latihan 15 Soal TIU Untung dan Rugi
+
+*Komposisi: Soal 1–5 (Dasar), Soal 6–10 (Menengah), Soal 11–15 (Sulit/HOTS).*
+
+**1.** Budi membeli sebuah sepeda bekas seharga Rp1.200.000, lalu mengeluarkan biaya perbaikan Rp200.000 dan pengecatan Rp100.000. Jika ia menjual sepeda tersebut seharga Rp1.800.000, berapa persentase keuntungan Budi?
+
+A. $16{,}67\%$  
+B. $20\%$  
+C. $25\%$  
+D. $30\%$  
+E. $50\%$
+
+**2.** Sebuah kamera dibeli dengan harga Rp2.400.000. Karena butuh uang mendesak, kamera tersebut dijual kembali dengan kerugian $15\%$. Harga jual kamera tersebut adalah...
+
+A. Rp1.960.000  
+B. Rp2.000.000  
+C. Rp2.040.000  
+D. Rp2.060.000  
+E. Rp2.160.000
+
+**3.** Seorang pedagang menjual sebuah kulkas dengan harga Rp2.750.000 dan memperoleh keuntungan sebesar $25\%$. Harga beli kulkas tersebut adalah...
+
+A. Rp2.000.000  
+B. Rp2.062.500  
+C. Rp2.125.000  
+D. Rp2.200.000  
+E. Rp2.250.000
+
+**4.** Pak Andi menjual motor lamanya seharga Rp10.200.000 dan mengalami kerugian $15\%$. Berapa harga beli awal motor tersebut?
+
+A. Rp11.730.000  
+B. Rp12.000.000  
+C. Rp12.200.000  
+D. Rp12.500.000  
+E. Rp12.750.000
+
+**5.** Dari penjualan sebuah lemari, seorang penjual memperoleh keuntungan Rp360.000 yang merupakan $12\%$ dari harga belinya. Harga jual lemari tersebut adalah...
+
+A. Rp2.640.000  
+B. Rp3.000.000  
+C. Rp3.240.000  
+D. Rp3.300.000  
+E. Rp3.360.000
+
+**6.** Jika sebuah tas dijual seharga Rp340.000, penjual mengalami kerugian $15\%$. Agar penjual memperoleh keuntungan sebesar $20\%$, tas tersebut harus dijual dengan harga...
+
+A. Rp408.000  
+B. Rp420.000  
+C. Rp440.000  
+D. Rp459.000  
+E. Rp480.000
+
+**7.** Rina menjual dua buah jam tangan masing-masing dengan harga jual Rp600.000. Dari penjualan jam pertama ia untung $20\%$, sedangkan dari penjualan jam kedua ia rugi $20\%$. Kesimpulan dari keseluruhan penjualan kedua jam tangan tersebut adalah...
+
+A. Rugi Rp50.000 ($4\%$)  
+B. Rugi Rp48.000 ($4\%$)  
+C. Impas (tidak untung dan tidak rugi)  
+D. Untung Rp48.000 ($4\%$)  
+E. Untung Rp50.000 ($4\%$)
+
+**8.** Seorang pedagang buah membeli $50\text{ kg}$ mangga dengan harga total Rp750.000 (sudah termasuk ongkos angkut). Ternyata $5\text{ kg}$ mangga busuk dan tidak dapat dijual. Jika seluruh sisa mangga dijual seharga Rp20.000 per kg, berapa persentase keuntungan atau kerugian pedagang tersebut?
+
+A. Rugi $16{,}67\%$  
+B. Untung $16{,}67\%$  
+C. Untung $20\%$  
+D. Untung $25\%$  
+E. Untung $33{,}33\%$
+
+**9.** Sebuah meja kayu apabila dijual dengan rugi $10\%$ akan memiliki harga jual Rp150.000 lebih murah dibandingkan apabila dijual dengan untung $20\%$. Harga beli meja kayu tersebut adalah...
+
+A. Rp500.000  
+B. Rp600.000  
+C. Rp750.000  
+D. Rp1.250.000  
+E. Rp1.500.000
+
+**10.** Seorang pemilik toko alat tulis membeli $2$ lusin buku tulis seharga Rp90.000 dan $1$ kodi pulpen seharga Rp60.000. Jika buku tulis dijual Rp5.000 per buah dan pulpen dijual Rp4.500 per buah, berapa persentase keuntungan total jika seluruh barang terjual habis?
+
+A. $16\%$  
+B. $28{,}57\%$  
+C. $35\%$  
+D. $40\%$  
+E. $41{,}67\%$
+
+**11.** Seorang pedagang mencampur $30\text{ kg}$ beras jenis A seharga Rp12.000/kg dengan $20\text{ kg}$ beras jenis B seharga Rp14.500/kg. Jika pedagang ingin memperoleh keuntungan sebesar $20\%$ dari total modalnya, berapa harga jual per kilogram beras campuran tersebut?
+
+A. Rp13.000  
+B. Rp15.000  
+C. Rp15.300  
+D. Rp15.600  
+E. Rp15.900
+
+**12.** Bu Sinta membeli $40\text{ kg}$ telur dengan modal Rp1.000.000. Sebanyak $25\text{ kg}$ pertama dijual dengan harga Rp27.000 per kg. Jika Bu Sinta menargetkan keuntungan total sebesar $20\%$ dari seluruh modalnya dan seluruh telur habis terjual, berapa harga jual per kilogram untuk sisa telur tersebut?
+
+A. Rp31.000  
+B. Rp32.500  
+C. Rp33.000  
+D. Rp34.000  
+E. Rp35.000
+
+**13.** Sebuah toko buku menjual sebuah ensiklopedia seharga Rp250.000. Jika toko tersebut mencatat bahwa keuntungan yang diperoleh adalah **$20\%$ dari harga jual**, berapa harga beli buku tersebut dan berapa persentase keuntungannya jika dihitung dari harga beli?
+
+A. Rp187.500 dan $25\%$  
+B. Rp200.000 dan $20\%$  
+C. Rp200.000 dan $25\%$  
+D. Rp208.333 dan $20\%$  
+E. Rp208.333 dan $25\%$
+
+**14.** Jumlah harga beli sebuah sepatu dan sebuah jaket adalah Rp900.000. Penjual menjual sepatu dengan keuntungan $20\%$ dan jaket dengan kerugian $10\%$. Jika total keuntungan bersih dari penjualan kedua barang tersebut adalah Rp60.000, berapa harga beli **jaket** tersebut?
+
+A. Rp350.000  
+B. Rp400.000  
+C. Rp450.000  
+D. Rp500.000  
+E. Rp550.000
+
+**15.** Seorang pemilik toko elektronik membeli sebuah mesin kopi dengan harga modal Rp2.000.000. Ia memasang harga label dengan menaikkan harga modal sebesar $50\%$. Saat masa promo, ia memberikan diskon $20\%$ dari harga label kepada pembeli. Selain itu, setiap unit yang terjual dikenai biaya admin *marketplace* sebesar $5\%$ **dari harga setelah diskon** (ditanggung penjual). Berapa persentase keuntungan bersih pemilik toko terhadap harga modalnya?
+
+A. $14\%$  
+B. $15\%$  
+C. $18\%$  
+D. $20\%$  
+E. $25\%$
+
+## Kunci Jawaban & Pembahasan
+
+<details>
+<summary>Lihat Rekap Kunci Jawaban & Pembahasan Lengkap</summary>
+
+**Rekap Kunci Jawaban:**
+
+1. B | 2. C | 3. D | 4. B | 5. E | 6. E | 7. A | 8. C | 9. A | 10. D | 11. D | 12. E | 13. C | 14. B | 15. A
+
+**1. Jawaban: B ($20\%$)**
+
+- Total modal: $H_B = 1.200.000 + 200.000 + 100.000 = 1.500.000$.
+- Nominal untung: $U = 1.800.000 - 1.500.000 = 300.000$.
+- $$\%U = \frac{300.000}{1.500.000} \times 100\% = \frac{1}{5} \times 100\% = 20\%$$
+- *(Opsi A adalah jebakan membagi dengan $H_J$; opsi E adalah jebakan melupakan biaya perbaikan dan pengecatan.)*
+
+**2. Jawaban: C (Rp2.040.000)**
+
+- Rugi $15\%$: $10\% \times 2.400.000 = 240.000$, dan $5\% \times 2.400.000 = 120.000$, sehingga $R = 360.000$.
+- Harga jual: $H_J = 2.400.000 - 360.000 = \text{Rp2.040.000}$.
+
+**3. Jawaban: D (Rp2.200.000)**
+
+- Untung $25\%$ berarti $H_J = 125\% \times H_B = \frac{5}{4} H_B$.
+- $$H_B = \frac{4}{5} \times 2.750.000 = 4 \times 550.000 = \text{Rp2.200.000}$$
+- *(Opsi B adalah jebakan menghitung $2.750.000 \times 0{,}75$.)*
+
+**4. Jawaban: B (Rp12.000.000)**
+
+- Rugi $15\%$ berarti $H_J = 85\% \times H_B = \frac{17}{20} H_B$.
+- $$H_B = \frac{20}{17} \times 10.200.000 = 20 \times 600.000 = \text{Rp12.000.000}$$
+- *(Opsi A adalah jebakan menghitung $10.200.000 \times 1{,}15$.)*
+
+**5. Jawaban: E (Rp3.360.000)**
+
+- Cari harga beli dulu:
+
+$$H_B = \frac{100}{12} \times 360.000 = 100 \times 30.000 = 3.000.000$$
+
+- Harga jual: $H_J = 3.000.000 + 360.000 = \text{Rp3.360.000}$.
+- *(Opsi B adalah jebakan berhenti di harga beli.)*
+
+**6. Jawaban: E (Rp480.000)**
+
+- Gunakan rumus perbandingan target tanpa perlu mencari modal:
+
+$$H_{J2} = \frac{100 + 20}{100 - 15} \times 340.000 = \frac{120}{85} \times 340.000 = 120 \times 4.000 = \text{Rp480.000}$$
+
+- *(Opsi A adalah jebakan $1{,}2 \times 340.000$; opsi D adalah jebakan $1{,}35 \times 340.000$.)*
+
+**7. Jawaban: A (Rugi Rp50.000 / $4\%$)**
+
+- Karena harga jual sama, untung $20\%$ dan rugi $20\%$ pasti rugi $\left(\frac{20}{10}\right)^2\% = 4\%$.
+- Hitung modal masing-masing untuk mendapatkan nominalnya:
+  - Jam 1: $H_{B1} = \frac{100}{120} \times 600.000 = 500.000$.
+  - Jam 2: $H_{B2} = \frac{100}{80} \times 600.000 = 750.000$.
+  - Total $H_B = 1.250.000$, total $H_J = 1.200.000$.
+- Selisih: $1.200.000 - 1.250.000 = -\text{Rp50.000}$ (rugi **Rp50.000** atau $4\%$ dari total modal Rp1.250.000).
+- *(Opsi B adalah jebakan menghitung $4\%$ dari total harga jual Rp1.200.000; opsi C adalah jebakan mengira impas.)*
+
+**8. Jawaban: C (Untung $20\%$)**
+
+- Mangga layak jual: $50 - 5 = 45\text{ kg}$.
+- Total penjualan: $H_J = 45 \times 20.000 = 900.000$.
+- Untung: $U = 900.000 - 750.000 = 150.000$.
+- $$\%U = \frac{150.000}{750.000} \times 100\% = 20\%$$
+- *(Opsi E adalah jebakan lupa mengurangi $5\text{ kg}$ mangga busuk; opsi B adalah jebakan membagi dengan $H_J$.)*
+
+**9. Jawaban: A (Rp500.000)**
+
+- Posisi rugi $10\%$ adalah $90\%$, sedangkan untung $20\%$ adalah $120\%$.
+- Selisih persentase: $120\% - 90\% = 30\%$.
+- $30\% \times H_B = 150.000 \Rightarrow H_B = \frac{100}{30} \times 150.000 = \text{Rp500.000}$.
+- *(Opsi E adalah jebakan mengurangkan $20\% - 10\% = 10\%$.)*
+
+**10. Jawaban: D ($40\%$)**
+
+- Konversi satuan: $2\text{ lusin} = 24$ buku, $1\text{ kodi} = 20$ pulpen.
+- Total modal: $H_B = 90.000 + 60.000 = 150.000$.
+- Total penjualan: $H_J = (24 \times 5.000) + (20 \times 4.500) = 120.000 + 90.000 = 210.000$.
+- Untung total: $U = 210.000 - 150.000 = 60.000$.
+- $$\%U = \frac{60.000}{150.000} \times 100\% = 40\%$$
+- *(Opsi A adalah jebakan menganggap $1\text{ kodi} = 12$; opsi E adalah jebakan merata-rata persentase buku dan pulpen.)*
+
+**11. Jawaban: D (Rp15.600)**
+
+- Total modal: $(30 \times 12.000) + (20 \times 14.500) = 360.000 + 290.000 = 650.000$.
+- Total berat: $30 + 20 = 50\text{ kg}$, sehingga modal per kg $= \frac{650.000}{50} = 13.000$.
+- Harga jual per kg (untung $20\%$): $1{,}2 \times 13.000 = \text{Rp15.600}$.
+- *(Opsi A adalah modal campuran tanpa untung; opsi E adalah jebakan rata-rata biasa $\frac{12.000 + 14.500}{2} \times 1{,}2$.)*
+
+**12. Jawaban: E (Rp35.000)**
+
+- Target total penjualan (untung $20\%$): $1{,}2 \times 1.000.000 = 1.200.000$.
+- Pendapatan $25\text{ kg}$ pertama: $25 \times 27.000 = 675.000$.
+- Sisa target pendapatan: $1.200.000 - 675.000 = 525.000$.
+- Sisa berat telur: $40 - 25 = 15\text{ kg}$.
+- Harga jual sisa per kg: $\frac{525.000}{15} = \text{Rp35.000}$.
+
+**13. Jawaban: C (Rp200.000 dan $25\%$)**
+
+- Karena untung $20\%$ dihitung **dari harga jual**:
+  - $U = 20\% \times 250.000 = 50.000$.
+  - $H_B = 250.000 - 50.000 = \text{Rp200.000}$.
+- Persentase untung terhadap harga beli:
+
+$$\%U_B = \frac{50.000}{200.000} \times 100\% = 25\%$$
+
+- *(Opsi D adalah jebakan memakai rumus balik biasa $\frac{100}{120} \times 250.000$.)*
+
+**14. Jawaban: B (Rp400.000)**
+
+- Misalkan harga beli sepatu $= S$ dan jaket $= J$:
+  - $S + J = 900.000 \Rightarrow S = 900.000 - J$
+  - $0{,}2S - 0{,}1J = 60.000 \Rightarrow 2S - J = 600.000$
+- Substitusikan $S$:
+
+$$2(900.000 - J) - J = 600.000 \Rightarrow 1.800.000 - 3J = 600.000 \Rightarrow 3J = 1.200.000 \Rightarrow J = \text{Rp400.000}$$
+
+- Cek balik: $S = 500.000$; untung sepatu $+100.000$, rugi jaket $-40.000$, bersih $+60.000$. *(Opsi D adalah jebakan menjawab harga beli sepatu.)*
+
+**15. Jawaban: A ($14\%$)**
+
+- Harga label: $1{,}5 \times 2.000.000 = 3.000.000$.
+- Harga setelah diskon $20\%$: $0{,}8 \times 3.000.000 = 2.400.000$.
+- Biaya admin $5\%$ dari harga setelah diskon: $0{,}05 \times 2.400.000 = 120.000$.
+- Uang bersih diterima: $2.400.000 - 120.000 = 2.280.000$.
+- Untung bersih: $2.280.000 - 2.000.000 = 280.000$.
+- $$\%U_{\text{bersih}} = \frac{280.000}{2.000.000} \times 100\% = 14\%$$
+- *(Opsi B adalah jebakan menghitung admin dari modal; opsi D melupakan biaya admin; opsi E adalah jebakan $50\% - 20\% - 5\%$.)*
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

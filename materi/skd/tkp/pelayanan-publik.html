@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelayanan Publik — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Pelayanan Publik</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · Pelayanan Publik
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          BerAKHLAK
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Pelayanan Publik
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Landasan hukum, 12 asas pelayanan publik, core values Berorientasi Pelayanan, alur pengaduan, maladministrasi, serta latihan 15 soal TKP beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Menurut **Pasal 1 ayat (1) UU No. 25 Tahun 2009**, **pelayanan publik** adalah kegiatan atau rangkaian kegiatan dalam rangka pemenuhan kebutuhan pelayanan sesuai peraturan perundang-undangan bagi setiap warga negara dan penduduk atas barang, jasa, dan/atau pelayanan administratif yang disediakan oleh penyelenggara pelayanan publik.
+
+| **Landasan Hukum** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **UU No. 25 Tahun 2009** tentang Pelayanan Publik | Definisi, 12 asas (Pasal 4), ruang lingkup (Pasal 5), 14 komponen standar pelayanan (Pasal 21), maklumat pelayanan (Pasal 22), kelompok rentan (Pasal 29), perilaku pelaksana (Pasal 34), dan pengelolaan pengaduan (Pasal 36–37). |
+| **UU No. 20 Tahun 2023** tentang ASN | Menegaskan 3 fungsi ASN (Pasal 10): pelaksana kebijakan publik, **pelayan publik**, dan perekat pemersatu bangsa. Pasal 3 mengunci nilai dasar **BerAKHLAK** (berorientasi pelayanan, akuntabel, kompeten, harmonis, loyal, adaptif, kolaboratif). |
+| **SE MenPANRB No. 20 Tahun 2021** | Peluncuran awal panduan perilaku *core values* ASN **BerAKHLAK**, khususnya **Berorientasi Pelayanan** sebagai ruh TKP Pelayanan Publik. |
+| **UU No. 37 Tahun 2008** tentang Ombudsman RI | Pengawasan eksternal pelayanan publik dan definisi **maladministrasi** sebagai perilaku yang wajib dihindari aparatur. |
+
+## 2. Ruang Lingkup dan 12 Asas Pelayanan Publik
+
+### A. Tiga Ruang Lingkup (Pasal 5 UU No. 25 Tahun 2009)
+
+1. **Pelayanan Barang Publik:** pengadaan/penyaluran barang oleh instansi atau dana negara (contoh: jaringan listrik negara, air bersih PDAM, penyaluran benih/pupuk bersubsidi).
+2. **Pelayanan Jasa Publik:** penyediaan jasa bagi masyarakat (contoh: layanan kesehatan puskesmas/RSUD, pendidikan negeri, transportasi publik).
+3. **Pelayanan Administratif:** tindakan administratif yang menghasilkan dokumen resmi (contoh: penerbitan KTP-el, KK, paspor, SIM, izin usaha, legalisasi surat).
+
+### B. 12 Asas Pelayanan Publik (Pasal 4 UU No. 25 Tahun 2009)
+
+| **No** | **Asas** | **Makna & Implementasi dalam Skenario TKP** |
+| --- | --- | --- |
+| 1 | **Kepentingan Umum** | Tidak mendahulukan kepentingan pribadi, golongan, atau keluarga pejabat. |
+| 2 | **Kepastian Hukum** | Setiap layanan, syarat, dan penolakan harus berdasar aturan/SOP resmi. |
+| 3 | **Kesamaan Hak** | Tidak membeda-bedakan warga berdasarkan status sosial, suku, agama, atau kedekatan. |
+| 4 | **Keseimbangan Hak dan Kewajiban** | Warga berhak dilayani baik, tetapi wajib mematuhi syarat; petugas wajib melayani dengan tetap menghormati aturan kerja. |
+| 5 | **Keprofesionalan** | Petugas menguasai bidang tugas, tidak asal jawab, akurat, dan tenang saat menghadapi tekanan. |
+| 6 | **Partisipatif** | Membuka ruang masukan, kritik, dan pelibatan masyarakat untuk perbaikan layanan. |
+| 7 | **Persamaan Perlakuan / Tidak Diskriminatif** | Semua pemohon diperlakukan adil tanpa pilih kasih. |
+| 8 | **Keterbukaan** | Informasi syarat, biaya, waktu penyelesaian, dan kendala sistem mudah diakses dan jujur. |
+| 9 | **Akuntabilitas** | Seluruh proses, keputusan, dan hasil layanan dapat dipertanggungjawabkan. |
+| 10 | **Fasilitas & Perlakuan Khusus Kelompok Rentan** | Memberikan kemudahan/jalur prioritas bagi lansia, disabilitas, ibu hamil, ibu menyusui, dan anak-anak. |
+| 11 | **Ketepatan Waktu** | Menyelesaikan layanan sesuai SLA/standar waktu yang dijanjikan. |
+| 12 | **Kecepatan, Kemudahan, dan Keterjangkauan** | Alur tidak berbelit, biaya sesuai ketentuan/gratis, dan mudah dijangkau masyarakat. |
+
+## 3. Core Values "Berorientasi Pelayanan" & Standar Pelayanan
+
+### A. Tiga Panduan Perilaku Berorientasi Pelayanan
+
+1. **Memahami dan memenuhi kebutuhan masyarakat** — mendengarkan kebutuhan nyata pemohon, ramah terhadap kelompok rentan dan warga awam/gaptek.
+2. **Ramah, cekatan, solutif, dan dapat diandalkan** — tidak melempar masalah ke unit lain (*silo mentality*), menenangkan warga emosi, dan memberi solusi sah meski ada kendala teknis.
+3. **Melakukan perbaikan tiada henti** — mengevaluasi komplain, menyederhanakan alur berbelit, dan mengusulkan inovasi berbasis efisiensi kepada pimpinan.
+
+> **Kata kunci opsi skor tinggi:** mendengarkan dengan tenang, empati, transparan, berkoordinasi, memandu, memberi solusi sesuai prosedur/SOP, mengevaluasi, mengusulkan perbaikan sistem, mendahulukan kelompok rentan sesuai aturan.
+>
+> **Kata kunci opsi skor rendah:** mengabaikan, defensif, menyalahkan warga, menutup akses, melempar tanggung jawab ("bukan tugas saya"), melanggar SOP atas dasar kasihan/takut atasan, meminta/menerima imbalan.
+
+### B. 14 Komponen Standar Pelayanan (Pasal 21 UU No. 25 Tahun 2009)
+
+Secara praktis dalam manajemen pelayanan, 14 komponen ini terbagi menjadi 6 komponen yang bersinggungan langsung dengan publik (*service delivery*) dan 8 komponen pendukung internal (*manufacturing*):
+
+| **Kelompok Service Delivery (6)** | **Kelompok Manufacturing (8)** |
+| --- | --- |
+| 1. Persyaratan | 7. Dasar hukum |
+| 2. Sistem, mekanisme, dan prosedur | 8. Sarana, prasarana, dan/atau fasilitas |
+| 3. Jangka waktu penyelesaian | 9. Kompetensi pelaksana |
+| 4. Biaya/tarif | 10. Pengawasan internal |
+| 5. Produk pelayanan | 11. Jumlah pelaksana |
+| 6. Penanganan pengaduan, saran, dan masukan | 12. Jaminan pelayanan |
+|  | 13. Jaminan keamanan & keselamatan pelayanan |
+|  | 14. Evaluasi kinerja pelaksana |
+
+## 4. Perilaku Pelaksana, Pengaduan, dan Maladministrasi
+
+### A. Inti Perilaku Pelaksana (Pasal 34 UU No. 25 Tahun 2009)
+
+Pelaksana wajib bersikap: adil dan tidak diskriminatif, cermat, santun dan ramah, tegas/andal/tidak berbelit, profesional, tidak mempersulit, patuh perintah atasan yang **sah dan wajar**, menjunjung akuntabilitas & integritas, menjaga kerahasiaan jabatan/data, terbuka terkait syarat/biaya/waktu, tidak menyalahgunakan sarana, tidak menyesatkan informasi, serta tidak menyimpang dari prosedur.
+
+### B. Alur Penanganan Pengaduan Masyarakat (Termasuk Keluhan Viral)
+
+Saat menghadapi komplain langsung maupun media sosial, urutan respons ideal (Skor 5) adalah:
+
+1. **Tenang & dengarkan** tanpa defensif atau memotong pembicaraan.
+2. **Empati / minta maaf** secara proporsional atas ketidaknyamanan atau kelalaian instansi (bukan membuka data pribadi pemohon ke publik!).
+3. **Klarifikasi & verifikasi fakta** secara objektif.
+4. **Berikan solusi konkret** yang sah dan berjangka waktu jelas.
+5. **Tindak lanjut & evaluasi sistem** agar keluhan serupa tidak terulang.
+
+### C. Jenis-Jenis Maladministrasi (Wajib Dikenali)
+
+- **Penundaan berlarut:** memperlama proses melewati batas waktu standar tanpa alasan sah.
+- **Tidak memberikan pelayanan:** menolak melayani tanpa dasar hukum.
+- **Penyimpangan prosedur:** meloloskan/memproses berkas tidak sesuai syarat (termasuk "kasihan melanggar SOP").
+- **Permintaan imbalan / gratifikasi:** menerima uang/bingkisan untuk mempercepat atau membalas layanan.
+- **Penyalahgunaan wewenang:** menggunakan jabatan/akses data untuk kepentingan pribadi atau pihak tertentu.
+- **Berpihak & diskriminasi:** membedakan layanan karena hubungan keluarga, kedekatan pejabat, atau latar belakang pemohon.
+- **Tidak kompeten:** memberi informasi salah/menyesatkan karena tidak menguasai aturan.
+
+## 5. Peta Skor 1–5 dan 6 Jebakan Klasik TKP
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Aktif + Solutif + Patuh SOP + Berorientasi Sistem:** Menyelesaikan masalah pemohon secara ramah dan akurat, tetap taat aturan, berkoordinasi bila perlu, dan melakukan tindakan preventif/evaluasi jangka panjang. |
+| **4** | **Aktif & Baik, tetapi Kurang Tuntas:** Ramah dan membantu, namun belum menyentuh aspek koordinasi, edukasi, kejelasan waktu, atau perbaikan sistem (sering berhenti di bantuan jangka pendek/pribadi). |
+| **3** | **Moderat / Pasif Positif:** Tidak melanggar aturan atau tidak kasar, tetapi minim inisiatif, cenderung menunggu arahan, atau mendelegasikan tugas sederhana. |
+| **2** | **Kaku / Kurang Empatik / Defensif:** Berpegang kaku pada teks aturan tanpa solusi, menyalahkan keadaan, atau bersikap agak tidak sopan. |
+| **1** | **Pasif Negatif / Melanggar Etika & Hukum:** Lepas tangan, kasar/emosional, diskriminatif, membocorkan data, menerima gratifikasi, atau sengaja melanggar SOP. |
+
+### 6 Jebakan Klasik yang Paling Sering Menurunkan Skor
+
+1. **Jebakan "Terlalu Baik" hingga Melanggar SOP:** Meloloskan dokumen kurang lengkap karena iba atau jauh — skornya **bukan 5, bahkan bisa 1** (penyimpangan prosedur).
+2. **Jebakan "Bukan Tupoksi" (*Silo Mentality*):** Mengatakan "itu loket sebelah" lalu selesai. Jawaban ideal memandu secara jelas bahkan membantu cek awal agar warga tidak bolak-balik.
+3. **Jebakan Uang Terima Kasih / Gratifikasi Terselubung:** Menolak amplop tetapi menerima makanan untuk tim atau memberi "jalur WA pribadi" tetap menurunkan integritas pelayanan.
+4. **Jebakan Prioritas Tanpa Dasar vs Kelompok Rentan:** Mendahulukan keluarga pejabat = **diskriminasi (skor 1–2)**. Mendahulukan lansia/ibu hamil/disabilitas disertai penjelasan sopan ke antrean = **asas fasilitas khusus (skor 5)**.
+5. **Jebakan Membuka Data Saat Klarifikasi Viral:** Membalas komplain media sosial dengan mengunggah tangkapan layar data pemohon untuk "membela diri" = pelanggaran privasi dan tidak etis.
+6. **Jebakan "Melempar ke Atasan" untuk Hal Teknis Kecil:** Menyerahkan warga marah atau persoalan sederhana langsung ke atasan tanpa upaya penanganan awal yang berada dalam wewenang sendiri.
+
+## 6. Latihan 15 Soal TKP Pelayanan Publik
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Anda bertugas di loket administrasi kependudukan saat antrean sangat panjang dan beberapa warga sudah menunggu lebih dari dua jam. Seorang ibu hamil tua tampak kelelahan dan hampir pingsan di barisan belakang. Sementara itu, seorang warga laki-laki di antrean depan langsung memprotes keras apabila ada orang yang didahulukan. Sikap Anda yang paling tepat adalah ...
+
+- A. Meminta ibu hamil tetap menunggu sesuai nomor urut sambil menyarankan duduk di kursi tunggu agar tidak memicu keributan di antrean.
+- B. Mengabaikan protes warga di depan dan langsung memanggil ibu hamil tanpa memberikan penjelasan apa pun agar pelayanan cepat selesai.
+- C. Memberikan tempat duduk prioritas kepada ibu hamil, menjelaskan secara sopan dan tenang kepada antrean di depan mengenai kebijakan layanan khusus kelompok rentan sesuai aturan, lalu memprioritaskan pelayanan ibu tersebut.
+- D. Mengarahkan ibu hamil ke jalur prioritas dan meminta petugas keamanan untuk menenangkan warga yang memprotes.
+- E. Menawarkan air minum kepada ibu hamil tersebut, lalu meminta izin secara pribadi hanya kepada warga tepat di depannya untuk bertukar posisi antrean.
+
+**2.** Seorang pemohon datang dengan nada tinggi dan memukul meja karena berkas yang diajukannya dinyatakan kurang satu dokumen wajib. Ia merasa tidak melihat informasi persyaratan tersebut pada selebaran lama yang ternyata memang masih menempel di papan ruang tunggu. Tindakan Anda adalah ...
+
+- A. Mendengarkan keluhannya dengan tenang tanpa terpancing emosi, meminta maaf atas informasi lama yang belum diperbarui, menjelaskan kekurangan dokumen dengan jelas, menawarkan solusi jadwal lanjutan atau pengajuan sesuai prosedur, serta segera mencabut selebaran lama tersebut.
+- B. Tetap tenang mendengarkan keluhannya, memohon maaf karena masih ada informasi lama yang belum diturunkan, lalu menjelaskan ulang daftar persyaratan terbaru agar dapat segera dilengkapi.
+- C. Menegur pemohon dengan sopan agar tidak memukul meja demi kenyamanan pengunjung lain, lalu menyarankan untuk selalu membaca informasi resmi di situs web instansi.
+- D. Segera memanggil atasan langsung untuk menghadapi pemohon yang marah karena khawatir situasi tidak terkendali.
+- E. Menjelaskan dengan nada tegas bahwa seluruh perubahan syarat sudah diumumkan secara daring dan kelalaian tidak membaca informasi merupakan tanggung jawab pemohon sendiri.
+
+**3.** Seorang pengusaha yang mengurus perizinan merasa sangat terbantu karena Anda menjelaskan prosedur dengan jernih. Setelah dokumennya selesai tepat waktu karena seluruh syarat lengkap, ia menyelipkan amplop berisi uang ke dalam map di meja Anda sambil berbisik bahwa itu sekadar "uang terima kasih" agar permohonannya bulan depan juga dibantu lebih cepat. Sikap Anda adalah ...
+
+- A. Menolak uang tersebut tetapi memberikan nomor ponsel pribadi agar bulan depan berkasnya bisa dibantu dicek lebih dulu secara informal.
+- B. Menerima amplop tersebut karena Anda tidak pernah meminta dan seluruh pekerjaan memang sudah diselesaikan sesuai aturan tanpa merugikan pihak lain.
+- C. Menolak amplop secara halus sambil bercanda agar ucapan terima kasih cukup berupa bingkisan makanan untuk rekan satu tim loket.
+- D. Menolak amplop secara tegas dan menyampaikan bahwa seluruh pelayanan di instansi tidak memungut biaya serta pegawai dilarang menerima imbalan.
+- E. Menolak amplop secara santun dan tegas, menjelaskan bahwa pelayanan prima adalah kewajiban ASN tanpa imbalan, serta menegaskan bahwa pengajuan berikutnya akan tetap dilayani cepat dan profesional sesuai urutan dan prosedur yang berlaku.
+
+**4.** Pada pukul 10.00 WIB di tengah jam sibuk, aplikasi layanan daring instansi mengalami gangguan (*server down*) sehingga puluhan warga tidak dapat mengambil antrean maupun mencetak dokumen. Beberapa pemohon mulai mengeluhkan kondisi ini di media sosial. Langkah terbaik yang Anda ambil adalah ...
+
+- A. Menempelkan pengumuman "Sistem Sedang Gangguan" di kaca loket lalu menunggu arahan dari tim IT hingga aplikasi kembali normal.
+- B. Segera berkoordinasi dengan tim IT untuk mendapatkan estimasi pemulihan, mengumumkan kondisi beserta perkiraan waktu secara transparan kepada warga, dan mengaktifkan pencatatan manual atau alur sementara agar pemohon tetap terlayani sesuai aturan.
+- C. Menyampaikan permohonan maaf secara terbuka kepada seluruh warga yang menunggu dan mencatat nomor kontak mereka untuk dihubungi begitu sistem kembali pulih.
+- D. Menyarankan warga untuk pulang terlebih dahulu dan kembali lagi keesokan hari tanpa kepastian jam pemulihan agar ruang tunggu tidak penuh sesak.
+- E. Menghentikan pelayanan loket sambil memberitahukan bahwa gangguan bersumber dari server pusat sehingga berada di luar tanggung jawab petugas loket.
+
+**5.** Pukul 11.58 WIB, tepat dua menit sebelum jam istirahat siang, seorang warga dari kecamatan terpencil yang menempuh perjalanan dua jam baru tiba di loket. Ia hanya membutuhkan legalisasi dokumen sederhana yang memakan waktu sekitar lima menit, sedangkan jam istirahat dijadwalkan pukul 12.00–13.00 WIB. Apa yang Anda lakukan?
+
+- A. Memberitahukan bahwa loket akan segera beristirahat dan memintanya duduk menunggu selama satu jam hingga pukul 13.00 WIB.
+- B. Menutup loket tepat pukul 12.00 WIB sambil menunjuk papan jadwal layanan agar seluruh warga mematuhi ketentuan waktu.
+- C. Menerima berkas tersebut dan meletakkannya di meja tanpa memastikan kapan selesai diproses, lalu segera meninggalkan loket untuk istirahat.
+- D. Tetap melayani legalisasi dokumen tersebut dengan ramah hingga selesai karena prosesnya singkat dan warga datang dari jauh, kemudian baru menggunakan waktu istirahat setelahnya.
+- E. Meminta rekan kerja yang kebetulan belum istirahat untuk menggantikan melayani warga tersebut agar hak waktu istirahat Anda tetap tepat waktu.
+
+**6.** Seorang pria datang tanpa membawa surat kuasa atau identitas pemohon dan mengaku sebagai adik salah satu pejabat di instansi Anda. Ia meminta salinan daftar data pribadi warga penerima bantuan sosial hari itu juga dengan alasan "hanya untuk pengecekan cepat oleh keluarga pejabat". Respons Anda adalah ...
+
+- A. Menolak permintaan tersebut dengan sopan dan tegas, menjelaskan ketentuan perlindungan data pribadi serta prosedur resmi permohonan informasi, lalu mengarahkannya memenuhi persyaratan administrasi terlebih dahulu.
+- B. Menyampaikan bahwa data belum dapat diberikan tanpa prosedur resmi dan memintanya menunggu agar Anda dapat mengonfirmasi terlebih dahulu kepada atasan.
+- C. Mengarahkan pria tersebut langsung menuju ruangan pejabat yang disebutkannya agar dapat meminta izin secara pribadi tanpa melibatkan loket Anda.
+- D. Memberikan sebagian data yang dianggap tidak sensitif tanpa mencantumkan nama lengkap agar hubungan baik terjaga dan aturan tidak dilanggar sepenuhnya.
+- E. Segera menyerahkan salinan data yang diminta karena khawatir penolakan terhadap kerabat pejabat dapat menyulitkan posisi Anda di kantor.
+
+**7.** Sebuah unggahan warga di media sosial mendadak ramai karena mengeluhkan lambannya penerbitan surat rekomendasi di unit kerja Anda. Komentar publik mulai menyudutkan instansi, padahal sebagian penyebab keterlambatan adalah pemohon sendiri belum mengunggah dokumen revisi yang diminta sistem. Tindakan paling profesional adalah ...
+
+- A. Membalas komentar di media sosial tersebut dengan melampirkan tangkapan layar riwayat pengajuan pemohon agar masyarakat tahu kesalahannya sendiri.
+- B. Mengabaikan unggahan tersebut karena bukan pengaduan resmi yang masuk melalui kotak saran atau kanal pengaduan instansi.
+- C. Melaporkan unggahan itu kepada pimpinan agar akun warga dapat ditegur karena dianggap mencemarkan nama baik instansi.
+- D. Berkoordinasi dengan humas atau pengelola pengaduan untuk memberikan tanggapan resmi yang santun tanpa membuka data pribadi, menghubungi pemohon untuk membantu penyelesaian revisi, serta mengevaluasi notifikasi sistem agar kasus serupa tidak terulang.
+- E. Segera menghubungi pemohon secara pribadi guna membantu proses revisi dokumen agar surat cepat selesai dan pemohon bersedia menghapus unggahannya.
+
+**8.** Instansi Anda baru mewajibkan pendaftaran layanan secara daring melalui aplikasi ponsel guna memangkas antrean fisik. Seorang kakek berusia 70 tahun datang dengan ponsel non-pintar dan tampak kebingungan karena ia tinggal seorang diri tanpa kerabat yang bisa membantu mendaftar dari rumah. Sikap Anda adalah ...
+
+- A. Memberikan selebaran panduan pendaftaran daring dan menyarankan beliau meminta bantuan tetangga atau penyedia jasa pengetikan terdekat.
+- B. Menolak melayani secara langsung karena kebijakan resmi mewajibkan seluruh pendaftaran dilakukan melalui aplikasi demi menjaga kedisiplinan.
+- C. Membantu kakek tersebut melakukan pendaftaran melalui fasilitas loket bantuan khusus di kantor dengan sabar, serta mengusulkan kepada atasan agar tetap disediakan sudut pendampingan ramah lansia selama masa transisi.
+- D. Meminjamkan ponsel pribadi Anda untuk langsung mendaftarkan data beliau sampai selesai agar urusannya tuntas hari itu.
+- E. Mengarahkan beliau kepada petugas keamanan atau staf magang untuk dibantu mendaftar melalui aplikasi apabila sedang tidak sibuk.
+
+**9.** Anda bertugas di loket pengaduan masyarakat. Seorang warga yang tampak terburu-buru menyerahkan berkas permohonan izin usaha di meja Anda. Setelah dilihat sekilas, berkas tersebut seharusnya diajukan di loket perizinan yang berada di lantai dua gedung sebelah. Tindakan Anda yang paling tepat adalah ...
+
+- A. Memberitahukan dengan singkat bahwa ia salah loket dan harus menuju gedung sebelah karena loket Anda hanya menerima pengaduan.
+- B. Menyampaikan bahwa perizinan bukan tugas Anda dan memintanya bertanya sendiri kepada petugas keamanan di lobi depan.
+- C. Menerima berkasnya terlebih dahulu lalu menaruhnya di tumpukan meja agar nanti sore diantar oleh petugas kurir internal saat sempat.
+- D. Menjelaskan dengan ramah bahwa permohonan izin diproses di gedung sebelah, lalu memberitahukan arah menuju lantai dua dengan jelas.
+- E. Memeriksa sekilas kelengkapan dasar berkas agar warga tidak bolak-balik, memberikan petunjuk arah yang jelas ke loket perizinan di lantai dua gedung sebelah, serta menginformasikan kontak atau nomor loket tujuan bila diperlukan.
+
+**10.** Seorang warga datang dari luar pulau untuk mengurus dokumen resmi yang wajib dilampirkan saat melamar pekerjaan besok pagi. Setelah diperiksa, satu dokumen pendukung wajib asli tertinggal dan ia hanya membawa fotonya di ponsel, padahal aturan mewajibkan verifikasi fisik dokumen asli. Sikap Anda yang paling tepat adalah ...
+
+- A. Tetap menerima berkas dan menerbitkan dokumen resmi tersebut karena iba ia telah menempuh perjalanan jauh dan terancam gagal melamar kerja.
+- B. Menjelaskan ketentuan verifikasi fisik secara empatik, memeriksa opsi penyelesaian yang sah sesuai SOP (seperti tanda terima berkas bersyarat atau mekanisme susulan resmi jika tersedia), serta memandu kanal layanan resmi yang dapat ditempuh.
+- C. Menyampaikan dengan sopan bahwa dokumen asli wajib ditunjukkan sesuai prosedur sehingga belum dapat diproses, sambil menyarankan keluarganya mengirimkan dokumen asli lewat kurir kilat.
+- D. Meminta warga tersebut langsung menghadap kepala dinas guna memperoleh pengecualian khusus tanpa meninjau apakah ada prosedur alternatif.
+- E. Menolak berkas secara tegas dan memintanya kembali lain waktu setelah seluruh dokumen asli lengkap tanpa menjelaskan alternatif apa pun.
+
+**11.** Sebuah kementerian menerbitkan aturan baru yang menambah satu syarat administrasi layanan publik dan berlaku mulai hari itu juga. Banyak warga yang datang berbekal daftar persyaratan lama merasa terkejut dan kebingungan. Tindakan Anda adalah ...
+
+- A. Tetap menggunakan aturan lama sepanjang hari itu tanpa izin pimpinan supaya warga tidak kecewa dan antrean tetap berjalan lancar.
+- B. Tetap meminta syarat baru tanpa menguraikan dasar aturannya dan meminta seluruh warga pulang mengulang proses keesokan hari.
+- C. Memasang pemberitahuan perubahan syarat secara jelas di loket dan kanal informasi resmi, menjelaskan dasar aturan baru dengan ramah, serta berkoordinasi dengan atasan mengenai solusi masa transisi atau penjadwalan ulang yang tidak merugikan warga.
+- D. Menjelaskan peraturan baru secara sopan kepada setiap warga satu per satu sambil memandu mereka melengkapi syarat tambahan tersebut.
+- E. Menghentikan sementara penerimaan seluruh berkas hingga pimpinan selesai menggelar rapat teknis mengenai aturan terbaru.
+
+**12.** Di ruang pelayanan terpadu, Anda melihat rekan kerja di loket sebelah menjawab pertanyaan seorang warga dengan nada ketus, memotong pembicaraan, dan membuat warga tersebut tampak kebingungan serta terintimidasi. Sementara itu, antrean di loket Anda sedang lengang. Langkah terbaik Anda adalah ...
+
+- A. Segera menegur rekan kerja tersebut dengan suara cukup keras di depan warga agar ia langsung memperbaiki sikapnya.
+- B. Pura-pura tidak melihat dan tetap diam di loket sendiri karena pelayanan di meja lain adalah tanggung jawab masing-masing petugas.
+- C. Langsung melayangkan laporan tertulis mengenai perilaku rekan tersebut kepada atasan tanpa berbicara dengannya atau membantu warga.
+- D. Setelah warga tersebut meninggalkan ruangan, mengajak rekan kerja berbicara empat mata untuk mengingatkannya agar lebih sabar melayani masyarakat.
+- E. Mempersilakan warga tersebut menuju loket Anda dengan ramah untuk membantu menuntaskan kebutuhannya terlebih dahulu, kemudian setelah suasana tenang mengajak rekan kerja berdiskusi secara pribadi dan sopan untuk evaluasi bersama.
+
+**13.** Setelah beberapa bulan bertugas, Anda menyadari warga harus mengisi tiga formulir cetak berbeda yang memuat data identitas serupa secara berulang sehingga waktu tunggu melambat dan banyak kertas terbuang. Sikap Anda yang paling sesuai dengan prinsip pelayanan publik adalah ...
+
+- A. Menyusun draf usulan penyederhanaan formulir terpadu atau digitalisasi satu pintu yang tetap selaras regulasi, dilengkapi manfaat efisiensi layanan, lalu menyampaikannya kepada atasan untuk dievaluasi.
+- B. Mengajak rekan satu tim berdiskusi mencari cara praktis mempercepat pengisian, seperti menempel contoh pengisian singkat di meja tunggu agar warga tidak salah tulis.
+- C. Mencatat setiap keluhan warga mengenai formulir yang berbelit di buku laporan harian tanpa mengajukan usulan perbaikan apa pun.
+- D. Tetap menjalankan proses tiga formulir tersebut seperti biasa karena prosedur itu sudah dipakai bertahun-tahun oleh instansi.
+- E. Menginstruksikan warga langsung mengosongkan dua formulir lainnya tanpa persetujuan pimpinan agar antrean di loket Anda jauh lebih cepat selesai.
+
+**14.** Anda sedang bertugas di loket utama melayani antrean warga. Tiba-tiba atasan mengirim pesan meminta Anda merampungkan rekap laporan internal dalam waktu 30 menit, sedangkan di depan Anda masih terdapat lima warga yang sudah mengantre. Apa yang Anda lakukan?
+
+- A. Menutup sementara loket tanpa pemberitahuan agar dapat segera menyelesaikan perintah atasan tepat waktu.
+- B. Mengabaikan pesan atasan dan tidak membalasnya sampai seluruh jam pelayanan berakhir karena fokus melayani masyarakat.
+- C. Tetap mengerjakan rekap laporan di sela-sela warga berbicara sehingga baik pelayanan maupun akurasi laporan ikut terganggu.
+- D. Segera mengomunikasikan kondisi antrean kepada atasan secara sopan dan jujur guna meminta dukungan staf *back-office* atau penyesuaian tenggat laporan, sembari tetap melayani lima warga di depan secara optimal.
+- E. Langsung mengalihkan lima warga yang tersisa ke rekan loket sebelah tanpa menanyakan kesiapan beban kerjanya, lalu fokus mengerjakan laporan atasan.
+
+**15.** Seorang warga lansia dari daerah pedalaman datang mengajukan permohonan layanan, tetapi hanya fasih berbahasa daerah yang kurang Anda kuasai dan terlihat kesulitan memahami istilah teknis birokrasi berbahasa Indonesia baku. Respons paling tepat adalah ...
+
+- A. Tetap menggunakan istilah resmi birokrasi dengan intonasi suara sedikit lebih keras agar warga tersebut lebih cepat menangkap maksud Anda.
+- B. Menyambut dengan ramah, menggunakan bahasa Indonesia sederhana disertai bantuan visual atau gestur seperlunya, serta meminta bantuan rekan kerja yang menguasai bahasa daerah tersebut agar penjelasan akurat dan terhindar dari salah paham.
+- C. Mencoba berkomunikasi dengan bahasa sederhana dibantu gestur tangan dan gambar alur seadanya hingga selesai meskipun belum yakin seluruh syarat dipahami dengan tepat.
+- D. Meminta warga tersebut pulang terlebih dahulu dan kembali lagi lain waktu dengan membawa anggota keluarga yang fasih berbahasa Indonesia.
+- E. Mempercepat layanan secara sepihak dengan menyuruh warga langsung menandatangani formulir yang Anda isikan tanpa memastikan ia memahami isinya.
+
+## 7. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **C** | **A** | **E** | **B** | **D** | **A** | **D** | **C** | **E** | **B** | **C** | **E** | **A** | **D** | **B** |
+
+*(Target mandiri: skor 65–75 = sangat kuat; 58–64 = baik, fokus latih pembeda skor 4 vs 5; di bawah 58 = perlu perkuat pemahaman asas & jebakan SOP.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: C | Urutan skor: C (5) – D (4) – E (3) – A (2) – B (1)**
+
+- **C (5):** Menerapkan **asas fasilitas & perlakuan khusus kelompok rentan** (Pasal 4 & 29 UU 25/2009) sekaligus menjaga ketenangan ruang tunggu melalui komunikasi transparan kepada antrean di depan.
+- **D (4):** Sudah mengutamakan kelompok rentan, tetapi melempar penjelasan kepada petugas keamanan alih-alih berkomunikasi sendiri secara profesional.
+- **E (3):** Ada empati, tetapi mengandalkan negosiasi pribadi alih-alih menjalankan kebijakan resmi jalur prioritas.
+- **A (2):** Kaku dan mengabaikan hak perlakuan khusus ibu hamil yang nyaris pingsan.
+- **B (1):** Tidak komunikatif dan justru memicu konflik antarwarga.
+
+**2. Kunci: A | Urutan skor: A (5) – B (4) – C (3) – D (2) – E (1)**
+
+- **A (5):** Lengkap mengikuti alur penanganan keluhan: tenang, mengakui kelalaian instansi (selebaran lama), memberi kejelasan + solusi prosedur, dan **tindak lanjut perbaikan** (mencabut selebaran lama).
+- **B (4):** Baik dan mengakui kesalahan, tetapi tidak menawarkan solusi konkret atau langkah mencabut informasi yang menyesatkan.
+- **C (3):** Agak defensif karena tidak mengakui keberadaan selebaran lama yang salah.
+- **D (2):** Prematur memanggil atasan padahal masih dalam wewenang petugas loket.
+- **E (1):** Defensif, arogan, dan menyalahkan warga.
+
+**3. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – A (2) – B (1)**
+
+- **E (5):** Menolak gratifikasi secara santun, menanamkan kesadaran layanan tanpa imbalan, sekaligus menegaskan **asas kesamaan hak dan profesionalisme** untuk pengajuan mendatang.
+- **D (4):** Tegas dan berintegritas, tetapi kurang ramah/belum menegaskan komitmen pelayanan adil bulan depan.
+- **C (3):** Meskipun menolak uang, bercanda meminta bingkisan makanan tetap mengandung celah gratifikasi terselubung.
+- **A (2):** Membuka jalur informal/pengecekan khusus lewat kontak pribadi — rawan konflik kepentingan dan perlakuan tidak adil.
+- **B (1):** Menerima gratifikasi (maladministrasi berat).
+
+**4. Kunci: B | Urutan skor: B (5) – C (4) – A (3) – D (2) – E (1)**
+
+- **B (5):** Proaktif berkoordinasi (estimasi pemulihan), **transparan** ke warga, dan mengaktifkan mitigasi/pencatatan sementara agar pelayanan tidak lumpuh.
+- **C (4):** Transparan dan mendata warga, tetapi menghentikan alur pelayanan tanpa upaya opsi manual sementara.
+- **A (3):** Pasif; hanya menempel kertas tanpa komunikasi estimasi atau koordinasi aktif.
+- **D (2):** Mengusir halus warga tanpa kepastian waktu.
+- **E (1):** Lepas tangan dan menyalahkan server pusat.
+
+**5. Kunci: D | Urutan skor: D (5) – E (4) – C (3) – A (2) – B (1)**
+
+- **D (5):** Mengedepankan empati dan orientasi kepuasan masyarakat untuk kasus ringan (5 menit) bagi warga dari jauh, tanpa melanggar SOP maupun merugikan rekan.
+- **E (4):** Warga tetap terlayani, tetapi mengalihkan tugas sangat ringan ke rekan kerja.
+- **C (3):** Menerima tanpa kepastian waktu penyelesaian (rawan penundaan/salah taruh berkas).
+- **A (2):** Kaku menerapkan aturan jam istirahat padahal kebutuhan sangat singkat dan mendesak.
+- **B (1):** Kaku dan tidak empatik.
+
+**6. Kunci: A | Urutan skor: A (5) – B (4) – C (3) – D (2) – E (1)**
+
+- **A (5):** Tegas menolak penyimpangan privasi/nepotisme, santun, dan menjelaskan prosedur resmi yang wajib diikuti (**asas kesamaan hak & kerahasiaan data**).
+- **B (4):** Patuh menolak pemberian langsung, tetapi menawarkan konfirmasi ke atasan untuk hal yang jelas melanggar syarat memberi celah tekanan/penundaan.
+- **C (3):** Menghindar dari kewenangan menolak dan membiarkan urusan jadi jalur belakang.
+- **D (2):** Tetap membocorkan sebagian data tanpa dasar hukum.
+- **E (1):** Pelanggaran berat perlindungan data pribadi dan maladministrasi berpihak.
+
+**7. Kunci: D | Urutan skor: D (5) – E (4) – B (3) – C (2) – A (1)**
+
+- **D (5):** Paling komprehensif (koordinasi humas + jaga privasi + bantu pemohon + **perbaikan notifikasi sistem**).
+- **E (4):** Membantu penyelesaian teknis pemohon, namun kurang tepat pada motif "agar menghapus unggahan" dan tidak menyentuh klarifikasi publik resmi maupun perbaikan sistem.
+- **B (3):** Pasif/kaku (hanya mau menerima lewat kanal formal), kurang responsif terhadap suara masyarakat.
+- **C (2):** Anti-kritik dan represif terhadap warga.
+- **A (1):** Membuka data pribadi pemohon di ruang publik dan bersikap defensif/emosional.
+
+**8. Kunci: C | Urutan skor: C (5) – D (4) – E (3) – A (2) – B (1)**
+
+- **C (5):** Solutif menggunakan fasilitas resmi kantor dengan sabar, **inklusif** terhadap lansia, dan mengusulkan solusi sistemik jangka panjang (sudut pendampingan).
+- **D (4):** Niat sangat baik, tetapi memakai perangkat pribadi kurang aman secara privasi/keamanan informasi dan belum membangun perbaikan sistem.
+- **E (3):** Mendelegasikan ke pihak yang tidak tentu kesiapannya (staf magang/satpam).
+- **A (2):** Tidak memberikan layanan inklusif di tempat.
+- **B (1):** Diskriminasi digital; menolak warga rentan karena kaku aturan.
+
+**9. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – A (2) – B (1)**
+
+- **E (5):** Memeriksa kelengkapan dasar agar warga tidak bolak-balik, memberi arah yang jelas, plus info loket/kontak — puncak *cekatan dan solutif* tanpa *silo mentality*.
+- **D (4):** Ramah dan jelas arahannya, tetapi belum mengantisipasi potensi kekurangan berkas saat warga tiba di gedung sebelah.
+- **C (3):** Berisiko menyebabkan berkas tercecer atau keterlambatan tanpa kepastian waktu.
+- **A (2):** Kaku dan minim informasi lokasi.
+- **B (1):** Lepas tangan total ("bukan tugas saya").
+
+**10. Kunci: B | Urutan skor: B (5) – C (4) – D (3) – E (2) – A (1)**
+
+- **B (5):** Contoh sempurna menghadapi **jebakan "kasihan melanggar SOP"**: tetap patuh verifikasi fisik, berempati, sekaligus proaktif mencari skema penyelesaian resmi yang sah menurut SOP.
+- **C (4):** Patuh SOP dan sopan memberi saran umum, tetapi belum menelusuri fasilitas tanda terima/prosedur susulan resmi di instansi.
+- **D (3):** Menyerahkan permintaan diskresi ke atasan sebelum meninjau opsi aturan yang ada.
+- **E (2):** Menolak kaku tanpa empati maupun saran.
+- **A (1):** Melanggar SOP secara langsung (penyimpangan prosedur / maladministrasi).
+
+**11. Kunci: C | Urutan skor: C (5) – D (4) – E (3) – A (2) – B (1)**
+
+- **C (5):** Menggabungkan **transparansi menyeluruh** (papan & kanal resmi), edukasi ramah, dan koordinasi pimpinan terkait solusi transisi.
+- **D (4):** Ramah dan membantu perorangan, tetapi kurang strategis karena tidak mengumumkan secara massal dan tidak berkoordinasi untuk solusi transisi.
+- **E (3):** Menghentikan seluruh layanan publik (merugikan warga yang sudah siap).
+- **A (2):** Memutuskan melanggar aturan terbaru tanpa wewenang.
+- **B (1):** Tidak transparan mengenai dasar aturan dan kaku.
+
+**12. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – A (2) – B (1)**
+
+- **E (5):** Memprioritaskan penyelamatan layanan warga yang terdampak terlebih dahulu, lalu memberi umpan balik profesional secara empat mata kepada rekan kerja tanpa mempermalukannya di depan umum.
+- **D (4):** Baik dan etis terhadap rekan kerja, tetapi membiarkan warga tadi tetap menerima pengalaman buruk saat itu juga.
+- **C (3):** Mengadukan rekan langsung tanpa menolong warga maupun komunikasi interpersonal awal.
+- **A (2):** Menegur keras di depan umum justru memperkeruh suasana dan menjatuhkan citra instansi.
+- **B (1):** Apatis terhadap mutu pelayanan instansi.
+
+**13. Kunci: A | Urutan skor: A (5) – B (4) – C (3) – D (2) – E (1)**
+
+- **A (5):** Mewujudkan panduan **perbaikan tiada henti**: inisiatif menyusun usulan berbasis analisis manfaat yang tetap patuh regulasi dan melalui jalur persetujuan pimpinan.
+- **B (4):** Inisiatif positif tingkat teknis/operasional, namun belum menyentuh akar masalah duplikasi formulir di level kebijakan.
+- **C (3):** Pasif; hanya mencatat keluhan tanpa tindakan perbaikan.
+- **D (2):** Terjebak *status quo* dan tidak adaptif.
+- **E (1):** Mengubah/memotong prosedur sepihak tanpa izin pimpinan.
+
+**14. Kunci: D | Urutan skor: D (5) – E (4) – C (3) – B (2) – A (1)**
+
+- **D (5):** Menunjukkan **komunikasi akuntabel** ke atasan, opsi kolaborasi *back-office* yang wajar, dan tetap memprioritaskan warga yang sedang menunggu.
+- **E (4):** Masih berusaha menjaga warga terlayani, tetapi membebani rekan kerja secara sepihak tanpa konfirmasi kesiapan.
+- **C (3):** *Multitasking* yang merusak akurasi laporan sekaligus membuat pelayanan terasa tidak menghargai warga.
+- **B (2):** Tidak komunikatif dan tidak menghormati koordinasi kerja dengan atasan.
+- **A (1):** Menelantarkan antrean warga tanpa penjelasan (melanggar standar pelayanan langsung).
+
+**15. Kunci: B | Urutan skor: B (5) – C (4) – D (3) – A (2) – E (1)**
+
+- **B (5):** Inklusif, empatik, dan kolaboratif — melibatkan rekan yang menguasai bahasa daerah demi **akurasi informasi** (mencegah salah paham syarat).
+- **C (4):** Ramah dan berupaya membantu di tempat, tetapi tetap menyimpan risiko miskomunikasi tinggi karena tidak mencari penerjemah/rekan.
+- **D (3):** Kurang optimal karena menunda layanan warga lansia tanpa upaya bantuan komunikasi terlebih dahulu.
+- **A (2):** Tidak solutif dan meninggikan suara terkesan tidak ramah.
+- **E (1):** Risiko hukum besar karena menyuruh warga menandatangani dokumen tanpa memahami isinya (informasi menyesatkan / maladministrasi).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 1, 2]
+
+Catatan kecil: pada pembahasan soal nomor 3 dan 7 di file Markdown asli ada catatan koreksi *drafting* sementara (*"Koreksi urutan tepat..."* dan *"*Wait—mari telaah ulang..."*). Di atas saya bersihkan agar langsung menampilkan urutan skor final yang sudah rapi.

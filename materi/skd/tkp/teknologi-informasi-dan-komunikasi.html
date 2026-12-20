@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teknologi Informasi &amp; Komunikasi (TIK) — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Teknologi Informasi &amp; Teknologi (TIK)</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · TIK
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Adaptif
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Teknologi Informasi &amp; Teknologi (TIK)
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Landasan hukum, nilai Adaptif, empat pilar literasi digital, keamanan siber &amp; UU PDP, jebakan klasik TKP, serta latihan 15 soal beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Dalam birokrasi modern, penguasaan TIK bukan hanya soal "bisa memakai aplikasi", melainkan kesediaan untuk meninggalkan cara kerja manual yang lambat, mengedukasi lingkungan kerja, serta menjaga keamanan siber dan privasi data publik.
+
+| **Landasan Hukum / Konsep** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **KepmenPANRB No. 674 Tahun 2026** | Acuan kisi-kisi TKP SKD CPNS 2026, termasuk aspek **Teknologi Informasi dan Komunikasi (TIK)** untuk mengukur efektivitas pemanfaatan teknologi dalam meningkatkan kinerja. |
+| **UU No. 20 Tahun 2023** tentang ASN (**Pasal 3 & 4**) | Nilai dasar **Adaptif** (cepat menyesuaikan diri, terus berinovasi mengembangkan kreativitas, bertindak proaktif) dan **Kompeten** (meningkatkan kompetensi diri untuk menjawab tantangan yang selalu berubah). |
+| **Perpres No. 95 Tahun 2018** tentang **SPBE** | Sistem Pemerintahan Berbasis Elektronik — dasar transformasi layanan dan administrasi pemerintahan menuju digitalisasi terintegrasi, efisien, dan transparan. |
+| **UU No. 27 Tahun 2022** tentang **Pelindungan Data Pribadi (UU PDP)** | Kewajiban menjaga kerahasiaan data pribadi warga/pegawai, melarang penyalahgunaan atau kebocoran data lewat perangkat/kanal tidak resmi. |
+| **UU ITE** (UU No. 11/2008 jo. **UU No. 1 Tahun 2024**) | Etika ruang digital, larangan penyebaran hoaks/ujaran kebencian/data tanpa hak, serta tanggung jawab hukum penggunaan sistem elektronik. |
+
+## 2. Nilai Inti "Adaptif" & Empat Pilar TIK ASN
+
+### A. Tiga Panduan Perilaku Adaptif (Pasal 4 UU No. 20 Tahun 2023)
+
+1. **Cepat menyesuaikan diri menghadapi perubahan** — antusias mempelajari aplikasi, SOP digital, atau sistem baru instansi tanpa mengeluh.
+2. **Terus berinovasi dan mengembangkan kreativitas** — mencari cara mengotomasi atau menyederhanakan pekerjaan manual yang berulang (*repetitive*) melalui teknologi yang sah dan aman.
+3. **Bertindak proaktif** — menginisiasi panduan, pelatihan singkat, atau pelaporan celah keamanan sebelum masalah menjadi besar.
+
+> **Kata kunci opsi skor tinggi:** mempelajari secara mandiri dan terstruktur, mengintegrasikan teknologi, mengusulkan inovasi resmi, menjaga keamanan data (*cybersecurity*), verifikasi sumber (*saring sebelum sharing*), mendampingi rekan gaptek, menggunakan kanal/perangkat resmi, eskalasi ke tim IT.
+>
+> **Kata kunci opsi skor rendah:** menolak perubahan, bertahan di cara manual, menyebarkan hoaks, mengunduh software bajakan, memakai perangkat/email pribadi untuk data rahasia, membagikan *password*/OTP, mengabaikan *phishing*, menyalahkan sistem.
+
+### B. Empat Pilar Literasi Digital (Kerangka Komdigi/BSSN)
+
+Dalam soal TKP TIK, hampir seluruh skenario berakar pada empat pilar berikut:
+
+| **Pilar** | **Fokus Utama** | **Contoh Implementasi Skor 5** |
+| --- | --- | --- |
+| **1. Digital Skill** | Kecakapan mengoperasikan perangkat, aplikasi perkantoran, *cloud*, dan sistem informasi kerja. | Cepat menguasai aplikasi baru instansi dan menyusun panduan singkat untuk tim. |
+| **2. Digital Culture** | Kebiasaan memanfaatkan teknologi untuk transparansi, kolaborasi, dan efisiensi kerja (paperless). | Mengusulkan repositori digital bersama agar dokumen tidak tercecer dan mudah dilacak. |
+| **3. Digital Ethics** | Etika berkomunikasi di grup/media sosial, menghargai hak cipta, anti-plagiarisme, dan bebas bajakan. | Tidak menyebarkan tangkapan layar rapat internal, menolak *software* bajakan, dan sopan di kanal daring. |
+| **4. Digital Safety** | Keamanan siber, proteksi kata sandi/2FA, waspada *phishing/malware*, dan pelindungan data pribadi (UU PDP). | Melaporkan tautan mencurigakan ke tim IT dan tidak mengunggah data sensitif ke AI publik atau *cloud* pribadi. |
+
+## 3. Ruang Lingkup Skenario yang Paling Sering Keluar
+
+1. **Adaptasi Aplikasi/Sistem Baru:** Muncul sistem *e-office*, absensi digital, atau SPBE baru yang masih terasa rumit bagi sebagian pegawai.
+2. **Efisiensi & Inovasi Kerja:** Proses masih manual (kertas bertumpuk, rekap lambat) dan bisa dipercepat dengan formulir daring, *spreadsheet* kolaboratif, atau otomatisasi sederhana.
+3. **Gangguan Teknis (*Troubleshooting*):** *Server down*, jaringan mati, atau *bug* aplikasi saat jam kerja atau tenggat laporan.
+4. **Keamanan Siber & Data Pribadi:** Email *phishing*, permintaan *password*/OTP, kebocoran data warga, perangkat lunak bajakan, hingga penggunaan USB asing di komputer kantor.
+5. **Etika Digital & Hoaks:** Pesan berantai belum terverifikasi di grup kantor/warga, komentar negatif terhadap instansi, atau penggunaan AI generatif tanpa verifikasi dan mengabaikan kerahasiaan data.
+
+## 4. Peta Skor 1–5 dan 6 Jebakan Klasik TKP TIK
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Adaptif + Aman + Solutif + Sistemik:** Memanfaatkan teknologi secara efektif, mematuhi keamanan data/etika digital, berkoordinasi dengan unit IT/pimpinan bila perlu, dan memberdayakan tim secara berkelanjutan. |
+| **4** | **Adaptif & Positif, tetapi Parsial:** Mau belajar atau membantu secara pribadi, namun belum menyentuh aspek keamanan data, koordinasi resmi, atau perbaikan sistemik untuk seluruh tim. |
+| **3** | **Moderat / Pasif:** Tidak menolak teknologi dan tidak melanggar keamanan, tetapi menunggu instruksi, sekadar membagikan manual tanpa pendampingan, atau memakai cara lama sementara. |
+| **2** | **Kaku / Kurang Adaptif / Cenderung Ceroboh:** Enggan beralih ke digital, lambat merespons gangguan teknis, atau kurang peduli pada risiko privasi ringan. |
+| **1** | **Anti-Teknologi / Melanggar Keamanan & Hukum:** Mengabaikan sistem baru, memakai *software* bajakan, membagikan *password*/OTP, membocorkan data pribadi ke pihak luar/AI publik, atau menyebarkan hoaks. |
+
+### 6 Jebakan Klasik yang Sering Menjebak Peserta
+
+1. **Jebakan "Cepat tapi Tidak Aman":** Memindahkan data kependudukan/pegawai ke *Google Drive* pribadi, grup WhatsApp, atau AI generatif publik agar pekerjaan cepat selesai — secara teknis cepat, tetapi melanggar **UU PDP** dan keamanan informasi (**skor 1–2**).
+2. **Jebakan "Software Bajakan demi Hemat Anggaran":** Mengunduh aplikasi berbayar versi *crack* untuk menyelesaikan tugas kantor. Jawaban skor 5 selalu memilih aplikasi **berlisensi resmi** atau alternatif **open-source/resmi** yang diizinkan tim IT.
+3. **Jebakan "Kerjakan Sendiri Supaya Cepat":** Mengambil alih penginputan data milik rekan senior yang gagap teknologi (*gaptek*). Itu tidak membangun kapasitas tim; skor 5 selalu **mengajari/mendampingi** agar tim mandiri.
+4. **Jebakan "Pasrah Saat Server Down":** Menghentikan seluruh pekerjaan dan menyalahkan tim IT pusat. Skor 5 menggabungkan **koordinasi/laporan ke tim IT + mitigasi kerja alternatif sementara**.
+5. **Jebakan "Mengklik Tautan Phishing untuk Cek":** Penasaran lalu membuka tautan mencurigakan atau langsung membalas email *phishing*. Langkah aman selalu: **jangan klik/balas, simpan bukti, dan laporkan ke tim IT/keamanan siber**.
+6. **Jebakan "Langsung Sebar Informasi dari AI":** Menyalin mentah hasil AI untuk laporan resmi tanpa verifikasi fakta dan tanpa mengecek apakah ada data rahasia instansi yang ikut terunggah.
+
+## 5. Latihan 15 Soal TKP Teknologi Informasi dan Komunikasi (TIK)
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Instansi Anda mulai mewajibkan penggunaan aplikasi persuratan elektronik (*e-office*) baru yang antarmukanya jauh berbeda dari sistem lama. Beberapa rekan di ruangan mengeluh karena merasa rumit dan meminta tetap memakai surat kertas. Sikap Anda adalah ...
+
+- A. Ikut menyarankan penggunaan surat kertas sementara waktu sambil menunggu pimpinan mengevaluasi kembali aplikasi tersebut.
+- B. Mempelajari aplikasi baru secara mandiri hingga mahir agar pekerjaan pribadi Anda tidak terhambat oleh kendala sistem.
+- C. Mempelajari aplikasi secara menyeluruh, memanfaatkan fitur resminya untuk meningkatkan efisiensi, lalu membuat panduan singkat dan mendampingi rekan yang masih kesulitan.
+- D. Mengikuti pelatihan resmi yang disediakan kantor dan menggunakan aplikasi tersebut hanya untuk surat-surat yang diwajibkan.
+- E. Menolak menggunakan aplikasi baru karena merasa sistem lama sudah berjalan baik selama bertahun-tahun.
+
+**2.** Anda menerima email dari alamat yang tampak menyerupai nama pimpinan instansi, meminta Anda segera mengklik sebuah tautan dan memasukkan ulang *username* serta *password* akun dinas untuk "verifikasi darurat hari ini". Tindakan paling tepat adalah ...
+
+- A. Mengklik tautan tersebut untuk memeriksa apakah tampilan halamannya memang mirip situs resmi kantor sebelum memutuskan mengisi data.
+- B. Membalas email tersebut untuk menanyakan langsung apakah benar pengirimnya adalah pimpinan instansi Anda.
+- C. Menghapus email tersebut begitu saja tanpa memberi tahu siapa pun agar kotak masuk Anda tetap bersih.
+- D. Tidak mengklik tautan maupun memberikan kredensial, memverifikasi keaslian informasi melalui saluran resmi, serta melaporkan email mencurigakan tersebut kepada tim IT atau keamanan siber instansi.
+- E. Segera memasukkan data akun yang diminta karena khawatir akses sistem dinas Anda akan diblokir pada hari itu juga.
+
+**3.** Unit kerja Anda setiap bulan harus merekap data kehadiran dan capaian dari puluhan pegawai menggunakan formulir cetak terpisah yang sering salah hitung dan memakan waktu tiga hari. Apa langkah terbaik yang Anda ambil?
+
+- A. Tetap menjalankan rekapitulasi manual seperti biasa namun bekerja lebih teliti agar kesalahan hitung dapat ditekan.
+- B. Membeli aplikasi berlangganan menggunakan uang pribadi agar proses rekap lebih cepat tanpa perlu melapor ke atasan.
+- C. Mengusulkan kepada atasan penggunaan formulir dan *spreadsheet* daring resmi milik instansi yang dilengkapi validasi otomatis, sekaligus membantu uji coba serta pengenalan alurnya kepada tim.
+- D. Meminta bantuan pegawai magang untuk mengetik ulang seluruh formulir cetak ke dalam komputer agar tugas cepat selesai.
+- E. Langsung memindahkan seluruh data ke *Google Drive* akun pribadi Anda tanpa persetujuan pimpinan agar proses rekap selesai dalam satu hari.
+
+**4.** Saat Anda sedang dikejar tenggat laporan penting, sebuah *software* desain/olah data berbayar di komputer kantor tiba-tiba kedaluwarsa lisensinya. Seorang rekan menawarkan *installer* versi bajakan (*crack*) yang tersimpan di *flashdisk* pribadinya. Respons Anda adalah ...
+
+- A. Menolak *software* bajakan tersebut, menggunakan alternatif resmi atau perangkat lunak gratis/*open-source* yang aman untuk sementara, serta mengajukan permohonan pembaruan lisensi resmi kepada bagian IT atau pengadaan.
+- B. Memasang versi bajakan hanya pada hari itu untuk mengejar tenggat, lalu segera menghapusnya kembali setelah laporan selesai dicetak.
+- C. Menolak tawaran rekan tersebut dan menunggu saja sampai bagian pengadaan selesai memperbarui lisensi resmi meskipun tenggat laporan terlewat.
+- D. Menggunakan versi bajakan di laptop pribadi di rumah agar komputer inventaris kantor tetap bersih dari pelanggaran lisensi.
+- E. Menerima *flashdisk* tersebut dan langsung memasangnya karena dianggap keadaan mendesak demi kepentingan kantor.
+
+**5.** Ketika Anda hendak menyelesaikan penyusunan draf ringkasan laporan evaluasi yang panjang, beberapa rekan menyarankan Anda memanfaatkan layanan kecerdasan buatan (*AI*) publik agar selesai dalam hitungan menit. Namun, dokumen tersebut memuat data pribadi warga dan angka internal yang belum dipublikasikan. Sikap Anda adalah ...
+
+- A. Mengunggah seluruh dokumen utuh ke layanan AI publik agar hasil ringkasan paling akurat dan Anda dapat menghemat waktu kerja.
+- B. Tidak pernah mau menggunakan teknologi AI sama sekali untuk pekerjaan kantor karena menganggapnya melanggar aturan tanpa pengecualian.
+- C. Menghapus nama warga secara acak lalu tetap mengunggah sebagian besar tabel internal ke layanan AI publik tanpa meninjau kebijakan privasi instansi.
+- D. Menggunakan teknologi AI secara selektif hanya untuk kerangka umum atau teks non-rahasia tanpa mengunggah data pribadi/internal, serta tetap melakukan verifikasi fakta menyeluruh sesuai kebijakan instansi.
+- E. Meminta rekan lain yang lebih sering memakai AI untuk meringkas dokumen tersebut menggunakan akun pribadinya.
+
+**6.** Menjelang batas akhir pengunggahan laporan bulanan, koneksi internet dan server aplikasi kantor mengalami gangguan mendadak. Sejumlah pegawai mulai panik dan menyalahkan bagian IT di grup pesan instansi. Tindakan Anda adalah ...
+
+- A. Ikut menyampaikan keluhan keras di grup instansi agar tim IT segera memperbaiki jaringan sebelum jam kerja berakhir.
+- B. Segera melaporkan detail gangguan secara jelas ke tim IT, menyimpan cadangan pekerjaan secara luring (*offline*) di perangkat resmi, serta menyiapkan alternatif pengiriman resmi agar tenggat tetap terkendali.
+- C. Menutup komputer dan pulang tepat waktu karena gangguan jaringan dianggap sepenuhnya berada di luar tanggung jawab Anda.
+- D. Mencari jaringan *Wi-Fi* publik di luar kantor untuk mengunggah laporan yang memuat data internal instansi agar tetap tepat waktu.
+- E. Tetap diam menunggu hingga koneksi kembali normal sambil mencoba memuat ulang halaman setiap beberapa menit.
+
+**7.** Anda menemukan sebuah *flashdisk* tanpa label pemilik tergeletak di dekat mesin pencetak di lobi ruang kerja. Karena penasaran ingin mencari tahu pemiliknya, Anda tergoda mencolokkannya ke komputer kantor. Langkah yang paling aman adalah ...
+
+- A. Langsung mencolokkannya ke komputer kantor Anda untuk melihat nama file agar segera dapat dikembalikan kepada pemiliknya.
+- B. Membiarkannya saja di dekat mesin pencetak karena menganggap bukan barang milik Anda.
+- C. Mengamankannya tanpa mencolokkannya ke komputer kerja, lalu menyerahkannya kepada tim keamanan atau bagian umum/IT untuk penanganan dan pencarian pemilik secara aman.
+- D. Mencolokkannya ke komputer rekan kerja yang kebetulan jarang menyimpan data penting agar komputer Anda tetap aman.
+- E. Membawanya pulang ke rumah untuk diperiksa menggunakan laptop pribadi di luar jam kerja.
+
+**8.** Seorang rekan kerja senior meminta tolong Anda mengirimkan *username* dan *password* akun aplikasi kepegawaian Anda melalui pesan singkat agar ia bisa masuk membantu menyelesaikan penginputan data saat Anda sedang dinas luar. Respons Anda adalah ...
+
+- A. Memberikan kata sandi tersebut dengan syarat ia berjanji tidak membuka menu lain dan Anda akan menggantinya sepulang dinas luar.
+- B. Menolak memberikan kredensial secara santun, menjelaskan risiko keamanan dan aturan penggunaan akun pribadi, serta berkoordinasi dengan atasan atau admin IT untuk delegasi akses resmi atau penyesuaian tugas sementara.
+- C. Menolak langsung melalui pesan singkat tanpa memberikan solusi sehingga penginputan data tertunda hingga Anda kembali.
+- D. Mengirimkan *username* dan *password* ke rekan lain yang lebih Anda percaya untuk membantu memasukkan data secara diam-diam.
+- E. Meminta rekan senior tersebut menebak atau memakai akun petugas lain yang sedang tidak aktif agar pekerjaan tetap berjalan.
+
+**9.** Anda mendapati salah satu pegawai mengunggah tangkapan layar (*screenshot*) layar komputer kerja ke media sosial pribadinya untuk sekadar mengeluhkan beban kerja. Pada sudut gambar tersebut ternyata terlihat jelas daftar nama dan nomor identitas pemohon layanan. Tindakan Anda adalah ...
+
+- A. Mengomentari unggahan tersebut di media sosial dengan nada keras agar ia segera sadar atas kecerobohannya.
+- B. Mengabaikannya karena akun media sosial tersebut merupakan ruang pribadi di luar kewenangan Anda.
+- C. Segera menghubunginya secara pribadi untuk meminta unggahan tersebut diturunkan/disamarkan, menjelaskan risiko pelanggaran pelindungan data pribadi, serta melaporkan secara berjenjang bila diperlukan demi mitigasi kebocoran.
+- D. Mengambil tangkapan layar ulang dan mengirimkannya ke grup kantor sebagai contoh buruk agar pegawai lain tidak menirunya.
+- E. Menyukai unggahan tersebut sebagai bentuk dukungan moral terhadap rekan yang sedang lelah bekerja.
+
+**10.** Seorang rekan kerja satu tim yang sudah senior tampak sangat kesulitan beradaptasi dengan fitur kolaborasi dokumen daring yang baru diterapkan, sehingga draf laporan tim sering terlambat diperbarui. Sikap Anda yang paling tepat adalah ...
+
+- A. Mengambil alih seluruh tugas pengunggahan dan penyuntingan dokumennya setiap minggu agar laporan tim tetap tepat waktu.
+- B. Memintanya membaca buku panduan resmi yang tebal dan belajar sendiri di rumah agar tidak menghambat ritme kerja tim.
+- C. Melaporkan kepada pimpinan bahwa ia tidak mampu mengikuti perkembangan teknologi sehingga sebaiknya dipindahkan ke bagian manual.
+- D. Meluangkan waktu mendampinginya mempraktikkan fitur dasar secara sabar, menyediakan lembar ringkas langkah penggunaan, dan memastikan ia perlahan mampu mengoperasikannya secara mandiri.
+- E. Membiarkannya tetap mengirim dokumen lewat pesan pribadi dan Anda yang menyalin ulang seluruh isinya tanpa memberinya pelatihan.
+
+**11.** Di grup pesan WhatsApp resmi instansi, beredar informasi berantai yang menyatakan adanya pencairan tunjangan tambahan mendadak lengkap dengan tautan formulir pendaftaran yang meminta nomor rekening. Pesan tersebut belum jelas sumbernya. Sikap Anda adalah ...
+
+- A. Segera meneruskan pesan tersebut ke grup keluarga dan rekan bidang lain agar tidak ada yang ketinggalan informasi baik.
+- B. Tidak menyebarkan pesan sebelum jelas kebenarannya, mengecek informasi lewat kanal resmi instansi, serta mengingatkan anggota grup secara santun untuk memverifikasi sumber dan menghindari tautan tidak resmi.
+- C. Langsung mengisi tautan formulir tersebut menggunakan rekening sekunder agar tetap aman bila ternyata informasinya palsu.
+- D. Menghapus pesan tersebut dari ponsel pribadi Anda dan memilih diam meskipun beberapa rekan tampak mulai percaya.
+- E. Menuliskan komentar mengejek di grup kepada pengirim pesan karena dianggap kurang cerdas menyaring informasi.
+
+**12.** Untuk mempercepat koordinasi lintas kota, instansi Anda mulai beralih menggunakan rapat daring (*video conference*). Namun, rapat sering berjalan tidak efektif karena peserta menyela pembicaraan, suara bising, dan tidak ada catatan tindak lanjut. Sebagai moderator atau inisiator rapat, langkah Anda adalah ...
+
+- A. Tetap menjalankan rapat daring seperti biasa tanpa aturan teknis karena menganggap peserta dewasa seharusnya sudah paham etika rapat.
+- B. Mengusulkan kembali rapat tatap muka penuh lintas kota meskipun memakan biaya perjalanan dinas dan waktu lebih besar.
+- C. Membagikan agenda sebelum rapat, menetapkan aturan etika singkat (mematikan mikrofon saat tidak berbicara dan fitur angkat tangan), serta membagikan notula dan pembagian tugas digital segera setelah rapat selesai.
+- D. Mematikan mikrofon seluruh peserta secara paksa selama rapat berlangsung dan membatasi sesi tanya jawab agar rapat cepat berakhir.
+- E. Merekam rapat lalu mengirim tautan rekaman berdurasi dua jam ke grup tanpa membuat ringkasan tertulis.
+
+**13.** Atasan menugaskan Anda mengelola arsip surat masuk dan keluar selama lima tahun terakhir yang masih menumpuk dalam map fisik dan sering memakan waktu lama saat dicari. Langkah paling strategis yang Anda lakukan adalah ...
+
+- A. Merapikan ulang urutan map fisik berdasarkan warna dan tahun agar lebih mudah dicari secara manual tanpa digitalisasi.
+- B. Memindai seluruh dokumen fisik secara acak ke dalam satu folder di komputer pribadi tanpa struktur penamaan file.
+- C. Mengusulkan dan menerapkan sistem pengarsipan digital terstandar (format penamaan konsisten, indeks kata kunci, dan penyimpanan di *cloud*/server resmi instansi beserta *backup*) secara bertahap agar pencarian cepat dan aman.
+- D. Meminta tambahan dua orang staf untuk membantu mencari map fisik setiap kali ada pimpinan yang membutuhkan arsip lama.
+- E. Membuang sebagian arsip yang dianggap sudah lama agar lemari penyimpanan ruangan menjadi lebih lapang.
+
+**14.** Anda menyadari salah satu portal layanan publik milik instansi sering mengalami *error* pada jam sibuk dan tampilannya sulit dibaca oleh warga melalui layar ponsel (*mobile*). Sikap Anda sebagai pegawai yang memahami hal tersebut adalah ...
+
+- A. Membiarkannya saja karena pemeliharaan dan pengembangan situs web sepenuhnya merupakan tugas bidang IT.
+- B. Mendokumentasikan temuan kendala tersebut secara rinci (jenis *error*, waktu kejadian, tangkapan layar tampilan ponsel) lalu menyampaikannya sebagai masukan konstruktif kepada tim IT dan pimpinan untuk perbaikan.
+- C. Mengeluhkan buruknya kualitas portal tersebut di media sosial pribadi agar segera mendapat perhatian masyarakat dan pimpinan.
+- D. Menyarankan warga untuk selalu menggunakan komputer atau datang langsung ke kantor karena situs webnya memang bermasalah.
+- E. Mencoba mengubah sendiri pengaturan server atau kode situs web secara diam-diam tanpa izin tim IT karena merasa mampu memperbaikinya.
+
+**15.** Instansi Anda berencana menyelenggarakan lokakarya pemanfaatan aplikasi produktivitas baru selama satu hari untuk seluruh pegawai, dan Anda ditunjuk membantu menyusun materi praktisnya. Pendekatan terbaik Anda adalah ...
+
+- A. Menyusun materi berisi teori mendalam dan istilah teknis bahasa Inggris yang lengkap agar terlihat profesional.
+- B. Meminta peserta hanya duduk mendengarkan paparan *slide* selama satu hari penuh tanpa sesi praktik langsung.
+- C. Menyusun materi berbasis studi kasus pekerjaan harian yang relevan, menyiapkan sesi praktik langsung bertahap, serta membuka kanal tanya jawab atau panduan ringkas pasca-lokakarya agar penerapannya berkelanjutan.
+- D. Menyarankan peserta mencari video tutorial sendiri di internet karena setiap pegawai dianggap memiliki kebutuhan belajar yang berbeda.
+- E. Memfokuskan materi hanya pada pegawai muda yang cepat menangkap teknologi agar target waktu lokakarya cepat selesai.
+
+## 6. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **C** | **D** | **C** | **A** | **D** | **B** | **C** | **B** | **C** | **D** | **B** | **C** | **C** | **B** | **C** |
+
+*(Target latihan mandiri: 65–75 = sangat kuat; 58–64 = baik, fokus latih pembeda skor 4 vs 5; di bawah 58 = ulangi pilar Digital Safety & 6 jebakan klasik.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: C | Urutan skor: C (5) – B (4) – D (3) – A (2) – E (1)**
+
+- **C (5):** Adaptif penuh sekaligus berdampak sistemik — menguasai sistem baru, mengoptimalkan efisiensi, dan membantu rekan lewat panduan serta pendampingan.
+- **B (4):** Adaptif dan mandiri secara pribadi, namun belum berperan mendorong adaptasi rekan satu tim.
+- **D (3):** Patuh mengikuti sistem, tetapi pasif dan minim inisiatif memaksimalkan fitur.
+- **A (2):** Terjebak pola lama dan menghambat transformasi digital instansi.
+- **E (1):** Menolak perubahan teknologi secara langsung.
+
+**2. Kunci: D | Urutan skor: D (5) – C (4) – B (3) – A (2) – E (1)**
+
+- **D (5):** Standar keamanan siber ideal (*Digital Safety*) — tidak klik tautan, tidak serahkan kredensial, verifikasi kanal resmi, dan **lapor ke tim IT** agar rekan lain ikut terlindungi.
+- **C (4):** Aman untuk diri sendiri, tetapi tidak melaporkan potensi ancaman *phishing* yang mungkin juga dikirim ke pegawai lain.
+- **B (3):** Membalas email mencurigakan tetap mengonfirmasi bahwa alamat Anda aktif kepada penyerang.
+- **A (2):** Mengklik tautan berisiko mengunduh *malware* atau mencuri sesi perangkat.
+- **E (1):** Menyerahkan kredensial dinas (pelanggaran keamanan informasi berat).
+
+**3. Kunci: C | Urutan skor: C (5) – A (4) – D (3) – B (2) – E (1)**
+
+- **C (5):** Menggabungkan **inovasi efisiensi + kepatuhan sistem resmi + pendampingan tim**.
+- **A (4):** Teliti dan aman, namun belum memanfaatkan teknologi untuk memotong proses manual yang tidak efisien.
+- **D (3):** Masih mempertahankan alur manual berisiko tinggi dan hanya memindahkan beban pengetikan ke staf magang.
+- **B (2):** Inisiatif baik tetapi memakai layanan luar berbayar pribadi tanpa izin dan pengawasan instansi.
+- **E (1):** Memindahkan data internal ke akun *cloud* pribadi tanpa izin (risiko kebocoran data).
+
+**4. Kunci: A | Urutan skor: A (5) – C (4) – B (3) – D (2) – E (1)**
+
+- **A (5):** Taat hukum/etika digital (**anti-bajakan**), tetap solutif dengan alternatif legal/aman, dan mengurus pembaruan lisensi resmi.
+- **C (4):** Berintegritas menolak bajakan, tetapi pasif hingga mengorbankan tenggat kerja.
+- **B (3):** Tetap melanggar hukum hak cipta dan membuka celah *malware* pada komputer kantor.
+- **D (2):** Sama-sama memakai *software* bajakan dan mencampur data dinas ke perangkat pribadi.
+- **E (1):** Pelanggaran langsung etika digital dan keamanan siber kantor.
+
+**5. Kunci: D | Urutan skor: D (5) – B (4) – C (3) – E (2) – A (1)**
+
+- **D (5):** Pemanfaatan AI paling matang — produktif untuk kerangka umum, **menjaga kerahasiaan data pribadi/internal (UU PDP)**, dan tetap melakukan verifikasi fakta.
+- **B (4):** Aman dari risiko kebocoran data, tetapi terlalu kaku dan menutup diri dari efisiensi teknologi.
+- **C (3):** Masih berisiko tinggi membocorkan data internal instansi dan pola identitas.
+- **E (2):** Mengalihkan risiko kebocoran data kepada rekan kerja.
+- **A (1):** Pelanggaran berat pelindungan data pribadi dan kerahasiaan internal.
+
+**6. Kunci: B | Urutan skor: B (5) – E (4) – D (3) – A (2) – C (1)**
+
+- **B (5):** Tenang, solutif, koordinatif ke tim IT, melakukan *backup offline* di perangkat resmi, dan menjaga keamanan data.
+- **E (4):** Tidak menyalahkan atau melanggar keamanan, namun pasif menunggu tanpa upaya pelaporan/alternatif.
+- **D (3):** Berusaha mengejar tenggat tetapi memakai *Wi-Fi* publik tanpa keamanan untuk data internal (berisiko *sniffing*).
+- **A (2):** Emosional dan memperkeruh suasana kerja tanpa memberi data teknis yang membantu perbaikan.
+- **C (1):** Lepas tangan dari tanggung jawab pekerjaan.
+
+**7. Kunci: C | Urutan skor: C (5) – B (4) – D (3) – E (2) – A (1)**
+
+- **C (5):** Praktik keamanan siber terbaik — mencegah infeksi *malware* (*USB drop attack*) dan menyerahkan barang ke unit berwenang.
+- **B (4):** Aman dari risiko *malware*, tetapi kurang peduli membantu pengamanan barang hilang di area kantor.
+- **E (3):** Mengamankan tetapi berisiko membawa potensi ancaman atau data milik orang lain ke perangkat pribadi.
+- **D (2):** Mengorbankan komputer rekan kerja atas risiko *malware*.
+- **A (1):** Rentan menjadi pintu masuk *malware*/*ransomware* ke jaringan instansi.
+
+**8. Kunci: B | Urutan skor: B (5) – C (4) – A (3) – D (2) – E (1)**
+
+- **B (5):** Tegas menjaga prinsip **kerahasiaan kredensial**, santun menjelaskan risiko, dan solutif menyiapkan delegasi resmi melalui atasan/IT.
+- **C (4):** Patuh keamanan akun, namun kurang solutif karena membiarkan tugas tertunda tanpa koordinasi delegasi.
+- **A (3):** Tetap melanggar keamanan dan jejak audit (*audit trail*) karena berbagi akun pribadi.
+- **D (2):** Berbagi kredensial secara diam-diam (risiko penyalahgunaan ganda).
+- **E (1):** Mendorong penyalahgunaan akun milik pegawai lain.
+
+**9. Kunci: C | Urutan skor: C (5) – B (4) – A (3) – D (2) – E (1)**
+
+- **C (5):** Cepat memitigasi risiko **kebocoran data pribadi (UU PDP)** melalui pendekatan personal yang santun dan eskalasi terukur bila perlu.
+- **B (4):** Menghindari konflik, namun membiarkan kebocoran data warga terus tersebar di ruang publik.
+- **A (3):** Niat mengingatkan benar, namun menegur keras di kolom komentar publik justru menarik perhatian lebih besar ke data yang bocor.
+- **D (2):** Menyebarkan ulang tangkapan layar berisi data pribadi (memperparah kebocoran).
+- **E (1):** Ikut melegitimasi kelalaian pelindungan data.
+
+**10. Kunci: D | Urutan skor: D (5) – E (4) – A (3) – B (2) – C (1)**
+
+- **D (5):** Memberdayakan rekan secara berkelanjutan melalui pendampingan praktik dan panduan ringkas sehingga seluruh tim semakin cakap digital.
+- **E (4):** Membantu meringankan beban saat ini, tetapi belum membangun kemandirian rekan.
+- **A (3):** Terjebak pola mengambil alih tugas (bukan pemberdayaan tim).
+- **B (2):** Kurang empatik dan minim dukungan praktis bagi rekan senior.
+- **C (1):** Tidak kolaboratif dan cenderung menyingkirkan rekan alih-alih membantu adaptasi.
+
+**11. Kunci: B | Urutan skor: B (5) – D (4) – C (3) – E (2) – A (1)**
+
+- **B (5):** Menerapkan *saring sebelum sharing*, verifikasi sumber resmi, dan mengedukasi grup secara santun terhadap bahaya *phishing*/hoaks.
+- **D (4):** Tidak ikut menyebarkan (baik secara pribadi), namun belum membantu mencegah rekan lain tertipu.
+- **C (3):** Tetap mengambil risiko menyerahkan data rekening ke tautan mencurigakan.
+- **E (2):** Mengingatkan dengan cara merendahkan yang merusak etika komunikasi digital.
+- **A (1):** Ikut memperluas penyebaran hoaks dan tautan *phishing*.
+
+**12. Kunci: C | Urutan skor: C (5) – D (4) – A (3) – E (2) – B (1)**
+
+- **C (5):** Manajemen rapat daring yang utuh — persiapan agenda, etika digital jelas, dan dokumentasi tindak lanjut digital.
+- **D (4):** Mengurangi kebisingan teknis, tetapi terlalu kaku dan membatasi partisipasi konstruktif.
+- **A (3):** Pasif membiarkan rapat tetap tidak efektif.
+- **E (2):** Mengirim rekaman panjang tanpa ringkasan menyulitkan peserta menindaklanjuti tugas.
+- **B (1):** Mundur kembali ke pola lama yang boros anggaran dan waktu.
+
+**13. Kunci: C | Urutan skor: C (5) – A (4) – D (3) – B (2) – E (1)**
+
+- **C (5):** Transformasi arsip digital yang terstandar, mudah dicari, aman (*backup* resmi), dan mendukung SPBE.
+- **A (4):** Masih membantu kerapian, namun tetap terbatas pada pola fisik manual.
+- **D (3):** Solusi boros sumber daya manusia tanpa memperbaiki sistem kerja.
+- **B (2):** Sudah mendigitalisasi tetapi tanpa struktur dan disimpan di komputer pribadi (tidak aman dan sulit dicari).
+- **E (1):** Berisiko memusnahkan dokumen resmi negara tanpa prosedur retensi arsip.
+
+**14. Kunci: B | Urutan skor: B (5) – D (4) – A (3) – E (2) – C (1)**
+
+- **B (5):** Proaktif, berbasis data teknis yang jelas, dan disampaikan melalui jalur resmi untuk mendukung perbaikan layanan digital.
+- **D (4):** Tidak merusak sistem, namun tidak memberikan kontribusi perbaikan sama sekali.
+- **A (3):** Bersikap apatis (*silo mentality*) terhadap kualitas layanan instansi.
+- **E (2):** Mengubah sistem produksi tanpa otorisasi sangat berisiko menyebabkan *downtime* atau celah keamanan.
+- **C (1):** Mencemarkan citra instansi di ruang publik alih-alih melapor lewat saluran internal.
+
+**15. Kunci: C | Urutan skor: C (5) – A (4) – B (3) – D (2) – E (1)**
+
+- **C (5):** Desain pembelajaran TIK paling efektif — relevan dengan pekerjaan nyata, berbasis praktik langsung, dan berkelanjutan pasca-lokakarya.
+- **A (4):** Informatif tetapi terlalu teoritis sehingga sulit langsung diterapkan oleh semua pegawai.
+- **B (3):** Komunikasi satu arah yang minim retensi keterampilan praktis.
+- **D (2):** Lepas tangan dari peran penyusun materi lokakarya.
+- **E (1):** Diskriminatif terhadap pegawai yang paling membutuhkan peningkatan literasi digital.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 5]

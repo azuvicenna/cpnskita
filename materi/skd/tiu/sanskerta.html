@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahasa Sanskerta — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bahasa Sanskerta</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Kosakata · EYD V
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bahasa Sanskerta
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Kosakata, bentuk terikat, angka serapan, kaidah penulisan EYD Edisi V, semboyan lembaga, serta 15 soal latihan dan pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+> **Catatan Kisi-Kisi SKD CPNS 2026:** Berdasarkan **KepmenPANRB Nomor 674 Tahun 2026** (ditetapkan 20 November 2026), **Sanskerta bukan subtes tersendiri di TIU**. Kemampuan Verbal TIU resmi hanya mencakup **silogisme, penalaran induktif, dan analitis** (analogi kata serta sinonim/antonim sudah tidak tercantum). Materi serapan Sanskerta ini tetap berguna untuk memperkaya kosakata pada soal *try out* / TPA lama serta menunjang subtes **TWK** (khususnya **Bahasa Indonesia / kebahasaan**, ejaan **EYD Edisi V**, dan semboyan negara/lembaga).
+
+## 1. Bentuk Terikat & Imbuhan Serapan Sanskerta
+
+| **Bentuk Terikat** | **Makna Dasar** | **Contoh Kata** |
+| --- | --- | --- |
+| **`a-`** | tidak, tanpa | `amerta` (tidak dapat mati; abadi) |
+| **`adi-`** | utama, sangat maju, luar biasa | `adidaya`, `adikuasa` |
+| **`maha-`** | besar, agung | `Mahakuasa`, `Maha Pengasih`, `mahabijaksana` |
+| **`manca-`** | beragam, luar | `mancanegara`, `mancawarna` |
+| **`nir-`** | tanpa, tidak ada | `nirmala` (tanpa cacat cela), `nirkabel`, `nirselera`, `nirlaba` |
+| **`pari-`** | sekeliling, seluruh | *(sebagai bentuk terikat resmi dalam EYD V)* |
+| **`pasca-`** | sesudah, setelah | `pascasarjana`, `pascapandemi` |
+| **`pra-`** | sebelum, pendahuluan | `prasekolah`, `pranikah`, `pranatal`, `prabayar` |
+| **`pramu-`** | pelayan, penyedia jasa *(Sanskerta/Jawa Kuno)* | `pramugari`, `pramuniaga`, `pramuwisma`, `pramusaji` |
+| **`purna-`** | selesai, sudah habis, penuh | *(bentuk terikat penanda masa selesai/penuh)* |
+| **`swa-`** | sendiri | `swakelola`, `swatantra`, `swasembada`, `swalayan`, `swausaha` |
+| **`tuna-`** | mengalami cacat/kekurangan, kehilangan, tidak punya | `tunanetra`, `tunadaksa`, `tunawisma`, `tunakarya` |
+| **`-wan`, `-wati`, `-man`** *(akhiran)* | pelaku, orang yang bergerak/ahli di bidang tertentu | `wartawan` |
+
+### Daftar Kata `tuna-` yang Sering Jadi Jebakan
+
+| **Kata** | **Arti Menurut KBBI** | **Kata** | **Arti Menurut KBBI** |
+| --- | --- | --- | --- |
+| **`tunaaksara`** | tidak dapat membaca dan menulis (buta huruf) | **`tunalaras`** | cacat suara dan nada |
+| **`tunadaksa`** | cacat tubuh | **`tunanetra`** | tidak dapat melihat (buta) |
+| **`tunaganda`** | cacat lebih dari satu (fisik dan mental) | **`tunarungu`** | tidak dapat mendengar (tuli) |
+| **`tunagizi`** | kurang atau rendah kandungan gizinya | **`tunasusila`** | tidak mempunyai susila |
+| **`tunagrahita`** | cacat pikiran; lemah daya tangkap | **`tunawicara`** | tidak dapat berbicara (bisu) |
+| **`tunakarya`** | tidak mempunyai pekerjaan | **`tunawisma`** | tidak mempunyai tempat tinggal (gelandangan) |
+
+## 2. Bilangan (Angka) Serapan Sanskerta
+
+| **Nilai** | **Bentuk Terikat** | **Contoh Penggunaan** |
+| --- | --- | --- |
+| **1** | **`eka-`** | `ekabahasa`, `ekamatra` |
+| **2** | **`dwi-`** | `dwifungsi`, `dwiwarna`, `dwibahasa` |
+| **3** | **`tri-`** | `tridarma`, `triwulan`, `trikora` |
+| **4** | **`catur-`** | `caturwulan`, `caturjalma` |
+| **5** | **`panca-`** | `Pancasila`, `pancaindra`, `pancalomba` |
+| **6** | **`sad-`** | `sadrasa` |
+| **7** | **`sapta-`** | `Saptamarga`, `saptapesona` |
+| **8** | **`asta-`** | `astabrata`, `astagatra` |
+| **9** | **`nawa-`** | `Nawacita`, `nawasanga` |
+| **10** | **`dasa-`** | `dasawarsa`, `dasadarma` |
+
+> **Catatan Urutan Angka:** Tidak seperti bahasa Indonesia (dari nilai terbesar ke terkecil), penyebutan bilangan majemuk dalam bahasa Sanskerta disusun **dari satuan terkecil ke terbesar**.
+
+## 3. Kaidah Penulisan Bentuk Terikat (EYD Edisi V)
+
+1. **Ditulis serangkai** jika diikuti kata dasar bahasa Indonesia:
+   - `nirkabel`, `pascasarjana`, `pascapandemi`, `prasekolah`, `prabayar`, `swakelola`, `dwibahasa`.
+2. **Diberi tanda hubung (`-`)** jika diikuti:
+   - Kata berhuruf awal **kapital** atau singkatan (pola umum EYD V, contoh: `non-Indonesia`, `non-ASEAN`).
+   - Kata asing **bercetak miring** (contoh: `pasca-`*reshuffle*).
+3. **Tetap serangkai saat mendapat imbuhan/konfiks:** contoh pola `menonaktifkan`, `pengawahamaan`.
+4. **Aturan khusus `maha-` (untuk nama atau sifat Tuhan):**
+   - Diikuti **kata dasar** → **serangkai** (`Mahakuasa`, `Mahabesar`, `Mahaadil`, `Mahamulia`, `Mahasuci`) — **kecuali `Maha Esa`** (ditulis terpisah!).
+   - Diikuti **kata turunan/berimbuhan** → **terpisah** dengan huruf awal kapital (`Maha Pengasih`, `Maha Penyayang`, `Maha Pengampun`, `Maha Mengetahui`).
+
+## 4. Bank Kosakata Serapan Sanskerta Populer
+
+| **Kata Serapan** | **Bentuk Asal** | **Makna / Padanan KBBI** |
+| --- | --- | --- |
+| **`adidaya`** | *adi- + daya* | sangat maju dengan luar biasa (sinonim: `adikuasa`) |
+| **`amerta`** | *amṛta* | tidak dapat mati, abadi, tidak terlupakan |
+| **`angkasa`** | *ākāśa* | langit |
+| **`anugerah`** | *anugraha* | pemberian |
+| **`bahtera`** | *vahitra* | kapal |
+| **`bausastra`** | *bahuśāstra* | kamus (buku rujukan makna kata) |
+| **`bayangkara`** | *bhayaṃkara* | penjaga |
+| **`bayu`** | *vāyu* | angin |
+| **`begawan`** | *bhagavān* | orang suci |
+| **`belantara`** | *vanāntara* | hutan |
+| **`bencana`** | *vāñcana* | malapetaka |
+| **`binasa`** | *vināśa* | hancur |
+| **`bisa`** *(1)* | *viṣa* | racun |
+| **`bupati`** | *bhūpati* | raja *(makna asal; kini kepala daerah kabupaten)* |
+| **`busana`** | *bhūṣaṇa* | pakaian bagus |
+| **`cakrawala`** | *cakravāla* | lengkung langit, ufuk, kaki langit, horizon |
+| **`caraka`** | *caraka* | duta |
+| **`cedera`** | *chidra* | luka |
+| **`cengkerama`** | *caṅkrama* | bersantai |
+| **`dirgahayu`** | *dīrghāyuṣa* | berumur panjang *(ditujukan ke negara/organisasi)* |
+| **`dirgantara`** | *digantara* | angkasa, segala sesuatu yang ada di atas (langit) |
+| **`harsa`** | *harṣa* | sukacita |
+| **`harta`** | *artha* | uang, kekayaan material |
+| **`jaksa`** | *adhyakṣa* | penuntut dalam mahkamah pengadilan |
+| **`jasa`** | *yaśa* | perbuatan terpuji |
+| **`jatmika`** | *adhyātmika* | hormat |
+| **`jelata`** | *janatā* | rakyat |
+| **`jelita`** | *lalita* | cantik |
+| **`jumantara`** | *vyomāntara* | langit, udara |
+| **`kawi`** | *kāvya* | penyair |
+| **`kendi`** | *kuṇḍi* | bejana air |
+| **`nirmala`** | *nirmala* | tanpa cacat cela, bersih, suci, tidak bernoda |
+| **`nirwana`** | *nirvāṇa* | ketenteraman sempurna, tempat kebebasan, surga |
+| **`pramugari`** | *pramu- + gari* | pelayan di kapal terbang |
+| **`pramuniaga`** | *pramu- + niaga* | pelayan toko |
+| **`pramuwisma`** | *pramu- + wisma* | pembantu rumah tangga |
+| **`swatantra`** | *sva- + tantra* | pemerintahan sendiri, otonomi |
+
+## 5. Semboyan Lembaga & Catatan Asal-Usul
+
+| **Instansi / Negara** | **Semboyan** | **Arti & Catatan** |
+| --- | --- | --- |
+| **TNI (keseluruhan)** | *Tri Dharma Eka Karma* | pengabdian tiga matra dalam satu jiwa, tekad, dan semangat perjuangan (`tri` = tiga, `dharma` = pengabdian, `eka` = satu, `karma` = perjuangan) |
+| **TNI AD** | *Kartika Eka Paksi* | burung gagah perkasa tanpa tanding menjunjung cita-cita tinggi (`kartika` = bintang, `eka` = satu, `paksi` = burung) |
+| **TNI AL** | *Jalesveva Jayamahe* | di lautan kita jaya |
+| **TNI AU** | *Swa Bhuwana Paksa* | sayap tanah air (`swa` = sendiri/aku sendiri, `bhuwana` = dunia/tanah air, `paksa` = sayap/pelindung) |
+| **Polri** | *Rastra Sewakottama* | pelayan utama bangsa (`rastra` = bangsa/rakyat, `sewakottama` = pelayan terbaik) |
+| **Indonesia** | *Bhinneka Tunggal Ika* | **Koreksi umum:** bukan murni dari kitab Sanskerta, melainkan kutipan bahasa **Jawa Kuno** (dengan serapan kosakata Sanskerta) dari *Kakawin Sutasoma* bab 139.5 karya **Mpu Tantular** (abad ke-14) |
+
+## 6. Latihan Soal (15 Soal)
+
+*(Target waktu: 7–10 menit.)*
+
+**1.** Kata `dasawarsa` mengandung unsur bilangan Sanskerta `dasa-` yang berarti ...
+
+- A. 10
+- B. 5
+- C. 7
+- D. 8
+- E. 12
+
+**2.** Pasangan angka Sanskerta untuk bentuk terikat `asta-` dan `nawa-` secara berturut-turut adalah ...
+
+- A. 6 dan 7
+- B. 7 dan 8
+- C. 8 dan 9
+- D. 8 dan 10
+- E. 9 dan 10
+
+**3.** Menurut KBBI, arti kata `nirmala` adalah ...
+
+- A. Keadaan dan ketenteraman sempurna; surga
+- B. Tanpa cacat cela; bersih; suci
+- C. Tidak mencari keuntungan
+- D. Tanpa menggunakan kabel
+- E. Tidak mempunyai tempat tinggal
+
+**4.** Menurut KBBI, istilah `tunagrahita` merujuk pada ...
+
+- A. Tidak dapat melihat
+- B. Cacat tubuh
+- C. Tidak dapat mendengar
+- D. Cacat pikiran; lemah daya tangkap
+- E. Tidak dapat berbicara
+
+**5.** Pasangan kata berunsur `tuna-` dan artinya yang **TIDAK** tepat adalah ...
+
+- A. `tunadaksa` — cacat tubuh
+- B. `tunakarya` — tidak mempunyai pekerjaan
+- C. `tunaaksara` — buta huruf
+- D. `tunawicara` — tidak dapat berbicara
+- E. `tunalaras` — tidak mempunyai tempat tinggal
+
+**6.** Arti kata `swatantra` menurut KBBI adalah ...
+
+- A. Pemerintahan sendiri; otonomi
+- B. Memenuhi kebutuhan sendiri
+- C. Pengelolaan secara mandiri
+- D. Melayani diri sendiri
+- E. Usaha milik sendiri
+
+**7.** Padanan makna yang tepat untuk kata `pramuwisma` menurut KBBI adalah ...
+
+- A. Pelayan toko
+- B. Pelayan di kapal terbang
+- C. Pembantu rumah tangga
+- D. Penyaji makanan
+- E. Penjual jasa perjalanan
+
+**8.** Makna kata `amerta` dalam KBBI adalah ...
+
+- A. Sementara
+- B. Abadi; tidak dapat mati
+- C. Terbatas
+- D. Fana
+- E. Semu
+
+**9.** Kata serapan `bausastra` dalam bahasa Indonesia berarti ...
+
+- A. Penyair
+- B. Raja
+- C. Kapal
+- D. Kamus
+- E. Penjaga
+
+**10.** Penggunaan kata `dirgahayu` yang **tepat** sesuai maknanya dalam KBBI adalah ...
+
+- A. Selamat memperingati Dirgahayu HUT ke-81 RI.
+- B. Dirgahayu HUT ke-81 Republik Indonesia.
+- C. Hari ulang tahun dirgahayu ke-81 RI.
+- D. Semoga HUT RI semakin dirgahayu.
+- E. Dirgahayu Republik Indonesia!
+
+**11.** Pasangan kata serapan Sanskerta dan artinya berikut yang **tepat** adalah ...
+
+- A. `kawi` — penyair
+- B. `bahtera` — hutan
+- C. `belantara` — kapal
+- D. `caraka` — penyair
+- E. `harsa` — kesedihan
+
+**12.** Penulisan bentuk terikat `maha-` yang seluruhnya **benar** sesuai EYD Edisi V adalah ...
+
+- A. Tuhan Yang Mahaesa, Mahakuasa, dan Maha Pengasih
+- B. Tuhan Yang Maha Esa, Maha Kuasa, dan Maha Pengasih
+- C. Tuhan Yang Maha Esa, Mahakuasa, dan Maha Pengasih
+- D. Tuhan Yang Maha Esa, Mahakuasa, dan Mahapengasih
+- E. Tuhan Yang Mahaesa, Maha Kuasa, dan Mahapengasih
+
+**13.** Penulisan bentuk terikat serapan Sanskerta yang **TIDAK** tepat menurut EYD Edisi V adalah ...
+
+- A. `pascasarjana`
+- B. `prabayar`
+- C. `nirkabel`
+- D. `swakelola`
+- E. `pasca sarjana`
+
+**14.** Makna dari semboyan TNI Angkatan Udara `Swa Bhuwana Paksa` adalah ...
+
+- A. Di lautan kita jaya
+- B. Burung gagah perkasa tanpa tanding menjunjung cita-cita tinggi
+- C. Pelayan utama bangsa
+- D. Sayap tanah air
+- E. Pengabdian tiga matra dalam satu jiwa dan perjuangan
+
+**15.** Pernyataan yang **tepat** mengenai asal-usul semboyan negara `Bhinneka Tunggal Ika` adalah ...
+
+- A. Berasal murni dari kitab Weda dalam bahasa Sanskerta
+- B. Dikutip dari *Kakawin Sutasoma* karya Mpu Tantular dalam bahasa Jawa Kuno
+- C. Berasal dari kitab *Negarakertagama* karya Mpu Prapanca dalam bahasa Melayu Kuno
+- D. Diciptakan pertama kali pada kongres Sumpah Pemuda tahun 1928
+- E. Merupakan terjemahan langsung dari semboyan TNI `Tri Dharma Eka Karma`
+
+## 7. Kunci & Pembahasan
+
+<details>
+<summary>Lihat Kunci &amp; Pembahasan Lengkap (Soal 1–15)</summary>
+
+1. **A (10)** — `Dasa-` berarti `10`, sehingga `dasawarsa` berarti kurun waktu `10` tahun.
+2. **C (8 dan 9)** — Urutan bilangan Sanskerta: `sad` (`6`), `sapta` (`7`), **`asta` (`8`)**, **`nawa` (`9`)**, `dasa` (`10`).
+3. **B (Tanpa cacat cela; bersih; suci)** — Bentuk terikat `nir-` berarti *tanpa/tidak ada*. Menurut KBBI, **`nirmala`** berarti *tanpa cacat cela; bersih; suci; tidak bernoda*. *(Opsi A merujuk pada `nirwana`, opsi C pada `nirlaba`, opsi D pada `nirkabel`, dan opsi E pada `tunawisma`.)*
+4. **D (Cacat pikiran; lemah daya tangkap)** — Menurut KBBI, `tunagrahita` berarti *cacat pikiran; lemah daya tangkap*. Opsi A = `tunanetra`, B = `tunadaksa`, C = `tunarungu`, E = `tunawicara`.
+5. **E (`tunalaras` — tidak mempunyai tempat tinggal)** — Pasangan yang salah adalah opsi E: **`tunalaras`** berarti *cacat suara dan nada*, sedangkan tidak mempunyai tempat tinggal disebut **`tunawisma`**.
+6. **A (Pemerintahan sendiri; otonomi)** — Menurut KBBI, `swatantra` (`swa-` = sendiri) berarti *pemerintahan sendiri; otonomi*. Opsi B = `swasembada`, C = `swakelola`, D = `swalayan`, E = `swausaha`.
+7. **C (Pembantu rumah tangga)** — Bentuk terikat `pramu-` berarti *pelayan/penyedia jasa*. Menurut KBBI, `pramuwisma` adalah *pembantu rumah tangga*. Opsi A = `pramuniaga`, B = `pramugari`, D = `pramusaji`.
+8. **B (Abadi; tidak dapat mati)** — `Amerta` (`a-` = tidak) dalam KBBI berarti *tidak dapat mati; abadi; tidak terlupakan*. Opsi A dan D merupakan lawan maknanya.
+9. **D (Kamus)** — `Bausastra` (`bahuśāstra`) dalam KBBI berarti *kamus* (buku rujukan yang menerangkan makna kata-kata).
+10. **E (Dirgahayu Republik Indonesia!)** — Menurut KBBI, `dirgahayu` berarti *berumur panjang* dan ditujukan kepada negara atau organisasi yang memperingati hari jadinya. Menulis *Dirgahayu HUT* tidak tepat karena yang didoakan berumur panjang adalah **Republik Indonesia**, bukan hari ulang tahunnya.
+11. **A (`kawi` — penyair)** — `Kawi` memang berarti *penyair*. Pasangan lain terbalik atau salah: `bahtera` = kapal, `belantara` = hutan, `caraka` = duta, `harsa` = sukacita.
+12. **C (Tuhan Yang Maha Esa, Mahakuasa, dan Maha Pengasih)** — Aturan EYD Edisi V untuk `maha-` yang merujuk sifat/nama Tuhan:
+    - Diikuti kata **dasar** → **serangkai** (`Mahakuasa`).
+    - Pengecualian khusus kata **`esa`** → **terpisah** (`Maha Esa`).
+    - Diikuti kata **berimbuhan/turunan** → **terpisah** (`Maha Pengasih`).
+13. **E (`pasca sarjana`)** — Sesuai EYD Edisi V, bentuk terikat yang diikuti kata dasar bahasa Indonesia berhuruf kecil wajib ditulis **serangkai**, sehingga yang baku adalah **`pascasarjana`**, bukan `pasca sarjana`.
+14. **D (Sayap tanah air)** — `Swa Bhuwana Paksa` adalah semboyan TNI AU yang berarti *sayap tanah air*. Opsi A = `Jalesveva Jayamahe` (TNI AL), B = `Kartika Eka Paksi` (TNI AD), C = `Rastra Sewakottama` (Polri), E = `Tri Dharma Eka Karma` (TNI secara keseluruhan).
+15. **B (Dikutip dari *Kakawin Sutasoma* karya Mpu Tantular dalam bahasa Jawa Kuno)** — *Bhinneka Tunggal Ika* berasal dari *Kakawin Sutasoma* (bab 139.5) karya Mpu Tantular pada abad ke-14. Bahasanya adalah **Jawa Kuno** (yang memang menyerap banyak kosakata dari bahasa Sanskerta), bukan murni dari kitab Weda.
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

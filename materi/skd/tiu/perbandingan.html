@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perbandingan — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Perbandingan</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Perbandingan
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Perbandingan
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar rasio dan perbandingan berantai, senilai vs berbalik nilai, perbandingan majemuk (S–O–W), variasi kasus TIU, 15 soal latihan, serta kunci dan pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep Dasar Rasio & Perbandingan Berantai
+
+**Perbandingan (rasio)** adalah cara membandingkan dua besaran atau lebih yang **sejenis** dalam satuan yang sama, ditulis $a : b$ atau $\frac{a}{b}$.
+
+- **Aturan wajib:** samakan satuan terlebih dahulu sebelum menyederhanakan (misal cm dengan km, menit dengan jam, lusin dengan buah).
+- **Rasio diketahui Jumlah ($J$):**
+
+    $$A = \frac{a}{a + b} \times J \qquad B = \frac{b}{a + b} \times J$$
+
+- **Rasio diketahui Selisih ($S$):**
+
+    $$A = \frac{a}{\vert{}a - b\vert{}} \times S \qquad B = \frac{b}{\vert{}a - b\vert{}} \times S$$
+
+    *(Gunakan $\vert{}a - b\vert{}$ pada penyebut; jika ditanya selisih dari jumlah, langsung hitung $\frac{\vert{}a - b\vert{}}{a + b} \times J$.)*
+
+- **Perbandingan Berantai (3 Variabel):** jika diketahui $A : B$ dan $B : C$, **samakan angka pembanding $B$** menggunakan KPK-nya.
+    - *Contoh:* $A : B = 2 : 3$ dan $B : C = 4 : 5$. KPK dari $3$ dan $4$ adalah $12$:
+
+        $$A : B = 8 : 12 \quad \text{dan} \quad B : C = 12 : 15 \Rightarrow A : B : C = 8 : 12 : 15$$
+
+## 2. Perbandingan Senilai vs Berbalik Nilai
+
+Dua jenis utama perbandingan ini ditentukan oleh arah perubahan kedua variabel:
+
+| **Jenis** | **Ciri Arah Perubahan** | **Cara Kerja** | **Rumus Inti** | **Contoh Kasus TIU** |
+| --- | --- | --- | --- | --- |
+| **Senilai (Lurus)** | Variabel 1 **naik**, Variabel 2 **ikut naik** (dan sebaliknya) | **Kali silang** | $$\frac{a_1}{a_2} = \frac{b_1}{b_2}$$ | Jarak & bensin, jumlah barang & harga, banyak pekerja & hasil produksi |
+| **Berbalik Nilai (Terbalik)** | Variabel 1 **naik**, Variabel 2 **justru turun** (dan sebaliknya) | **Kali lurus (sejajar)** | $$a_1 \times b_1 = a_2 \times b_2$$ | Pekerja & lama waktu selesai, kecepatan & waktu tempuh, jumlah hewan & lama habis pakan |
+
+> **Cara cepat mengenali di ruang ujian:** bayangkan skenario ekstrem. *"Kalau pekerjanya saya tambah jadi $100$ orang, proyek selesai makin lama atau makin cepat?"* — makin cepat (berlawanan arah) $\rightarrow$ **berbalik nilai**.
+
+## 3. Perbandingan Majemuk / Gabungan (S–O–W)
+
+Jika soal melibatkan **tiga variabel sekaligus** — misalnya **Subjek ($S$)** (pekerja/mesin), **Waktu ($W$)** (hari/jam), dan **Objek/Hasil ($O$)** (unit barang/luas/panjang jalan) — jangan selesaikan dengan dua kali perbandingan terpisah. Langsung pakai satu rumus **S–O–W**:
+
+$$\frac{S_1 \times W_1}{O_1} = \frac{S_2 \times W_2}{O_2}$$
+
+Jika ada rincian **lama jam kerja per hari ($j$)** selain jumlah hari ($h$), cukup kalikan di bagian pembilang:
+
+$$\frac{S_1 \times h_1 \times j_1}{O_1} = \frac{S_2 \times h_2 \times j_2}{O_2}$$
+
+*(Logika pembilang-penyebut: **Subjek** dan **Waktu** berada di atas karena saling berbalik nilai; **Objek/Hasil** berada di bawah karena senilai dengan Subjek dan Waktu.)*
+
+## 4. Variasi Kasus Favorit TIU CPNS
+
+### A. Proyek Terhenti & Tambahan Pekerja
+
+Untuk proyek yang dijadwalkan selesai oleh $P_{\text{awal}}$ pekerja namun terhenti selama $t_{\text{henti}}$ hari di tengah jalan, gunakan rumus cepat **tambahan pekerja** ($\Delta P$) agar tetap selesai tepat waktu:
+
+$$\Delta P = \frac{P_{\text{awal}} \times t_{\text{henti}}}{t_{\text{sisa tersedia}}}$$
+
+*(Dengan $t_{\text{sisa tersedia}} = t_{\text{target awal}} - t_{\text{sudah dikerjakan}} - t_{\text{henti}}$.)*
+
+Untuk kasus umum (ada pergantian pekerja bertahap atau target dipercepat), pakai konsep **beban kerja (orang-hari)**:
+
+$$\text{Total Beban} = P_{\text{awal}} \times t_{\text{target}} \qquad \text{Sisa Pekerja yang Dibutuhkan} = \frac{\text{Total Beban} - \text{Beban Selesai}}{t_{\text{sisa tersedia}}}$$
+
+### B. Persediaan Pakan Ternak
+
+Sama persis dengan konsep beban kerja, ubah menjadi **ekor-hari**:
+
+$$\text{Sisa Pakan} = (\text{Jumlah Awal}) \times (\text{Sisa Hari Awal}) \qquad \text{Sisa Hari Baru} = \frac{\text{Sisa Pakan}}{\text{Jumlah Hewan Baru}}$$
+
+### C. Kerja Bersama & Keran / Pipa
+
+Laju kerja selalu berbentuk **pecahan kebalikan waktu ($\frac{1}{T}$)**, bukan menjumlahkan waktunya langsung:
+
+- **Gabungan 3 subjek (atau lebih):**
+
+    $$\frac{1}{T_{\text{gabungan}}} = \frac{1}{T_A} + \frac{1}{T_B} + \frac{1}{T_C}$$
+
+- **Trik cepat 2 subjek:**
+
+    $$T_{\text{gabungan}} = \frac{T_A \times T_B}{T_A + T_B}$$
+
+- **Ada keran pembuangan / kebocoran:** laju pembuangan diberi tanda minus ($-$):
+
+    $$\frac{1}{T_{\text{total}}} = \frac{1}{T_{\text{isi}}} - \frac{1}{T_{\text{buang}}}$$
+
+- **Bekerja bertahap (ada yang berhenti/ditutup):** hitung dulu bagian selesai tahap 1 ($\text{waktu} \times \text{laju}_1$), kurangkan dari $1$ (pekerjaan utuh) untuk mendapat sisa bagian, lalu bagi sisa bagian dengan $\text{laju}_2$.
+
+### D. Perbandingan Umur
+
+Prinsip utamanya: **selisih umur dua orang selalu tetap** di masa lalu, sekarang, maupun masa depan. Gunakan pemisalan faktor pengali $k$:
+
+- Jika perbandingan sekarang $a : b$, tulis sebagai $ak$ dan $bk$.
+- Untuk kondisi $t$ tahun lalu gunakan $ak - t$ dan $bk - t$; untuk $t$ tahun mendatang gunakan $ak + t$ dan $bk + t$.
+- Susun persamaan perbandingan baru lalu **kali silang** untuk mencari $k$.
+
+### E. Rasio Berubah karena Penambahan / Pengurangan
+
+- **Kedua besaran berubah berbeda** (misal $L + 6$ dan $P - 5$): gunakan pemisalan $ak$ dan $bk$, susun persamaan rasio baru $\frac{ak + p}{bk - q} = \frac{c}{d}$, lalu kali silang.
+- **Hanya satu zat berubah (soal campuran):** kunci zat yang **volumenya tidak berubah**. Cari dulu volume konstan tersebut, lalu jadikan acuan angka rasio baru untuk mencari volume zat lainnya.
+
+### F. Skala Peta, Denah, & Luas
+
+- **Jarak:** $\text{Skala} = \frac{\text{Jarak Peta}}{\text{Jarak Sebenarnya}}$ (patokan wajib: $1\text{ km} = 100.000\text{ cm}$, $1\text{ m} = 100\text{ cm}$).
+- **Luas dengan skala $1 : s$:** jangan hanya dikali $s$, melainkan dikali **$s^2$**:
+
+    $$\text{Luas Sebenarnya} = \text{Luas Peta} \times s^2$$
+
+    *(Patokan konversi luas: $1\text{ m}^2 = 10.000\text{ cm}^2$, $1\text{ ha} = 10.000\text{ m}^2$.)*
+
+## 5. Jebakan Klasik Soal Perbandingan
+
+1. **Tertukar kali silang vs kali lurus** pada soal berbalik nilai (pekerja dan waktu malah dikali silang).
+2. **Salah baca pertanyaan proyek:** diminta **tambahan pekerja** ($\Delta P$), tetapi dijawab **total pekerja** ($P_{\text{akhir}}$) — atau sebaliknya.
+3. **Lupa mengkuadratkan skala pada soal luas**, atau salah mengonversi $1\text{ m}^2$ menjadi $100\text{ cm}^2$ (seharusnya $10.000\text{ cm}^2$).
+4. **Menjumlahkan langsung waktu kerja bersama** atau mengambil rata-ratanya (misal A butuh $12$ hari dan B butuh $12$ hari dianggap gabungan $12$ hari atau $24$ hari, padahal $6$ hari).
+5. **Menganggap perbandingan $A + x$ bisa langsung dijumlahkan ke angka rasio** tanpa pemisalan variabel pengali $k$.
+6. **Berhenti di nilai $k$ atau umur sekarang**, padahal soal menanyakan umur $n$ tahun yang akan datang atau waktu total sejak awal (bukan waktu tambahan saja).
+
+## Latihan 15 Soal TIU Perbandingan
+
+*Komposisi: Soal 1–5 (Dasar), Soal 6–10 (Menengah), Soal 11–15 (Sulit/HOTS).*
+
+**1.** Perbandingan banyak kelereng Arman dan Budi adalah $5 : 7$. Jika jumlah kelereng mereka berdua adalah $96$ butir, berapa **selisih** banyak kelereng mereka?
+
+A. $8$ butir
+
+B. $12$ butir
+
+C. $16$ butir
+
+D. $24$ butir
+
+E. $40$ butir
+
+**2.** Sebuah mobil menghabiskan $6$ liter bensin untuk menempuh jarak $72\text{ km}$. Berapa liter bensin yang dibutuhkan mobil tersebut untuk menempuh jarak $108\text{ km}$ dengan kondisi berkendara yang sama?
+
+A. $8$ liter
+
+B. $9$ liter
+
+C. $10$ liter
+
+D. $11$ liter
+
+E. $12$ liter
+
+**3.** Suatu pekerjaan direncanakan selesai dalam waktu $20$ hari oleh $12$ orang pekerja. Jika pekerjaan tersebut harus diselesaikan lebih cepat dalam waktu $15$ hari, berapa banyak **pekerja yang dibutuhkan**?
+
+A. $4$ orang
+
+B. $9$ orang
+
+C. $14$ orang
+
+D. $16$ orang
+
+E. $18$ orang
+
+**4.** Perbandingan uang Rani dan Sinta adalah $2 : 3$, sedangkan perbandingan uang Sinta dan Tono adalah $4 : 5$. Jika jumlah uang mereka bertiga adalah Rp140.000, berapa besar uang Tono?
+
+A. Rp32.000
+
+B. Rp48.000
+
+C. Rp50.000
+
+D. Rp56.000
+
+E. Rp60.000
+
+**5.** Sebidang tanah berbentuk persegi panjang digambar pada denah berskala $1 : 200$ dengan ukuran panjang $6\text{ cm}$ dan lebar $4\text{ cm}$. Luas tanah **sebenarnya** adalah...
+
+A. $96\text{ m}^2$
+
+B. $48\text{ m}^2$
+
+C. $240\text{ m}^2$
+
+D. $480\text{ m}^2$
+
+E. $960\text{ m}^2$
+
+**6.** Seorang peternak memiliki persediaan pakan yang cukup untuk $30$ ekor itik selama $20$ hari. Setelah $5$ hari berlalu, ia membeli lagi $15$ ekor itik tambahan. Berapa hari lagi sisa persediaan pakan tersebut akan habis?
+
+A. $8$ hari
+
+B. $10$ hari
+
+C. $12$ hari
+
+D. $13\frac{1}{3}$ hari
+
+E. $15$ hari
+
+**7.** Sebuah proyek pembangunan dijadwalkan selesai dalam $36$ hari oleh $15$ orang pekerja. Setelah bekerja selama $12$ hari, proyek terpaksa dihentikan selama $6$ hari karena kendala pasokan material. Agar proyek tetap selesai tepat waktu, berapa banyak **tambahan** pekerja yang diperlukan?
+
+A. $3$ orang
+
+B. $4$ orang
+
+C. $5$ orang
+
+D. $15$ orang
+
+E. $20$ orang
+
+**8.** Sebanyak $6$ orang penjahit mampu menghasilkan $90$ potong kemeja dalam waktu $5$ hari. Jika tersedia $8$ orang penjahit dengan kemampuan kerja yang sama, berapa banyak kemeja yang dapat dihasilkan dalam waktu $6$ hari?
+
+A. $108$ potong
+
+B. $120$ potong
+
+C. $136$ potong
+
+D. $144$ potong
+
+E. $160$ potong
+
+**9.** Pekerjaan perbaikan jaringan dapat diselesaikan oleh Ani sendiri dalam $12$ hari, Budi sendiri dalam $15$ hari, dan Citra sendiri dalam $20$ hari. Jika ketiganya bekerja bersama-sama, pekerjaan tersebut akan selesai dalam waktu...
+
+A. $5$ hari
+
+B. $6$ hari
+
+C. $12$ hari
+
+D. $15\frac{2}{3}$ hari
+
+E. $47$ hari
+
+**10.** Saat ini, perbandingan umur ayah dan umur anaknya adalah $5 : 2$. Delapan tahun yang akan datang, perbandingan umur mereka menjadi $2 : 1$. Jumlah umur ayah dan anak **8 tahun yang akan datang** adalah...
+
+A. $56$ tahun
+
+B. $60$ tahun
+
+C. $64$ tahun
+
+D. $68$ tahun
+
+E. $72$ tahun
+
+**11.** Perbandingan banyak siswa laki-laki dan perempuan dalam suatu komunitas awalnya adalah $3 : 5$. Setelah $6$ siswa laki-laki bergabung dan $5$ siswa perempuan keluar, perbandingan banyak siswa laki-laki dan perempuan berubah menjadi $4 : 5$. Berapa **selisih** banyak siswa perempuan dan laki-laki pada awalnya?
+
+A. $10$ orang
+
+B. $20$ orang
+
+C. $30$ orang
+
+D. $50$ orang
+
+E. $80$ orang
+
+**12.** Sebuah bak kosong dapat diisi penuh oleh **Keran A** dalam waktu $6$ jam dan oleh **Keran B** dalam waktu $12$ jam. Di dasar bak terdapat **Keran Pembuangan C** yang dapat mengosongkan bak penuh dalam waktu $8$ jam. Ketiga keran dibuka bersamaan sejak bak kosong; tepat setelah $4$ jam, Keran B ditutup sementara Keran A dan C tetap dibiarkan terbuka. Berapa **total waktu sejak awal** hingga bak tersebut terisi penuh?
+
+A. $8$ jam
+
+B. $10$ jam
+
+C. $12$ jam
+
+D. $14$ jam
+
+E. $16$ jam
+
+**13.** Sebuah pabrik menargetkan perakitan $180$ unit mesin selesai dalam $10$ hari oleh $12$ teknisi yang bekerja $6$ jam per hari. Jika pabrik menerima pesanan $270$ unit mesin yang harus selesai dalam $9$ hari dengan jam kerja $8$ jam per hari, berapa **tambahan teknisi** yang dibutuhkan (dengan kemampuan kerja sama)?
+
+A. $3$ orang
+
+B. $4$ orang
+
+C. $6$ orang
+
+D. $8$ orang
+
+E. $15$ orang
+
+**14.** Sebuah wadah berisi $40$ liter larutan campuran sirop dan air dengan perbandingan **$3 : 5$**. Berapa liter **air murni** yang harus ditambahkan ke dalam wadah tersebut agar perbandingan sirop dan air berubah menjadi **$1 : 3$**?
+
+A. $10$ liter
+
+B. $15$ liter
+
+C. $20$ liter
+
+D. $25$ liter
+
+E. $45$ liter
+
+**15.** Sebuah perusahaan ekspedisi hendak menyortir **$1.200$ paket** dan membandingkan performa tiga tim (produktivitas per pekerja per jam di dalam masing-masing tim konstan, tetapi berbeda antartim):
+
+- **Tim P:** $6$ pekerja mampu menyortir $150$ paket dalam $5$ jam.
+- **Tim Q:** $8$ pekerja mampu menyortir $240$ paket dalam $4$ jam.
+- **Tim R:** $10$ pekerja mampu menyortir $420$ paket dalam $7$ jam.
+
+Jika setiap tim sama-sama menurunkan **$12$ pekerja** untuk menyortir $1.200$ paket, urutan tim dari waktu penyelesaian **paling cepat ke paling lambat** adalah...
+
+A. P – Q – R
+
+B. P – R – Q
+
+C. Q – P – R
+
+D. Q – R – P
+
+E. R – Q – P
+
+## Kunci Jawaban & Pembahasan
+
+**Rekap Kunci Jawaban:**
+
+1. C | 2. B | 3. D | 4. E | 5. A | 6. B | 7. C | 8. D | 9. A | 10. E | 11. B | 12. E | 13. A | 14. C | 15. D
+
+**1. Jawaban: C ($16$ butir)**
+
+- Jumlah rasio $= 5 + 7 = 12$; selisih rasio $= 7 - 5 = 2$.
+- $$\text{Selisih} = \frac{2}{12} \times 96 = \frac{1}{6} \times 96 = 16\text{ butir}$$
+- *(Cek: Arman $= 40$, Budi $= 56$, jumlah $96$, selisih $16$. Opsi E adalah jebakan menjawab banyak kelereng Arman.)*
+
+**2. Jawaban: B ($9$ liter)**
+
+- Perbandingan senilai (jarak naik, bensin naik):
+
+    $$\frac{6}{x} = \frac{72}{108} \Rightarrow x = 6 \times \frac{108}{72} = 6 \times \frac{3}{2} = 9\text{ liter}$$
+
+- *(Cara cepat: $1$ liter menempuh $\frac{72}{6} = 12\text{ km}$, sehingga $108 \div 12 = 9$ liter.)*
+
+**3. Jawaban: D ($16$ orang)**
+
+- Perbandingan berbalik nilai (waktu lebih cepat, pekerja harus lebih banyak):
+
+    $$12 \times 20 = P_2 \times 15 \Rightarrow P_2 = \frac{240}{15} = 16\text{ orang}$$
+
+- *(Opsi A adalah jebakan tambahan pekerja saja; opsi B adalah jebakan memakai kali silang senilai.)*
+
+**4. Jawaban: E (Rp60.000)**
+
+- Samakan rasio Sinta (KPK dari $3$ dan $4$ adalah $12$):
+    - Rani : Sinta $= 2 : 3 = 8 : 12$
+    - Sinta : Tono $= 4 : 5 = 12 : 15$
+    - Gabungan: Rani : Sinta : Tono $= 8 : 12 : 15$ (jumlah rasio $= 35$).
+- $$\text{Uang Tono} = \frac{15}{35} \times 140.000 = 15 \times 4.000 = \text{Rp60.000}$$
+- *(Opsi A adalah uang Rani; opsi B adalah uang Sinta.)*
+
+**5. Jawaban: A ($96\text{ m}^2$)**
+
+- Ubah panjang dan lebar ke ukuran sebenarnya terlebih dahulu:
+    - $p = 6 \times 200 = 1.200\text{ cm} = 12\text{ m}$
+    - $l = 4 \times 200 = 800\text{ cm} = 8\text{ m}$
+- Luas sebenarnya $= 12 \times 8 = \mathbf{96\text{ m}^2}$.
+- *(Dengan rumus luas: $24\text{ cm}^2 \times 200^2 = 960.000\text{ cm}^2 = 96\text{ m}^2$. Opsi B dan E adalah jebakan lupa mengkuadratkan skala atau salah konversi satuan luas.)*
+
+**6. Jawaban: B ($10$ hari)**
+
+- Setelah $5$ hari berjalan, sisa pakan cukup untuk $30$ itik selama $20 - 5 = 15$ hari.
+- Sisa stok pakan $= 30 \times 15 = 450$ itik-hari.
+- Jumlah itik sekarang $= 30 + 15 = 45$ ekor.
+- Sisa hari $= \frac{450}{45} = \mathbf{10\text{ hari}}$.
+- *(Opsi D adalah jebakan membagi stok awal $600$ dengan $45$; opsi E adalah total hari dari awal $5 + 10$.)*
+
+**7. Jawaban: C ($5$ orang)**
+
+- Sisa waktu tersedia $= 36 - 12 - 6 = 18$ hari.
+- Gunakan rumus cepat tambahan pekerja:
+
+    $$\Delta P = \frac{P_{\text{awal}} \times t_{\text{henti}}}{t_{\text{sisa tersedia}}} = \frac{15 \times 6}{18} = \frac{90}{18} = \mathbf{5\text{ orang}}$$
+
+- *(Cek beban: total $540$, selesai $180$, sisa $360 \div 18 = 20$ pekerja total $\rightarrow$ tambahan $20 - 15 = 5$. Opsi E adalah jebakan total pekerja akhir.)*
+
+**8. Jawaban: D ($144$ potong)**
+
+- Gunakan perbandingan majemuk **S–O–W**:
+
+    $$\frac{6 \times 5}{90} = \frac{8 \times 6}{O_2} \Rightarrow \frac{1}{3} = \frac{48}{O_2} \Rightarrow O_2 = 3 \times 48 = \mathbf{144\text{ potong}}$$
+
+- *(Cara cepat: produktivitas $= \frac{90}{6 \times 5} = 3$ potong/orang/hari $\rightarrow 8 \times 6 \times 3 = 144$. Opsi A lupa ganti pekerja; opsi B lupa ganti hari.)*
+
+**9. Jawaban: A ($5$ hari)**
+
+- Jumlahkan laju kerja bersama (gunakan KPK $12, 15, 20$ yaitu $60$):
+
+    $$\frac{1}{T} = \frac{1}{12} + \frac{1}{15} + \frac{1}{20} = \frac{5 + 4 + 3}{60} = \frac{12}{60} = \frac{1}{5} \Rightarrow T = \mathbf{5\text{ hari}}$$
+
+- *(Opsi D adalah jebakan rata-rata biasa; opsi E adalah jebakan menjumlahkan waktu secara langsung.)*
+
+**10. Jawaban: E ($72$ tahun)**
+
+- Misalkan umur sekarang: Ayah $= 5k$, Anak $= 2k$.
+- Kondisi $8$ tahun yang akan datang:
+
+    $$\frac{5k + 8}{2k + 8} = \frac{2}{1} \Rightarrow 5k + 8 = 4k + 16 \Rightarrow k = 8$$
+
+- Umur sekarang: Ayah $= 40$ tahun, Anak $= 16$ tahun.
+- Umur $8$ tahun lagi: Ayah $= 48$ tahun, Anak $= 24$ tahun $\rightarrow$ jumlah $= 48 + 24 = \mathbf{72\text{ tahun}}$.
+- *(Opsi A adalah jumlah umur sekarang; opsi C hanya menambah $8$ tahun sekali saja.)*
+
+**11. Jawaban: B ($20$ orang)**
+
+- Misalkan awalnya $L = 3k$ dan $P = 5k$.
+- Setelah perubahan:
+
+    $$\frac{3k + 6}{5k - 5} = \frac{4}{5} \Rightarrow 5(3k + 6) = 4(5k - 5)$$
+
+    $$15k + 30 = 20k - 20 \Rightarrow 5k = 50 \Rightarrow k = 10$$
+
+- Selisih awal: $(5 - 3)k = 2 \times 10 = \mathbf{20\text{ orang}}$.
+- *(Opsi C adalah $L$ awal; opsi D adalah $P$ awal; opsi E adalah jumlah awal.)*
+
+**12. Jawaban: E ($16$ jam)**
+
+- Laju per jam (penyebut KPK $6, 12, 8$ adalah $24$): $A = +\frac{4}{24}$, $B = +\frac{2}{24}$, $C = -\frac{3}{24}$.
+- **Tahap 1 ($4$ jam pertama, A + B + C terbuka):**
+    - Laju gabungan $= \frac{4 + 2 - 3}{24} = \frac{3}{24} = \frac{1}{8}$ bak/jam.
+    - Bagian terisi $= 4 \times \frac{1}{8} = \frac{1}{2}$ bak; sisa kosong $= \frac{1}{2}$ bak.
+- **Tahap 2 (B ditutup, tinggal A + C):**
+    - Laju gabungan $= \frac{4 - 3}{24} = \frac{1}{24}$ bak/jam.
+    - Waktu tahap 2 $= \frac{1/2}{1/24} = 12$ jam.
+- Total waktu sejak awal $= 4 + 12 = \mathbf{16\text{ jam}}$.
+- *(Opsi A adalah jebakan jika Keran B tidak ditutup; opsi C berhenti di waktu tambahan tahap 2.)*
+
+**13. Jawaban: A ($3$ orang)**
+
+- Gunakan perbandingan majemuk lengkap dengan jam kerja per hari:
+
+    $$\frac{12 \times 10 \times 6}{180} = \frac{P_2 \times 9 \times 8}{270} \Rightarrow \frac{720}{180} = \frac{72 P_2}{270}$$
+
+    $$4 = \frac{72 P_2}{270} \Rightarrow 72 P_2 = 1.080 \Rightarrow P_2 = 15\text{ teknisi}$$
+
+- Tambahan teknisi $= 15 - 12 = \mathbf{3\text{ orang}}$.
+- *(Opsi D adalah jebakan melupakan perubahan jam kerja dari $6$ ke $8$ jam; opsi E berhenti di total teknisi.)*
+
+**14. Jawaban: C ($20$ liter)**
+
+- Awal ($40$ liter, total rasio $3 + 5 = 8$):
+    - Sirop $= \frac{3}{8} \times 40 = 15$ liter; Air $= \frac{5}{8} \times 40 = 25$ liter.
+- Karena yang ditambahkan hanya air murni, **volume sirop tetap $15$ liter**.
+- Pada rasio baru sirop : air $= 1 : 3$: $1$ bagian $= 15$ liter $\Rightarrow$ air yang dibutuhkan $= 3 \times 15 = 45$ liter.
+- Tambahan air $= 45 - 25 = \mathbf{20\text{ liter}}$.
+- *(Opsi E adalah jebakan menjawab total air akhir.)*
+
+**15. Jawaban: D (Q – R – P)**
+
+- Hitung produktivitas per pekerja per jam, lalu kalikan $12$ pekerja:
+    - **Tim P:** $\frac{150}{6 \times 5} = 5$ paket/org/jam $\rightarrow 12 \times 5 = 60$ paket/jam $\rightarrow$ waktu $= \frac{1.200}{60} = \mathbf{20\text{ jam}}$.
+    - **Tim Q:** $\frac{240}{8 \times 4} = 7{,}5$ paket/org/jam $\rightarrow 12 \times 7{,}5 = 90$ paket/jam $\rightarrow$ waktu $= \frac{1.200}{90} = \mathbf{13\text{ jam } 20\text{ menit}}$.
+    - **Tim R:** $\frac{420}{10 \times 7} = 6$ paket/org/jam $\rightarrow 12 \times 6 = 72$ paket/jam $\rightarrow$ waktu $= \frac{1.200}{72} = \mathbf{16\text{ jam } 40\text{ menit}}$.
+- Urutan dari **paling cepat ke paling lambat**: **Q – R – P**.
+- *(Opsi E adalah jebakan memilih Tim R sebagai yang tercepat hanya karena jumlah total paket $420$ terlihat paling besar.)*
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

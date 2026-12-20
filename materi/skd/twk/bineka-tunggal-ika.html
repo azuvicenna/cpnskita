@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhinneka Tunggal Ika — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bhinneka Tunggal Ika</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Pilar Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bhinneka Tunggal Ika
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Etimologi dan makna filosofis, sejarah penetapan dan landasan hukum, prinsip dasar, konsep sosiologis keberagaman, paham penghambat, serta latihan soal HOTS.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Bhinneka Tunggal Ika
+
+### 1. Etimologi, Naskah Asal, dan Makna Filosofis
+
+Semboyan **Bhinneka Tunggal Ika** berasal dari bahasa Jawa Kuno dan dipetik dari **Kakawin Sutasoma** karya **Mpu Tantular**, yang digubah pada masa keemasan Majapahit di bawah pemerintahan Prabu Rajasanagara (Hayam Wuruk), diperkirakan antara tahun 1365–1389. Karya sastra ini aslinya menyampaikan pesan toleransi antarumat beragama—khususnya antara penganut **Hindu-Siwa** dan **Buddha**.
+
+Perhatikan bentuk fisik naskah lontar yang menyimpan kutipan tersebut berikut ini: aksara ditorehkan pada lembaran daun lontar yang diikat benang sebagai arsip sastra klasik Nusantara.
+
+Secara morfologis, *bhinneka* merupakan gabungan kata ***bhinna*** (beragam/berbeda-beda) dan ***ika*** (itu), ***tunggal*** berarti *satu*, dan ***ika*** berarti *itu*. Kutipan lengkapnya terdapat pada **pupuh 139 bait 5**:
+
+| **Teks Jawa Kuno** | **Alih Bahasa** |
+| --- | --- |
+| *Rwāneka dhātu winuwus Buddha Wiswa,* | Konon Buddha dan Siwa merupakan dua zat yang berbeda. |
+| *Bhinnêki rakwa ring apan kena parwanosen,* | Mereka memang berbeda, tetapi bagaimanakah bisa dikenali? |
+| *Mangka ng Jinatwa kalawan Śiwatatwa tunggal,* | Sebab kebenaran Jina (Buddha) dan Siwa adalah tunggal, |
+| ***Bhinnêka tunggal ika tan hana dharma mangrwa.*** | **Berbeda-beda manunggal menjadi satu, tidak ada kebenaran yang mendua.** |
+
+Frasa penutup ***"tan hana dharma mangrwa"*** (*tidak ada kebenaran/pengabdian yang mendua*) inilah fondasi filosofis bahwa keragaman ekspresi keyakinan maupun budaya tidak boleh memecah belah komitmen terhadap kebenaran dan tujuan bersama.
+
+### 2. Sejarah Penetapan dan Landasan Hukum
+
+Penggubahan Kakawin Sutasoma
+
+Abad ke-14 (1365–1389)
+
+Mpu Tantular menulis *Kakawin Sutasoma* di era Majapahit pada masa Prabu Rajasanagara (Hayam Wuruk), memuat bait *Bhinneka tunggal ika tan hana dharma mangrwa* sebagai seruan toleransi Hindu-Siwa dan Buddha.
+
+Pengusulan Menjadi Semboyan Lambang Negara
+
+1945 – Awal 1950
+
+Konsep persatuan dalam keberagaman mengemuka sejak perumusan kemerdekaan. Saat perancangan lambang negara oleh Panitia Lambang Negara (diketuai Mohammad Yamin dengan koordinator Sultan Hamid II), pembicaraan Soekarno, Hatta, dan Sultan Hamid II menetapkan penggantian pita merah putih menjadi semboyan *Bhinneka Tunggal Ika*, lalu gambar Garuda Pancasila disempurnakan secara teknis oleh Dirk Rühl Jr. dan dilukis kembali oleh Dullah.
+
+Peresmian Pertama di Sidang Kabinet RIS
+
+11 Februari 1950
+
+Garuda Pancasila yang mencengkeram pita bertuliskan *Bhinneka Tunggal Ika* resmi digunakan untuk pertama kalinya sebagai lambang negara pada Sidang Kabinet Republik Indonesia Serikat (RIS).
+
+PP Nomor 66 Tahun 1951 tentang Lambang Negara
+
+17 Oktober 1951
+
+Ditetapkan pada 17 Oktober 1951 dan diundangkan 28 November 1951 (berlaku surut sejak 17 Agustus 1950). **Pasal 5** menetapkan semboyan huruf Latin bertuliskan *BHINNEKA TUNGGAL IKA* di bawah lambang negara.
+
+Amandemen Kedua UUD 1945
+
+7–18 Agustus 2000
+
+Bhinneka Tunggal Ika dikukuhkan langsung dalam konstitusi melalui **Pasal 36A**. Pada amandemen yang sama, ditambahkan pula pengakuan masyarakat hukum adat dan identitas budaya melalui **Pasal 18B ayat (2)** dan **Pasal 28I ayat (3)**.
+
+Amandemen Keempat UUD 1945
+
+1–11 Agustus 2002
+
+Menyempurnakan **Pasal 32** menjadi dua ayat yang menjamin pemajuan kebudayaan nasional dan peliharaan bahasa daerah sebagai kekayaan budaya nasional.
+
+UU Nomor 24 Tahun 2009
+
+2009
+
+Mengatur secara rinci Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan—termasuk bentuk Garuda Pancasila dan pita semboyan (**Pasal 46**), larangan penodaan atau penyalahgunaan (**Pasal 57**), serta sanksi pidana (**Pasal 68**).
+
+**Peta Pasal dan Regulasi Kunci untuk Ujian TWK:**
+
+| **Dasar Hukum** | **Substansi Utama** |
+| --- | --- |
+| **Pasal 36A UUD 1945** | Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika. |
+| **Pasal 18B ayat (2) UUD 1945** | Negara mengakui dan menghormati kesatuan-kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya **sepanjang masih hidup** dan sesuai perkembangan masyarakat serta **prinsip NKRI**, yang diatur dalam UU. |
+| **Pasal 28I ayat (3) UUD 1945** | Identitas budaya dan hak masyarakat tradisional dihormati selaras dengan perkembangan zaman dan peradaban. |
+| **Pasal 32 ayat (1) UUD 1945** | Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat memelihara dan mengembangkan nilai budayanya. |
+| **Pasal 32 ayat (2) UUD 1945** | Negara menghormati dan memelihara **bahasa daerah** sebagai kekayaan budaya nasional. |
+| **UU No. 24 Tahun 2009 (Pasal 46, 57, 68)** | Mengatur bentuk Garuda Pancasila dan pita semboyan; melarang perusakan/penodaan, pemakaian ukuran salah, atau peniruan untuk logo pribadi/partai/perusahaan (ancaman maksimal penjara 5 tahun atau denda Rp500 juta). |
+
+### 3. Prinsip Dasar, Implementasi, dan Realitas Keberagaman
+
+Indonesia memiliki skala kemajemukan sangat besar: data Sensus Penduduk BPS 2010 mencatat **1.340 suku bangsa** (terbesar Jawa sekitar 40,22% dan Sunda 15,50%), sedangkan data Badan Bahasa Kemendikdasmen mencatat **718 bahasa daerah** dengan persebaran terbanyak di wilayah timur Indonesia.
+
+Untuk mengelola keberagaman tersebut tanpa memicu konflik, Bhinneka Tunggal Ika bertumpu pada **empat prinsip pokok**:
+
+1. ***Common Denominator* (Persamaan Dasar):** Mencari nilai persamaan yang dimiliki bersama di tengah beragam perbedaan untuk dijadikan pegangan pemersatu bangsa.
+2. **Tidak Bersifat Sektarian dan Eksklusif (Inklusif):** Tidak mengutamakan kepentingan satu golongan saja; kelompok mayoritas tidak boleh memaksakan kehendak kepada kelompok minoritas.
+3. **Tidak Bersifat Formalistis:** Bukan sekadar slogan di upacara atau simbol permukaan, melainkan diwujudkan lewat rasa hormat, saling percaya, kasih sayang, dan kerukunan nyata.
+4. **Bersifat Konvergen (Bukan Divergen):** Perbedaan yang muncul diarahkan menuju titik temu dan kesepahaman demi persatuan, bukan diperlebar menjadi perpecahan.
+
+**Bentuk Implementasi Praktis:** bersikap inklusif, mengakomodasi sifat pluralistik, tidak mencari menangnya sendiri, mengutamakan musyawarah untuk mufakat, serta dilandasi kasih sayang dan rela berkorban.
+
+### 4. Konsep Sosiologis, Interaksi Budaya, dan Integrasi
+
+Soal TWK modern kerap menggabungkan nilai kebangsaan dengan istilah sosiologi keberagaman:
+
+- **Tiga Bentuk Integrasi Sosial:**
+    - **Integrasi Normatif:** Penyatuan karena berlakunya norma atau kesepakatan nilai bersama di masyarakat (contoh: kesepakatan menjunjung semboyan Bhinneka Tunggal Ika dan Pancasila).
+    - **Integrasi Fungsional:** Penyatuan karena saling membutuhkan peran/fungsi tertentu (contoh: petani sayur di dataran tinggi, nelayan pesisir, dan pedagang lintas suku yang bergantung dalam rantai pasar).
+    - **Integrasi Koersif:** Penyatuan karena adanya paksaan atau kekuasaan dari pihak berwenang (rapuh karena mudah pecah ketika paksaan menghilang).
+- **Pola Pertemuan Budaya:**
+    - **Asimilasi:** Peleburan dua budaya atau lebih yang melahirkan budaya baru dan **menghilangkan** ciri asli budaya lama.
+    - **Akulturasi:** Perpaduan dua budaya yang menghasilkan unsur baru **tanpa menghilangkan** kepribadian/ciri khas budaya asli (contoh: arsitektur rumah ibadah yang memadukan ornamen lokal Nusantara).
+    - **Amalgamasi:** Penyatuan kelompok berbeda melalui perkawinan campuran lintas suku, ras, atau budaya.
+    - **Difusi:** Penyebaran unsur kebudayaan dari satu masyarakat ke masyarakat lain.
+- **Pluralisme, Multikulturalisme, dan Sinkretisme:**
+    - **Pluralisme:** Pengakuan objektif bahwa masyarakat terdiri atas berbagai kelompok yang berbeda.
+    - **Multikulturalisme:** Pengakuan sekaligus **penghargaan setara** terhadap hak hidup dan pelestarian identitas setiap kelompok budaya.
+    - **Sinkretisme:** Pencampuran doktrin dua agama/kepercayaan berbeda menjadi ajaran baru *(jebakan klasik: Bhinneka Tunggal Ika **bukan** sinkretisme)*.
+
+### 5. Paham Penghambat dan Pola Jebakan HOTS
+
+| **Istilah / Jebakan** | **Makna Inti** | **Cara Membedakan Cepat di Soal** |
+| --- | --- | --- |
+| **Etnosentrisme** | Menilai budaya lain memakai tolok ukur budayanya sendiri dan menganggapnya lebih unggul | Kata kunci: *meremehkan adat/logat lain berdasarkan standar kelompok sendiri* |
+| **Primordialisme** | Ikatan emosional/loyalitas kuat terhadap identitas bawaan sejak lahir (suku, daerah, agama) | Positif bila menjaga tradisi; **negatif** bila dipakai membenarkan nepotisme/favoritisme kedaerahan |
+| **Chauvinisme** | Mengagungkan bangsa/negara sendiri secara berlebihan hingga memandang rendah bangsa lain | Beda dari nasionalisme sehat yang tetap menghormati bangsa lain |
+| **Xenofobia** | Ketakutan atau kebencian irasional terhadap orang, budaya, atau hal yang berasal dari luar/asing | Kata kunci: *fobia/anti-asing tanpa dasar objektif* |
+| **Stereotip** | Pelabelan/generalisasi kaku (sering kali menyederhanakan) terhadap sifat suatu kelompok | Tahap **pikiran/label**: contoh "orang daerah X pasti keras" |
+| **Prasangka (*Prejudice*)** | Sikap atau penilaian negatif tanpa bukti objektif terhadap kelompok tertentu | Tahap **sikap/perasaan**: curiga atau tidak suka lebih dulu |
+| **Diskriminasi** | **Tindakan nyata** memperlakukan seseorang secara tidak adil karena identitasnya | Tahap **perilaku/kebijakan**: menolak layanan atau lowongan karena suku/agama |
+| **Penyeragaman vs Persatuan** | Asumsi keliru bahwa bersatu berarti seluruh warga harus memiliki adat/bahasa seragam | Bhinneka Tunggal Ika = **kesatuan dalam keragaman**, bukan penghapusan identitas lokal |
+
+## II. 15 Soal Latihan HOTS TWK Bhinneka Tunggal Ika
+
+**1.** Dalam *Kakawin Sutasoma*, kutipan *Bhinneka tunggal ika tan hana dharma mangrwa* ditulis oleh Mpu Tantular di tengah masyarakat Majapahit yang menganut agama Hindu-Siwa dan Buddha. Makna filosofis paling dalam dari frasa *tan hana dharma mangrwa* bagi kehidupan berbangsa di Indonesia masa kini adalah...
+
+- A. Seluruh ajaran agama dan kepercayaan di Indonesia harus dilebur menjadi satu sistem ibadah nasional
+- B. Walaupun bentuk ekspresi keyakinan dan budaya beragam, tidak ada kebenaran dan pengabdian luhur yang saling bertentangan untuk tujuan persatuan
+- C. Pemerintah wajib memilih satu tradisi terbesar sebagai tolok ukur resmi guna mencegah perbedaan tafsir masyarakat
+- D. Masyarakat adat diperbolehkan meniadakan hukum negara apabila bertentangan dengan kitab kuno daerahnya
+- E. Hanya dua keyakinan mayoritas yang diakui secara penuh oleh negara demi stabilitas sosial
+
+**2.** Sebuah komunitas penggemar olahraga hendak mendaftarkan logo klubnya yang meniru bentuk utuh burung Garuda Pancasila dengan mengganti pita semboyan menjadi nama klub tersebut. Berdasarkan ketentuan perundang-undangan tentang lambang negara di Indonesia, tindakan tersebut...
+
+- A. Diperbolehkan selama logo klub mencantumkan jumlah bulu yang sama persis dengan aslinya
+- B. Dilarang hanya oleh Peraturan Pemerintah Nomor 66 Tahun 1951 tanpa sanksi pidana
+- C. Diizinkan sepanjang mendapat persetujuan tertulis dari pemerintah daerah tempat klub berdiri
+- D. Dilarang berdasarkan Pasal 57 UU Nomor 24 Tahun 2009 dan diancam sanksi pidana sebagaimana Pasal 68
+- E. Diperbolehkan karena lambang negara bersifat bebas digunakan untuk aktivitas komersial maupun hobi
+
+**3.** Dalam rapat forum warga lintas agama dan suku untuk merancang program penanggulangan banjir tahunan, perdebatan sempat memanas akibat perbedaan tradisi masing-masing kelompok. Seorang tokoh masyarakat kemudian mengajak seluruh peserta berfokus pada nilai kesamaan yang dijunjung semua pihak, yaitu keselamatan keluarga, gotong royong, dan lingkungan yang sehat. Strategi ini mencerminkan penerapan prinsip Bhinneka Tunggal Ika, yakni...
+
+- A. *Common denominator*
+- B. Integrasi koersif
+- C. Etnosentrisme positif
+- D. Asimilasi struktural
+- E. Sinkretisme sosial
+
+**4.** Pengelola sebuah kawasan perumahan baru yang mayoritas penghuninya berasal dari satu latar belakang agama menetapkan aturan sepihak yang melarang warga minoritas menyelenggarakan peringatan keagamaan di dalam ruang rumah pribadinya sendiri, walaupun tidak menimbulkan kebisingan atau gangguan ketertiban umum. Kebijakan tersebut bertentangan secara langsung dengan prinsip Bhinneka Tunggal Ika bahwa...
+
+- A. Semboyan negara harus diterapkan secara divergen guna memisahkan ruang hidup tiap golongan
+- B. Budaya lokal wajib digantikan oleh standar budaya nasional yang seragam
+- C. Setiap kelompok harus membentuk peraturan otonom sendiri tanpa tunduk pada hukum negara
+- D. Kepentingan sosial hanya bisa diukur dari kesuksesan kegiatan ekonomi warga
+- E. Bhinneka Tunggal Ika tidak bersifat sektarian dan eksklusif sehingga mayoritas tidak boleh memaksakan kehendak kepada minoritas
+
+**5.** Sebuah kantor pemerintahan rutin mewajibkan pegawainya mengenakan pakaian adat daerah setiap hari peringatan nasional dan selalu memasang spanduk bertema toleransi di lobi kantor. Namun, saat melayani masyarakat, sebagian petugas tetap bersikap ketus kepada warga yang kurang fasih berbahasa Indonesia baku dan mendahulukan pemohon yang satu daerah asal. Kondisi ini menunjukkan kegagalan penerapan prinsip Bhinneka Tunggal Ika yang disebut...
+
+- A. Tidak bersifat inklusif dalam penyusunan jadwal piket
+- B. Bersifat konvergen secara berlebihan dalam pelayanan publik
+- C. Tidak bersifat formalistis, karena persatuan direduksi menjadi seremoni simbolis tanpa penghayatan sikap nyata
+- D. Mengedepankan integrasi fungsional yang merugikan anggaran daerah
+- E. Menolak keberadaan bahasa daerah sebagai bagian dari budaya nasional
+
+**6.** Menjelang pemilihan kepala desa, dua kelompok pemuda di media sosial saling melempar ejekan yang memancing ketegangan antardusun. Alih-alih ikut memprovokasi atau mendiamkan polarisasi agar masing-masing kelompok menutup diri, karang taruna menginisiasi dialog tatap muka untuk merumuskan pakta kampanye damai dan kegiatan kerja bakti bersama. Pendekatan karang taruna ini sejalan dengan sifat Bhinneka Tunggal Ika yang...
+
+- A. Eksklusif dan tertutup terhadap pihak luar
+- B. Formalistis karena cukup dituangkan dalam tanda tangan spanduk
+- C. Divergen karena mempertegas garis batas antardusun
+- D. Konvergen karena mengarahkan perbedaan menuju titik temu dan kesepahaman bersama
+- E. Primordial karena memprioritaskan kemenangan dusun berpenduduk terbanyak
+
+**7.** Sebuah masyarakat hukum adat di pedalaman masih menjalankan sistem musyawarah adat turun-temurun untuk mengatur pengelolaan hutan ulayat secara lestari tanpa melanggar hukum nasional. Namun, suatu rancangan proyek daerah berencana menghapus seluruh hak tradisional tersebut dengan alasan penyeragaman administrasi desa. Berdasarkan Pasal 18B ayat (2) UUD 1945, sikap negara yang paling tepat adalah...
+
+- A. Mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak tradisionalnya sepanjang masih hidup dan sesuai perkembangan masyarakat serta prinsip NKRI
+- B. Menghapus seluruh hak adat secara otomatis karena hanya hukum tertulis pusat yang boleh berlaku di Indonesia
+- C. Membiarkan masyarakat adat melepaskan diri dari yurisdiksi hukum NKRI secara penuh
+- D. Mewajibkan seluruh desa lain di Indonesia menerapkan hukum adat dari pedalaman tersebut
+- E. Menyerahkan pengakuan masyarakat adat sepenuhnya kepada keputusan investor proyek tanpa undang-undang
+
+**8.** Untuk mempercepat modernisasi pendidikan, sebuah sekolah swasta melarang keras penggunaan bahasa daerah bahkan saat jam istirahat dan menghapus muatan lokal aksara daerah karena dianggap menghambat kemampuan bersaing siswa di tingkat global. Kebijakan ini kurang tepat apabila ditinjau dari amanat Pasal 32 ayat (2) UUD 1945 karena...
+
+- A. Bahasa daerah berkedudukan lebih tinggi daripada Bahasa Indonesia dalam sidang resmi negara
+- B. Bahasa Indonesia wajib digantikan oleh bahasa daerah dalam ujian nasional
+- C. Sekolah dilarang keras mengajarkan bahasa asing di lingkungan pendidikan dasar
+- D. Setiap daerah wajib memiliki satu bahasa yang sama demi kemudahan administrasi
+- E. Negara menghormati dan memelihara bahasa daerah sebagai bagian dari kekayaan budaya nasional
+
+**9.** Seorang aktivis mengusulkan agar seluruh umat beragama di kampungnya merayakan satu ritual doa gabungan yang menyatukan tata cara peribadatan dari berbagai agama menjadi satu ajaran baru demi membuktikan kerukunan. Jika dievaluasi berdasarkan pemahaman tepat tentang Bhinneka Tunggal Ika, usulan tersebut mengandung kekeliruan konsep karena...
+
+- A. Bhinneka Tunggal Ika hanya berlaku pada ranah suku bangsa, bukan perbedaan agama
+- B. Bhinneka Tunggal Ika menuntut penghormatan terhadap keberagaman keyakinan masing-masing, bukan melakukan sinkretisme yang mencampuradukkan doktrin agama
+- C. Kerukunan antarumat beragama seharusnya dicapai dengan memisahkan tempat tinggal tiap pemeluk agama
+- D. Setiap ajaran agama wajib diseragamkan terlebih dahulu oleh pemerintah pusat sebelum dijalankan warga
+- E. Perbedaan tata cara ibadah merupakan sumber konflik yang harus disembunyikan dari ruang publik
+
+**10.** Pembangunan sebuah bangunan publik di pesisir Jawa menggabungkan lengkungan arsitektur modern dengan ukiran motif lokal serta bentuk atap joglo tradisional sehingga keduanya tampak serasi tanpa menghilangkan ciri khas masing-masing unsur budaya. Fenomena interaksi sosial budaya tersebut merupakan contoh dari...
+
+- A. Asimilasi
+- B. Amalgamasi
+- C. Akulturasi
+- D. Xenofobia
+- E. Diskriminasi
+
+**11.** Saat ditugaskan ke sebuah provinsi baru sebagai ASN, Dika menilai adat makan bersama masyarakat setempat sebagai kebiasaan "kurang beradab dan ketinggalan zaman" semata-mata karena berbeda dari tata cara makan di daerah asalnya yang ia anggap paling ideal. Sikap yang ditunjukkan Dika secara tepat dikategorikan sebagai...
+
+- A. Chauvinisme
+- B. Xenofobia
+- C. Amalgamasi
+- D. Etnosentrisme
+- E. Multikulturalisme
+
+**12.** Seorang pembuat konten media sosial mengklaim bahwa bangsa Indonesia adalah ras paling unggul di dunia sekaligus berulang kali menghina kecerdasan, tradisi, dan martabat warga negara asing demi meraup simpati penonton nasional. Sikap tersebut menyimpang dari semangat kebangsaan inklusif Bhinneka Tunggal Ika karena telah bergeser menjadi...
+
+- A. Chauvinisme
+- B. Patriotisme
+- C. Nasionalisme humanis
+- D. Integrasi normatif
+- E. Difusi budaya
+
+**13.** Di sebuah kantor layanan administrasi, seorang petugas menolak memproses berkas milik pemohon dari luar pulau yang memiliki logat bicara berbeda, meskipun seluruh syarat dokumen pemohon tersebut lengkap dan sah menurut aturan, sambil mendahulukan pemohon lain yang berasal dari daerah yang sama dengan petugas. Perbuatan petugas tersebut merupakan bentuk...
+
+- A. Stereotip semata karena baru sebatas pelabelan dalam pikiran
+- B. Akulturasi layanan publik berbasis kearifan lokal
+- C. Integrasi fungsional antara petugas dan pemohon
+- D. Difusi norma birokrasi lintas wilayah
+- E. Diskriminasi, karena telah terwujud dalam tindakan nyata membedakan perlakuan tanpa alasan objektif
+
+**14.** Di sebuah pasar induk kota besar, pedagang sayur asal dataran tinggi Jawa Barat, pemasok rempah dari Sumatra, penjual ikan asal Sulawesi, serta pembeli dari berbagai latar belakang etnis bekerja sama setiap hari dengan tertib karena masing-masing saling bergantung untuk memenuhi kebutuhan usaha dan rumah tangga. Pola persatuan yang terbentuk dari saling ketergantungan peran tersebut disebut...
+
+- A. Integrasi koersif
+- B. Asimilasi paksa
+- C. Integrasi fungsional
+- D. Primordialisme terpadu
+- E. Sektarianisme ekonomi
+
+**15.** Seorang kepala daerah mengusulkan kebijakan agar seluruh kecamatan di wilayahnya menghapus perayaan panen adat lokal masing-masing dan menggantinya dengan satu festival seragam buatan dinas, dengan alasan bahwa keragaman tradisi berpotensi melemahkan rasa persatuan daerah. Evaluasi paling tepat terhadap kebijakan tersebut berdasarkan hakikat Bhinneka Tunggal Ika adalah...
+
+- A. Tepat, karena persatuan sejati hanya dapat tercipta bila seluruh ekspresi lokal diseragamkan
+- B. Keliru, karena Bhinneka Tunggal Ika memaknai persatuan sebagai kesatuan dalam keberagaman, bukan penyeragaman yang menghapus identitas lokal
+- C. Tepat, sesuai Pasal 32 ayat (1) UUD 1945 yang memerintahkan penghapusan tradisi lama
+- D. Keliru hanya jika festival seragam tersebut membutuhkan anggaran lebih besar daripada festival adat
+- E. Tepat, karena budaya daerah merupakan ancaman utama terhadap integrasi nasional
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **B** | 6 | **D** | 11 | **D** |
+| 2 | **D** | 7 | **A** | 12 | **A** |
+| 3 | **A** | 8 | **E** | 13 | **E** |
+| 4 | **E** | 9 | **B** | 14 | **C** |
+| 5 | **C** | 10 | **C** | 15 | **B** |
+
+1. **Jawaban: B.** *Tan hana dharma mangrwa* berarti tidak ada kebenaran yang mendua. Secara filosofis dalam konteks kebangsaan, perbedaan ekspresi agama dan budaya tidak meniadakan komitmen bersama pada nilai kebenaran dan persatuan. Opsi A keliru karena mengarah pada sinkretisme/peleburan agama.
+2. **Jawaban: D.** Pasal 57 huruf c UU No. 24 Tahun 2009 secara tegas melarang pembuatan lambang perseorangan, partai politik, perkumpulan, organisasi, atau perusahaan yang sama maupun menyerupai Lambang Negara, dengan ancaman pidana pada Pasal 68 (paling lama 5 tahun penjara atau denda Rp500 juta).
+3. **Jawaban: A.** ***Common denominator*** berarti menemukan titik kesamaan prinsipil (keselamatan bersama dan gotong royong) di tengah keberagaman latar belakang kelompok untuk dijadikan fondasi persatuan.
+4. **Jawaban: E.** Prinsip **tidak bersifat sektarian dan eksklusif** mengharuskan sikap inklusif dan melarang kelompok mayoritas memaksakan kehendaknya kepada kelompok minoritas dalam kehidupan berbangsa maupun bertetangga.
+5. **Jawaban: C.** Ketika toleransi hanya dijalankan sebatas atribut seremonial (baju adat, spanduk) tetapi sikap harian petugas masih diskriminatif, artinya penerapan Bhinneka Tunggal Ika terjebak menjadi **formalistis**.
+6. **Jawaban: D.** **Konvergen** berarti perbedaan yang ada diarahkan menyatu ke titik temu kesepahaman bersama. Lawannya adalah *divergen* (opsi C) yang justru memperlebar jarak perpecahan.
+7. **Jawaban: A.** Sesuai **Pasal 18B ayat (2) UUD 1945**, negara mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya sepanjang masih hidup dan sesuai dengan perkembangan masyarakat serta prinsip NKRI, yang diatur dalam undang-undang. Opsi C keliru karena hak adat tetap berada dalam bingkai NKRI.
+8. **Jawaban: E.** **Pasal 32 ayat (2) UUD 1945** secara eksplisit mewajibkan negara menghormati dan memelihara **bahasa daerah** sebagai kekayaan budaya nasional. Penguatan kemampuan bahasa global tidak boleh dilakukan dengan mematikan bahasa daerah.
+9. **Jawaban: B.** Menyatukan doktrin dan ritual berbagai agama menjadi ajaran baru disebut **sinkretisme**. Toleransi sejati dalam bingkai Bhinneka Tunggal Ika adalah menghormati hak setiap pemeluk agama menjalankan ajarannya masing-masing tanpa mencampuradukkan keyakinan.
+10. **Jawaban: C.** **Akulturasi** terjadi ketika dua unsur budaya atau lebih berpadu menghasilkan bentuk baru **tanpa menghilangkan ciri khas budaya asal** (motif lokal dan atap joglo tetap tampak utuh). Sebaliknya, *asimilasi* (opsi A) menghilangkan ciri khas budaya asli.
+11. **Jawaban: D.** Menilai tradisi kelompok lain menggunakan tolok ukur budayanya sendiri dan memandang budaya sendiri paling benar disebut **etnosentrisme**. Opsi A (*chauvinisme*) merujuk pada pengagungan *bangsa/negara* secara ekstrem sambil merendahkan bangsa lain.
+12. **Jawaban: A.** **Chauvinisme** adalah bentuk cinta tanah air yang menyimpang dan berlebihan sehingga memicu sikap merendahkan martabat bangsa lain—bertolak belakang dengan nilai kemanusiaan dan semangat persatuan inklusif.
+13. **Jawaban: E.** Penolakan pemrosesan berkas karena faktor logat/asal daerah sudah melampaui tahap pikiran (*stereotip*, opsi A) dan sikap (*prasangka*), karena telah diwujudkan menjadi **tindakan nyata** perlakuan tidak adil (**diskriminasi**).
+14. **Jawaban: C.** **Integrasi fungsional** terbentuk karena adanya saling ketergantungan antar-kelompok dalam memenuhi fungsi dan kebutuhan hidup (ekonomi, distribusi barang, jasa). *Integrasi koersif* (A) didorong paksaan/kekuasaan.
+15. **Jawaban: B.** Kesalahan fatal yang sering diujikan adalah menyamakan persatuan dengan penyeragaman. Hakikat Bhinneka Tunggal Ika justru melindungi keberagaman ekspresi budaya lokal (sejalan dengan Pasal 32 ayat (1) UUD 1945) sambil menjaga ikatan kesatuan nasional.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangun Datar &amp; Bangun Ruang — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bangun Datar &amp; Bangun Ruang</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Bangun Datar &amp; Bangun Ruang
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bangun Datar &amp; Bangun Ruang
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Rumus dasar geometri 2D dan 3D, Triple Pythagoras, trik perubahan dimensi, serta 15 latihan soal TIU lengkap dengan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print flex">
+          <a
+            href="../../../index.html#tiu"
+            class="group w-full sm:w-auto sm:min-w-[260px] rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## Bagian 1: Ringkasan Materi & Rumus Cepat
+
+Pada soal TIU, kunci utama materi geometri adalah menghafal **rumus dasar**, **Triple Pythagoras**, dan trik **perbandingan perubahan dimensi** (luas & volume).
+
+### 1. Bangun Datar (2 Dimensi)
+
+| **Bangun Datar** | **Rumus Luas (L)** | **Rumus Keliling (K)** |
+| --- | --- | --- |
+| **Persegi** | $s^2$ | $4s$ |
+| **Persegi Panjang** | $p \times l$ | $2(p + l)$ |
+| **Segitiga** | $\frac{1}{2} \times a \times t$ | $a + b + c$ |
+| **Jajar Genjang** | $a \times t$ | $2(a + b)$ |
+| **Trapesium** | $\frac{1}{2} \times (a + b) \times t$ | Jumlah semua sisi |
+| **Belah Ketupat / Layang-layang** | $\frac{1}{2} \times d_1 \times d_2$ | Jumlah semua sisi |
+| **Lingkaran** | $\pi r^2$ atau $\frac{1}{4}\pi d^2$ | $2\pi r$ atau $\pi d$ |
+
+- **Nilai $\pi$:** Gunakan $\frac{22}{7}$ jika jari-jari ($r$) atau diameter ($d$) kelipatan 7; gunakan $3{,}14$ jika bukan kelipatan 7.
+- **Triple Pythagoras Wajib Hafal** (beserta kelipatannya):
+  - $(3, 4, 5) \rightarrow (6, 8, 10), (9, 12, 15), (12, 16, 20)$
+  - $(5, 12, 13) \rightarrow (10, 24, 26)$
+  - $(7, 24, 25)$
+  - $(8, 15, 17)$
+
+### 2. Bangun Ruang (3 Dimensi)
+
+| **Bangun Ruang** | **Volume (V)** | **Luas Permukaan (LP)** |
+| --- | --- | --- |
+| **Kubus** | $s^3$ | $6s^2$ |
+| **Balok** | $p \times l \times t$ | $2(pl + pt + lt)$ |
+| **Tabung** | $\pi r^2 t$ | $2\pi r(r + t)$ |
+| **Kerucut** | $\frac{1}{3}\pi r^2 t$ | $\pi r(r + s)$ *(dengan $s = \sqrt{r^2 + t^2}$)* |
+| **Bola** | $\frac{4}{3}\pi r^3$ | $4\pi r^2$ |
+| **Prisma** | $L_{\text{alas}} \times t$ | $(2 \times L_{\text{alas}}) + (K_{\text{alas}} \times t)$ |
+| **Limas** | $\frac{1}{3} \times L_{\text{alas}} \times t$ | $L_{\text{alas}} + \text{Jumlah } L_{\text{sisi tegak}}$ |
+
+- **Diagonal pada Kubus (rusuk $s$):**
+  - Diagonal bidang $= s\sqrt{2}$
+  - Diagonal ruang $= s\sqrt{3}$
+- **Konversi Satuan Volume Penting:**
+  - $1\text{ m}^3 = 1.000\text{ dm}^3 = 1.000\text{ liter}$
+  - $1\text{ dm}^3 = 1\text{ liter}$
+  - $1\text{ cm}^3 = 1\text{ ml} = 1\text{ cc}$
+
+### 3. Trik Cepat Perubahan Dimensi
+
+Jika rusuk/jari-jari diperbesar $k$ kali:
+
+- **Keliling** berubah **$k$ kali**.
+- **Luas** berubah **$k^2$ kali**.
+- **Volume** berubah **$k^3$ kali**.
+
+## Bagian 2: 15 Soal Latihan TIU
+
+1. Sebuah persegi panjang memiliki keliling $54\text{ cm}$. Jika panjangnya $3\text{ cm}$ lebih besar dari lebarnya, maka luas persegi panjang tersebut adalah...
+2. Luas sebuah trapesium adalah $120\text{ cm}^2$. Jika panjang sisi-sisi sejajarnya adalah $14\text{ cm}$ dan $10\text{ cm}$, maka tinggi trapesium tersebut adalah...
+3. Sebuah belah ketupat memiliki keliling $52\text{ cm}$ dan salah satu diagonalnya sepanjang $10\text{ cm}$. Luas belah ketupat tersebut adalah...
+4. Sebuah roda sepeda berjari-jari $35\text{ cm}$ berputar sebanyak $100$ kali. Jarak yang ditempuh roda tersebut adalah... (dalam satuan meter)
+5. Sebuah taman berbentuk persegi panjang berukuran $20\text{ m} \times 12\text{ m}$. Di tengah taman terdapat kolam berbentuk lingkaran berdiameter $14\text{ m}$. Jika sisa area taman akan ditanami rumput, maka luas area rumput adalah...
+6. Sebuah persegi memiliki luas $64\text{ cm}^2$. Jika panjang sisinya diperbesar menjadi $2$ kali lipat dari semula, maka luas persegi yang baru adalah...
+7. Jumlah panjang seluruh rusuk sebuah kubus adalah $96\text{ cm}$. Volume kubus tersebut adalah...
+8. Sebuah balok berukuran panjang $12\text{ cm}$, lebar $8\text{ cm}$, dan tinggi $5\text{ cm}$. Luas permukaan balok tersebut adalah...
+9. Sebuah bak mandi berbentuk balok dengan ukuran bagian dalam panjang $1{,}5\text{ m}$, lebar $1\text{ m}$, dan tinggi $0{,}8\text{ m}$. Berapa liter air yang dibutuhkan untuk mengisi bak tersebut hingga penuh?
+10. Volume sebuah tabung adalah $1.540\text{ cm}^3$. Jika jari-jari alas tabung tersebut $7\text{ cm}$, maka tinggi tabung adalah...
+11. Sebuah kerucut memiliki jari-jari alas $6\text{ cm}$ dan tinggi $8\text{ cm}$. Luas permukaan kerucut tersebut adalah... (gunakan $\pi = 3{,}14$)
+12. Dua buah bola memiliki perbandingan jari-jari $2 : 3$. Perbandingan volume kedua bola tersebut adalah...
+13. Sebuah limas memiliki alas berbentuk persegi dengan keliling alas $40\text{ cm}$. Jika tinggi limas tersebut $12\text{ cm}$, maka volume limas adalah...
+14. Sebuah kubus memiliki panjang diagonal ruang $7\sqrt{3}\text{ cm}$. Luas permukaan kubus tersebut adalah...
+15. Sebuah kotak kayu berbentuk balok berukuran $40\text{ cm} \times 30\text{ cm} \times 20\text{ cm}$ akan diisi penuh dengan kubus-kubus kecil berusuk $10\text{ cm}$. Berapa banyak maksimal kubus kecil yang dapat masuk ke dalam kotak tersebut?
+
+## Bagian 3: Pembahasan Lengkap
+
+<details>
+<summary>Lihat Pembahasan Lengkap (Soal 1–15)</summary>
+
+1. **Jawaban: $180\text{ cm}^2$**
+   - $K = 2(p + l) \Rightarrow 54 = 2(p + l) \Rightarrow p + l = 27$.
+   - Karena $p = l + 3$, substitusi: $(l + 3) + l = 27 \Rightarrow 2l = 24 \Rightarrow l = 12\text{ cm}$.
+   - Maka $p = 12 + 3 = 15\text{ cm}$.
+   - $L = p \times l = 15 \times 12 = 180\text{ cm}^2$.
+2. **Jawaban: $10\text{ cm}$**
+   - $L = \frac{1}{2} \times (a + b) \times t$
+   - $120 = \frac{1}{2} \times (14 + 10) \times t \Rightarrow 120 = 12t \Rightarrow t = 10\text{ cm}$.
+3. **Jawaban: $120\text{ cm}^2$**
+   - Sisi belah ketupat ($s$) $= \frac{K}{4} = \frac{52}{4} = 13\text{ cm}$.
+   - Setengah diagonal 1 ($\frac{1}{2}d_1$) $= \frac{10}{2} = 5\text{ cm}$.
+   - Gunakan Triple Pythagoras $(5, \mathbf{12}, 13)$, sehingga setengah diagonal 2 adalah $12\text{ cm}$.
+   - Maka $d_2 = 2 \times 12 = 24\text{ cm}$.
+   - $L = \frac{1}{2} \times d_1 \times d_2 = \frac{1}{2} \times 10 \times 24 = 120\text{ cm}^2$.
+4. **Jawaban: $220\text{ m}$**
+   - Keliling roda $= 2 \pi r = 2 \times \frac{22}{7} \times 35 = 2 \times 22 \times 5 = 220\text{ cm}$.
+   - Jarak tempuh $= 100 \times 220\text{ cm} = 22.000\text{ cm} = 220\text{ m}$.
+5. **Jawaban: $86\text{ m}^2$**
+   - Luas taman $= 20 \times 12 = 240\text{ m}^2$.
+   - Jari-jari kolam ($r$) $= \frac{14}{2} = 7\text{ m}$.
+   - Luas kolam $= \frac{22}{7} \times 7^2 = 154\text{ m}^2$.
+   - Luas rumput $= 240 - 154 = 86\text{ m}^2$.
+6. **Jawaban: $256\text{ cm}^2$**
+   - Gunakan trik perubahan dimensi: sisi diperbesar $k = 2$ kali, maka luas berubah $k^2 = 2^2 = 4$ kali lipat.
+   - Luas baru $= 4 \times 64 = 256\text{ cm}^2$.
+7. **Jawaban: $512\text{ cm}^3$**
+   - Kubus memiliki 12 rusuk.
+   - Panjang rusuk ($s$) $= \frac{96}{12} = 8\text{ cm}$.
+   - Volume $= s^3 = 8^3 = 512\text{ cm}^3$.
+8. **Jawaban: $392\text{ cm}^2$**
+   - $LP = 2(pl + pt + lt) = 2((12 \times 8) + (12 \times 5) + (8 \times 5))$
+   - $LP = 2(96 + 60 + 40) = 2(196) = 392\text{ cm}^2$.
+9. **Jawaban: $1.200\text{ liter}$**
+   - $V = 1{,}5 \times 1 \times 0{,}8 = 1{,}2\text{ m}^3$.
+   - Konversi ke liter ($1\text{ m}^3 = 1.000\text{ liter}$): $1{,}2 \times 1.000 = 1.200\text{ liter}$.
+10. **Jawaban: $10\text{ cm}$**
+    - $V = \pi r^2 t$
+    - $1.540 = \frac{22}{7} \times 7 \times 7 \times t \Rightarrow 1.540 = 154t \Rightarrow t = 10\text{ cm}$.
+11. **Jawaban: $301{,}44\text{ cm}^2$**
+    - Cari garis pelukis ($s$) dengan Triple Pythagoras $(6, 8, \mathbf{10})$, maka $s = 10\text{ cm}$.
+    - $LP = \pi r(r + s) = 3{,}14 \times 6 \times (6 + 10) = 18{,}84 \times 16 = 301{,}44\text{ cm}^2$.
+12. **Jawaban: $8 : 27$**
+    - Perbandingan volume sebanding dengan pangkat tiga ($r^3$) dari perbandingan jari-jari:
+
+$$V_1 : V_2 = 2^3 : 3^3 = 8 : 27$$
+
+13. **Jawaban: $400\text{ cm}^3$**
+    - Keliling alas persegi $= 40\text{ cm} \Rightarrow s = \frac{40}{4} = 10\text{ cm}$.
+    - $L_{\text{alas}} = 10^2 = 100\text{ cm}^2$.
+    - $V = \frac{1}{3} \times L_{\text{alas}} \times t = \frac{1}{3} \times 100 \times 12 = 400\text{ cm}^3$.
+14. **Jawaban: $294\text{ cm}^2$**
+    - Diagonal ruang $= s\sqrt{3} = 7\sqrt{3} \Rightarrow s = 7\text{ cm}$.
+    - $LP = 6s^2 = 6 \times 7^2 = 6 \times 49 = 294\text{ cm}^2$.
+15. **Jawaban: $24\text{ kubus}$**
+    - Volume kotak $= 40 \times 30 \times 20 = 24.000\text{ cm}^3$.
+    - Volume kubus kecil $= 10 \times 10 \times 10 = 1.000\text{ cm}^3$.
+    - Banyak kubus $= \frac{24.000}{1.000} = 24\text{ kubus}$.
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 3]

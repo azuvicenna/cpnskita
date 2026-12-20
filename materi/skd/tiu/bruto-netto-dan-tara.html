@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruto, Netto, dan Tara — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bruto, Netto, dan Tara</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Aritmatika Sosial
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bruto, Netto, dan Tara
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar bruto, netto, dan tara, rumus inti dan rumus balik, variasi kasus, konversi satuan berat, serta latihan 15 soal TIU beserta pembahasannya.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep & Istilah Dasar
+
+Dalam aritmatika sosial TIU, bruto, netto, dan tara berkaitan dengan berat barang beserta kemasannya (karung, peti, kaleng, kardus, botol, atau plastik). Kenali tiga istilah utamanya:
+
+- **Bruto (Berat Kotor, $B$):** berat total barang **ditambah** berat kemasannya ($B = N + T$). **Selalu dianggap $100\%$** sebagai basis perhitungan persentase.
+- **Netto (Berat Bersih, $N$):** berat murni barang **tanpa** kemasan ($N = B - T$).
+- **Tara (Potongan Berat / Berat Kemasan, $T$):** berat kemasan atau wadah pembungkus barang ($T = B - N$).
+
+> **Kunci utama:** Persentase tara ($\%T$) dan persentase netto ($\%N$) **selalu dihitung terhadap Bruto ($B$)**, sehingga selalu berlaku $\%N + \%T = 100\%$.
+
+## 2. Rumus Inti Bruto, Netto, dan Tara
+
+| **Yang Dicari** | **Rumus** |
+| --- | --- |
+| Hubungan Berat Dasar | $$B = N + T \qquad N = B - T \qquad T = B - N$$ |
+| Persentase Tara ($\%T$) | $$\%T = \frac{T}{B} \times 100\%$$ |
+| Persentase Netto ($\%N$) | $$\%N = \frac{N}{B} \times 100\% = 100\% - \%T$$ |
+| Nominal Tara ($T$) | $$T = \frac{\%T}{100} \times B$$ |
+| Netto ($N$) dari Bruto & $\%T$ | $$N = \frac{100 - \%T}{100} \times B$$ |
+| Bruto ($B$) dari Netto & $\%T$ | $$B = \frac{100}{100 - \%T} \times N$$ |
+| Bruto ($B$) dari Tara & $\%T$ | $$B = \frac{100}{\%T} \times T$$ |
+
+**Perhatikan rumus balik:** untuk mencari bruto ($B$) dari netto ($N$), kamu **tidak boleh** menambahkan $\%T$ dari $N$. Contoh: setelah tara $10\%$, berat bersihnya adalah $45\text{ kg}$. Brutonya adalah $\frac{100}{90} \times 45 = 50\text{ kg}$, **bukan** $45 + (10\% \times 45) = 49{,}5\text{ kg}$.
+
+## 3. Variasi Kasus yang Sering Keluar di TIU
+
+### A. Pembelian Banyak Kemasan (Identik vs Berbeda)
+
+1. **Kemasan identik ($n$ karung sama):** total bruto, netto, dan tara tinggal dikalikan $n$, sedangkan **persentase tara total tetap sama** dengan persentase tara 1 karung.
+2. **Kemasan berbeda:** jangan merata-rata persentase tara secara biasa. Hitung total tara dan total bruto terlebih dahulu:
+
+$$\%T_{\text{total}} = \frac{T_1 + T_2 + \dots + T_n}{B_1 + B_2 + \dots + B_n} \times 100\%$$
+
+### B. Hubungan dengan Harga Beli, Diskon, dan Untung/Rugi
+
+- **Harga bersih per kg:** selalu bagi total uang yang benar-benar dibayarkan (setelah diskon dan ditambah ongkir) dengan **netto**, bukan bruto:
+
+$$\text{Harga Beli per kg Bersih} = \frac{\text{Total Biaya Beli}}{\text{Total Netto}}$$
+
+- **Harga jual eceran dengan target untung $u\%$:**
+
+$$H_{J,\text{per kg}} = \frac{\frac{100 + u}{100} \times \text{Total Biaya Beli}}{\text{Total Netto}}$$
+
+### C. Kemasan Ganda (Peti Luar + Bungkus Dalam)
+
+Jika barang dibungkus plastik lalu dimasukkan ke peti kayu, pisahkan dua lapisan kemasannya:
+
+- **Bruto keseluruhan ($B$):** berat peti kosong $+$ total berat kotor seluruh bungkus.
+- **Tara keseluruhan ($T$):** berat peti kosong $+$ total berat seluruh bungkus/plastik.
+- **Persentase tara total:** selalu dihitung dari **$\frac{T_{\text{keseluruhan}}}{B_{\text{keseluruhan}}} \times 100\%$**, bukan dengan menjumlahkan persentase masing-masing secara langsung.
+
+### D. Pencampuran Barang Berbeda Tara
+
+Saat mencampur dua karung berbeda berat dan berbeda persentase tara, cari netto masing-masing karung secara terpisah, jumlahkan untuk mendapat **total netto campuran**, lalu bagi total modal kedua karung dengan total netto tersebut.
+
+### E. Sistem Persamaan Dua Jenis Kemasan
+
+Jika diketahui **total bruto** dan **total tara** dari dua jenis karung ($x$ karung besar dan $y$ karung kecil), susun dua persamaan linear lalu eliminasi atau substitusi:
+
+- $B_1 x + B_2 y = B_{\text{total}}$
+- $T_1 x + T_2 y = T_{\text{total}}$
+
+*(Dalam konteks jual beli grosir, **tara** terkadang juga berarti potongan berat kemasan sebelum menghitung tagihan, sedangkan **rafaksi** adalah potongan tambahan akibat barang cacat atau rusak. Prinsipnya sama: kurangkan dulu dari bruto sebelum mengalikan dengan harga per kg.)*
+
+## 4. Konversi Satuan Berat & Trik Cepat Hitung
+
+Soal bruto, netto, dan tara sering menyelipkan konversi satuan berat Indonesia. Hafalkan patokan berikut:
+
+| **Konversi Satuan** | **Nilai** |
+| --- | --- |
+| $1\text{ ton}$ | $10\text{ kuintal} = 1.000\text{ kg}$ |
+| $1\text{ kuintal}$ | $100\text{ kg}$ |
+| $1\text{ kg}$ | $10\text{ hg (ons)} = 1.000\text{ gram}$ |
+| $1\text{ ons (standar metrik Indonesia)}$ | $1\text{ hg} = 100\text{ gram} = 0{,}1\text{ kg}$ |
+
+Gunakan pengali pecahan untuk mempercepat hitungan persentase tara yang sering muncul:
+
+| **Persentase Tara (%T)** | **Persentase Netto (%N)** | **Pecahan Netto (BN)** | **Pecahan Balik (NB)** |
+| --- | --- | --- | --- |
+| $2\%$ | $98\%$ | $\frac{49}{50}$ | $\frac{50}{49}$ |
+| $2{,}5\%$ | $97{,}5\%$ | $\frac{39}{40}$ | $\frac{40}{39}$ |
+| $4\%$ | $96\%$ | $\frac{24}{25}$ | $\frac{25}{24}$ |
+| $5\%$ | $95\%$ | $\frac{19}{20}$ | $\frac{20}{19}$ |
+| $8\%$ | $92\%$ | $\frac{23}{25}$ | $\frac{25}{23}$ |
+| $10\%$ | $90\%$ | $\frac{9}{10}$ | $\frac{10}{9}$ |
+| $12{,}5\%$ | $87{,}5\%$ | $\frac{7}{8}$ | $\frac{8}{7}$ |
+| $20\%$ | $80\%$ | $\frac{4}{5}$ | $\frac{5}{4}$ |
+
+## 5. Jebakan Klasik Soal Bruto, Netto, dan Tara
+
+1. Mengurangkan langsung angka persentase dari berat bruto (misal bruto $80\text{ kg}$ dan tara $2{,}5\%$ dianggap $80 - 2{,}5 = 77{,}5\text{ kg}$).
+2. Membagi tara dengan **netto** saat menghitung persentase tara, padahal pembaginya harus **bruto**.
+3. Memakai rumus balik yang salah saat mencari bruto dari netto ($B = N \times (1 + \%T)$).
+4. Lupa mengalikan tara per karung dengan **jumlah total karung**, atau lupa mengurangi tara saat menghitung pendapatan penjualan eceran.
+5. Menjumlahkan persentase tara dan persentase diskon secara langsung (misal tara $5\%$ dan diskon $10\%$ dianggap potongan total $15\%$).
+6. Salah konversi **kuintal** ($100\text{ kg}$, bukan $10\text{ kg}$) atau **ons** ($100\text{ gram}$, bukan $10\text{ gram}$), serta lupa memasukkan ongkos kirim ke total biaya beli.
+
+## 6. Latihan 15 Soal TIU Bruto, Netto, dan Tara
+
+*Komposisi: Soal 1–5 (Dasar), Soal 6–10 (Menengah), Soal 11–15 (Sulit/HOTS).*
+
+**1.** Sebuah karung beras memiliki bruto $80\text{ kg}$ dan tara $2{,}5\%$. Netto beras di dalam karung tersebut adalah...
+
+A. $72\text{ kg}$
+
+B. $76\text{ kg}$
+
+C. $77{,}5\text{ kg}$
+
+D. $78\text{ kg}$
+
+E. $82\text{ kg}$
+
+**2.** Satu peti buah apel memiliki berat kotor (bruto) $40\text{ kg}$. Setelah seluruh apel dikeluarkan, berat peti kosongnya (tara) adalah $2\text{ kg}$. Persentase tara dan persentase netto peti apel tersebut berturut-turut adalah...
+
+A. $4{,}76\%$ dan $95{,}24\%$
+
+B. $5\%$ dan $90\%$
+
+C. $5\%$ dan $95\%$
+
+D. $5{,}26\%$ dan $94{,}74\%$
+
+E. $95\%$ dan $5\%$
+
+**3.** Sebuah kaleng susu bubuk memiliki berat bersih (netto) $760\text{ gram}$ dengan persentase tara sebesar $5\%$. Berat kotor (bruto) kaleng susu tersebut adalah...
+
+A. $798\text{ gram}$
+
+B. $800\text{ gram}$
+
+C. $805\text{ gram}$
+
+D. $810\text{ gram}$
+
+E. $840\text{ gram}$
+
+**4.** Sebuah kotak kemasan makanan ringan memiliki berat kemasan (tara) sebesar $45\text{ gram}$, yaitu $6\%$ dari brutonya. Berapa berat bersih (netto) makanan ringan di dalam kotak tersebut?
+
+A. $705\text{ gram}$
+
+B. $720\text{ gram}$
+
+C. $750\text{ gram}$
+
+D. $765\text{ gram}$
+
+E. $795\text{ gram}$
+
+**5.** Seorang agen sembako menerima kiriman $15$ karung tepung terigu dengan bruto masing-masing $50\text{ kg}$ dan tara $2\%$ setiap karung. Total berat bersih (netto) seluruh tepung terigu tersebut dalam satuan **kuintal** adalah...
+
+A. $7{,}20\text{ kuintal}$
+
+B. $7{,}35\text{ kuintal}$
+
+C. $7{,}49\text{ kuintal}$
+
+D. $7{,}50\text{ kuintal}$
+
+E. $73{,}5\text{ kuintal}$
+
+**6.** Seorang pedagang membeli $4$ karung gula pasir dengan bruto masing-masing $50\text{ kg}$ dan tara $2{,}5\text{ kg}$ per karung. Harga beli gula tersebut adalah Rp665.000 per karung. Harga beli bersih per kilogram gula pasir tersebut adalah...
+
+A. Rp13.300
+
+B. Rp13.650
+
+C. Rp14.000
+
+D. Rp14.350
+
+E. Rp14.700
+
+**7.** Seorang pedagang membeli $2$ karung beras dengan bruto masing-masing $100\text{ kg}$ dan tara $4\%$. Pedagang membayar Rp1.200.000 per karung. Jika seluruh beras bersih dijual eceran dengan harga Rp14.000 per kg, berapa nominal dan persentase keuntungan pedagang tersebut?
+
+A. Untung Rp240.000 ($10\%$)
+
+B. Untung Rp264.000 ($11\%$)
+
+C. Untung Rp288.000 ($10{,}71\%$)
+
+D. Untung Rp288.000 ($12\%$)
+
+E. Untung Rp400.000 ($16{,}67\%$)
+
+**8.** Tiga buah peti jeruk memiliki total berat kotor $180\text{ kg}$ dan total berat bersih $169{,}2\text{ kg}$. Diketahui peti pertama memiliki tara $4\text{ kg}$ dan peti kedua memiliki tara $3{,}8\text{ kg}$. Berat tara peti ketiga dan persentase tara total dari ketiga peti tersebut berturut-turut adalah...
+
+A. $2{,}4\text{ kg}$ dan $5{,}67\%$
+
+B. $2{,}8\text{ kg}$ dan $6\%$
+
+C. $3\text{ kg}$ dan $5{,}67\%$
+
+D. $3\text{ kg}$ dan $6\%$
+
+E. $3\text{ kg}$ dan $6{,}38\%$
+
+**9.** Pak Darto memanen $1{,}2\text{ ton}$ jagung kering lalu memasukkannya ke dalam karung-karung dengan kapasitas bersih (netto) masing-masing $48\text{ kg}$. Jika berat setiap karung kosong (tara) adalah $20\text{ ons}$ ($1\text{ ons} = 100\text{ gram}$), berapa total bruto seluruh karung jagung tersebut dalam satuan kuintal?
+
+A. $12{,}00\text{ kuintal}$
+
+B. $12{,}02\text{ kuintal}$
+
+C. $12{,}25\text{ kuintal}$
+
+D. $12{,}40\text{ kuintal}$
+
+E. $12{,}50\text{ kuintal}$
+
+**10.** Sebuah toko membeli sekarung kedelai dengan bruto $60\text{ kg}$ dan tara $5\%$. Harga awal per kilogram **netto** adalah Rp15.000, namun pemasok memberikan diskon sebesar $10\%$ dari total harga bersih kedelai. Total uang yang harus dibayarkan oleh toko tersebut adalah...
+
+A. Rp742.500
+
+B. Rp765.000
+
+C. Rp769.500
+
+D. Rp810.000
+
+E. Rp855.000
+
+**11.** Seorang pedagang membeli sekarung kopi biji dengan bruto $50\text{ kg}$ dan tara $4\%$. Harga yang tertera pada faktur adalah Rp4.000.000, namun pedagang mendapat diskon $10\%$ dari harga faktur. Jika seluruh kopi bersih akan dijual kembali dan pedagang menargetkan keuntungan sebesar $25\%$ dari uang yang dibayarkannya, berapa harga jual per kilogram kopi tersebut?
+
+A. Rp93.750
+
+B. Rp95.833
+
+C. Rp97.826
+
+D. Rp100.000
+
+E. Rp104.167
+
+**12.** Sebuah peti kayu kosong seberat $3\text{ kg}$ diisi dengan $20$ bungkus cokelat. Setiap bungkus cokelat memiliki berat kotor (termasuk plastik) $250\text{ gram}$ dengan persentase tara plastik sebesar $4\%$. Total berat **netto cokelat murni** dan **persentase tara keseluruhan** terhadap berat total peti beserta isinya berturut-turut adalah...
+
+A. $4{,}8\text{ kg}$ dan $37{,}5\%$
+
+B. $4{,}8\text{ kg}$ dan $40\%$
+
+C. $4{,}8\text{ kg}$ dan $41{,}5\%$
+
+D. $4{,}8\text{ kg}$ dan $66{,}67\%$
+
+E. $5{,}0\text{ kg}$ dan $37{,}5\%$
+
+**13.** Seorang pedagang mencampur seluruh isi bersih dari dua karung beras berikut:
+
+- **Karung A:** bruto $60\text{ kg}$, tara $5\%$, harga beli Rp750.000.
+- **Karung B:** bruto $25\text{ kg}$, tara $8\%$, harga beli Rp370.000.
+
+Jika pedagang ingin memperoleh keuntungan sebesar $15\%$ dari total modalnya, berapa harga jual per kilogram beras campuran tersebut?
+
+A. Rp13.176
+
+B. Rp14.000
+
+C. Rp15.153
+
+D. Rp15.556
+
+E. Rp16.100
+
+**14.** Sebuah truk mengangkut dua jenis kemasan barang dengan total bruto $2{,}5\text{ ton}$ dan total tara $115\text{ kg}$. Kemasan **Karung Besar** memiliki bruto $100\text{ kg}$ dengan tara $4\%$, sedangkan kemasan **Karung Kecil** memiliki bruto $50\text{ kg}$ dengan tara $5\%$. Banyak **Karung Besar** dan **Karung Kecil** yang diangkut truk tersebut berturut-turut adalah...
+
+A. $10$ dan $30$
+
+B. $12$ dan $26$
+
+C. $15$ dan $20$
+
+D. $20$ dan $10$
+
+E. $30$ dan $10$
+
+**15.** Seorang pemilik warung makan membandingkan harga beras per kilogram **berat bersih (netto)** dari tiga pemasok berikut:
+
+- **Pemasok X:** 1 karung bruto $50\text{ kg}$, tara $4\%$, harga Rp648.000 (sudah termasuk ongkir).
+- **Pemasok Y:** 1 karung bruto $40\text{ kg}$, tara $2\text{ kg}$, harga Rp492.000 ditambah ongkir Rp40.000 per karung.
+- **Pemasok Z:** 1 karung bruto $25\text{ kg}$, tara $2\%$, harga Rp343.000 dengan diskon $5\%$ per karung (sudah termasuk ongkir).
+
+Urutan pemasok dari harga bersih per kilogram **paling murah ke paling mahal** adalah...
+
+A. X – Y – Z
+
+B. X – Z – Y
+
+C. Y – X – Z
+
+D. Y – Z – X
+
+E. Z – X – Y
+
+## 7. Kunci Jawaban & Pembahasan
+
+<details>
+<summary>Lihat Kunci Jawaban &amp; Pembahasan Lengkap</summary>
+
+**Rekap Kunci Jawaban:**
+
+1. D | 2. C | 3. B | 4. A | 5. B | 6. C | 7. D | 8. D | 9. E | 10. C | 11. A | 12. B | 13. E | 14. A | 15. E
+
+**1. Jawaban: D ($78\text{ kg}$)**
+
+- Hitung nominal tara:
+
+$$T = \frac{2{,}5}{100} \times 80 = \frac{1}{40} \times 80 = 2\text{ kg}$$
+
+- Netto: $N = 80 - 2 = 78\text{ kg}$.
+- *(Opsi C adalah jebakan mengurangkan langsung $80 - 2{,}5$; opsi E adalah jebakan menambahkan tara.)*
+
+**2. Jawaban: C ($5\%$ dan $95\%$)**
+
+- Persentase tara dihitung terhadap **bruto ($40\text{ kg}$)**:
+
+$$\%T = \frac{2}{40} \times 100\% = 5\%$$
+
+- Persentase netto: $\%N = 100\% - 5\% = 95\%$.
+- *(Opsi D adalah jebakan membagi tara dengan netto $38\text{ kg}$; opsi E terbalik urutannya.)*
+
+**3. Jawaban: B ($800\text{ gram}$)**
+
+- Tara $5\%$ berarti persentase netto adalah $95\% = \frac{19}{20}$.
+
+$$B = \frac{100}{95} \times 760 = \frac{20}{19} \times 760 = 20 \times 40 = 800\text{ gram}$$
+
+- *(Opsi A adalah jebakan menghitung rumus balik keliru $760 \times 1{,}05$.)*
+
+**4. Jawaban: A ($705\text{ gram}$)**
+
+- Cari bruto terlebih dahulu dari tara $45\text{ gram}$ ($6\%$):
+
+$$B = \frac{100}{6} \times 45 = \frac{4.500}{6} = 750\text{ gram}$$
+
+- Netto: $N = 750 - 45 = 705\text{ gram}$.
+- *(Opsi B adalah jebakan membulatkan $\frac{100}{6} \approx 16$; opsi C berhenti di bruto; opsi E menjumlahkan bruto dengan tara.)*
+
+**5. Jawaban: B ($7{,}35\text{ kuintal}$)**
+
+- Tara per karung: $2\% \times 50 = 1\text{ kg}$, sehingga netto per karung $= 50 - 1 = 49\text{ kg}$.
+- Total netto $15$ karung: $15 \times 49 = 735\text{ kg}$.
+- Konversi ke kuintal ($1\text{ kuintal} = 100\text{ kg}$): $\frac{735}{100} = 7{,}35\text{ kuintal}$.
+- *(Opsi C hanya mengurangi tara $1\text{ kg}$ sekali; opsi D adalah bruto; opsi E salah bagi $10$.)*
+
+**6. Jawaban: C (Rp14.000)**
+
+- Netto per karung: $50 - 2{,}5 = 47{,}5\text{ kg}$.
+- Harga beli bersih per kg (cukup hitung per karung karena identik):
+
+$$\frac{665.000}{47{,}5} = \frac{665.000 \times 2}{95} = \frac{1.330.000}{95} = \text{Rp14.000}$$
+
+- Cek: $95 \times 14 = 1.330$. *(Opsi A adalah jebakan membagi harga dengan bruto $50\text{ kg}$.)*
+
+**7. Jawaban: D (Untung Rp288.000 / $12\%$)**
+
+- Total bruto $= 2 \times 100 = 200\text{ kg}$; total tara $= 2 \times (4\% \times 100) = 8\text{ kg}$.
+- Total netto $= 200 - 8 = 192\text{ kg}$.
+- Total modal ($H_B$) $= 2 \times 1.200.000 = 2.400.000$.
+- Total penjualan ($H_J$) $= 192 \times 14.000 = 2.688.000$.
+- Untung $= 2.688.000 - 2.400.000 = \text{Rp288.000}$.
+- Persentase untung (basis modal): $\frac{288.000}{2.400.000} \times 100\% = 12\%$.
+- *(Opsi C adalah jebakan membagi untung dengan $H_J$; opsi E adalah jebakan lupa mengurangi tara.)*
+
+**8. Jawaban: D ($3\text{ kg}$ dan $6\%$)**
+
+- Total tara $= 180 - 169{,}2 = 10{,}8\text{ kg}$.
+- Tara peti ketiga $= 10{,}8 - (4 + 3{,}8) = 10{,}8 - 7{,}8 = 3\text{ kg}$.
+- Persentase tara total (basis bruto):
+
+$$\%T_{\text{total}} = \frac{10{,}8}{180} \times 100\% = \frac{108}{18}\% = 6\%$$
+
+- *(Opsi E adalah jebakan membagi tara $10{,}8\text{ kg}$ dengan netto $169{,}2\text{ kg}$.)*
+
+**9. Jawaban: E ($12{,}50\text{ kuintal}$)**
+
+- Konversi satuan: $1{,}2\text{ ton} = 1.200\text{ kg}$; tara per karung $= 20\text{ ons} = 20 \times 0{,}1 = 2\text{ kg}$.
+- Jumlah karung yang dibutuhkan $= \frac{1.200}{48} = 25$ karung.
+- Total tara $= 25 \times 2 = 50\text{ kg}$.
+- Total bruto $= 1.200 + 50 = 1.250\text{ kg} = 12{,}50\text{ kuintal}$.
+- *(Opsi A hanya netto; opsi B hanya menambah tara 1 karung; opsi C menganggap $20\text{ ons} = 1\text{ kg}$.)*
+
+**10. Jawaban: C (Rp769.500)**
+
+- Tara $= 5\% \times 60 = 3\text{ kg}$, sehingga netto $= 60 - 3 = 57\text{ kg}$.
+- Harga sebelum diskon $= 57 \times 15.000 = 855.000$.
+- Setelah diskon $10\%$: $0{,}9 \times 855.000 = 855.000 - 85.500 = \text{Rp769.500}$.
+- *(Opsi A salah hitung netto $60 - 5$; opsi B adalah jebakan menjumlahkan $5\% + 10\% = 15\%$; opsi D lupa mengurangi tara; opsi E lupa diskon.)*
+
+**11. Jawaban: A (Rp93.750)**
+
+- Tara $= 4\% \times 50 = 2\text{ kg}$, sehingga netto $= 50 - 2 = 48\text{ kg}$.
+- Harga beli setelah diskon $10\%$ ($H_B$) $= 0{,}9 \times 4.000.000 = 3.600.000$.
+- Target penjualan (untung $25\%$): $H_J = \frac{5}{4} \times 3.600.000 = 4.500.000$.
+- Harga jual per kg netto $= \frac{4.500.000}{48} = \frac{375.000}{4} = \text{Rp93.750}$.
+- *(Opsi B menganggap $-10\% + 25\% = +15\%$ dari faktur; opsi C salah hitung netto $46\text{ kg}$; opsi D lupa tara dan diskon; opsi E lupa diskon $10\%$.)*
+
+**12. Jawaban: B ($4{,}8\text{ kg}$ dan $40\%$)**
+
+- Berat kotor $20$ bungkus cokelat $= 20 \times 250\text{ g} = 5.000\text{ g} = 5\text{ kg}$.
+- Total bruto keseluruhan ($B$) $= 5\text{ kg} + 3\text{ kg (peti)} = 8\text{ kg}$.
+- Tara plastik per bungkus $= 4\% \times 250\text{ g} = 10\text{ g}$, sehingga total tara plastik $= 20 \times 10\text{ g} = 200\text{ g} = 0{,}2\text{ kg}$.
+- Total tara keseluruhan $= 3 + 0{,}2 = 3{,}2\text{ kg}$, dan netto cokelat murni $= 8 - 3{,}2 = 4{,}8\text{ kg}$.
+- Persentase tara keseluruhan terhadap bruto:
+
+$$\%T_{\text{total}} = \frac{3{,}2}{8} \times 100\% = 40\%$$
+
+- *(Opsi C adalah jebakan menjumlahkan $37{,}5\% + 4\%$; opsi D membagi tara dengan netto; opsi E melupakan tara plastik.)*
+
+**13. Jawaban: E (Rp16.100)**
+
+- **Karung A:** tara $= 5\% \times 60 = 3\text{ kg}$, netto $= 57\text{ kg}$.
+- **Karung B:** tara $= 8\% \times 25 = 2\text{ kg}$, netto $= 23\text{ kg}$.
+- Total netto $= 57 + 23 = 80\text{ kg}$; total modal $= 750.000 + 370.000 = 1.120.000$.
+- Modal rata-rata per kg bersih $= \frac{1.120.000}{80} = \text{Rp14.000}$.
+- Harga jual per kg (untung $15\%$): $1{,}15 \times 14.000 = 14.000 + 2.100 = \text{Rp16.100}$.
+- *(Opsi A adalah modal per kg bruto; opsi B belum ditambah untung; opsi C lupa mengurangi tara; opsi D salah mengurangkan angka persen langsung dari $85\text{ kg}$.)*
+
+**14. Jawaban: A ($10$ dan $30$)**
+
+- Misalkan $x =$ banyak Karung Besar dan $y =$ banyak Karung Kecil.
+- Tara Karung Besar $= 4\% \times 100 = 4\text{ kg}$; tara Karung Kecil $= 5\% \times 50 = 2{,}5\text{ kg}$.
+- Konversi total bruto $2{,}5\text{ ton} = 2.500\text{ kg}$:
+  - $100x + 50y = 2.500 \Rightarrow 2x + y = 50 \Rightarrow y = 50 - 2x$
+  - $4x + 2{,}5y = 115$
+- Substitusikan $y$ ke persamaan kedua:
+
+$$4x + 2{,}5(50 - 2x) = 115 \Rightarrow 4x + 125 - 5x = 115 \Rightarrow x = 10$$
+
+- Maka $y = 50 - 2(10) = 30$.
+- Cek: bruto $= 10(100) + 30(50) = 2.500\text{ kg}$; tara $= 10(4) + 30(2{,}5) = 40 + 75 = 115\text{ kg}$. *(Opsi E adalah jebakan terbalik.)*
+
+**15. Jawaban: E (Z – X – Y)**
+
+- **Pemasok X:** tara $= 4\% \times 50 = 2\text{ kg}$, netto $= 48\text{ kg}$. Harga per kg $= \frac{648.000}{48} = \mathbf{\text{Rp13.500}}$.
+- **Pemasok Y:** netto $= 40 - 2 = 38\text{ kg}$; total biaya $= 492.000 + 40.000 = 532.000$. Harga per kg $= \frac{532.000}{38} = \mathbf{\text{Rp14.000}}$.
+- **Pemasok Z:** tara $= 2\% \times 25 = 0{,}5\text{ kg}$, netto $= 24{,}5\text{ kg}$. Harga sebelum diskon per kg $= \frac{343.000}{24{,}5} = \frac{686.000}{49} = 14.000$. Setelah diskon $5\%$: $0{,}95 \times 14.000 = \mathbf{\text{Rp13.300}}$.
+- Urutan dari paling murah ke paling mahal: **Z (Rp13.300) – X (Rp13.500) – Y (Rp14.000)**. *(Opsi B adalah jebakan membagi dengan bruto; opsi D lupa memasukkan ongkir Y.)*
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 1, 2]

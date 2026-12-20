@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aljabar — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Aljabar</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Materi Aljabar
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Aljabar
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Identitas aljabar hitung cepat, PLSV, SPLDV, persamaan kuadrat (Vieta), pertidaksamaan, bentuk akar berulang, serta 15 soal latihan TIU bertingkat lengkap dengan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print">
+          <a
+            href="../../../index.html#tiu"
+            class="group block rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script type="text/markdown" id="markdownSource">
+## 1. Identitas Aljabar Wajib Hafal (Senjata Hitung Cepat)
+
+Sebagian besar soal hitung cepat aljabar di TIU sebenarnya adalah angka besar yang disamarkan dalam bentuk identitas berikut:
+
+| **Identitas** | **Rumus** | **Contoh Penggunaan Cepat** |
+| --- | --- | --- |
+| **Selisih Kuadrat** | $a^2 - b^2 = (a + b)(a - b)$ | $52^2 - 48^2 = (52 + 48)(52 - 48) = 100 \times 4 = 400$ |
+| **Kuadrat Jumlah** | $(a + b)^2 = a^2 + 2ab + b^2$ | $103^2 = (100 + 3)^2 = 10.000 + 600 + 9 = 10.609$ |
+| **Kuadrat Selisih** | $(a - b)^2 = a^2 - 2ab + b^2$ | $98^2 = (100 - 2)^2 = 10.000 - 400 + 4 = 9.604$ |
+| **Jumlah Kuadrat** | $a^2 + b^2 = (a + b)^2 - 2ab$ | Jika $a + b = 7$ dan $ab = 10 \implies a^2 + b^2 = 49 - 20 = 29$ |
+| **Pangkat Tiga Jumlah** | $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ | Sering dipakai untuk mencoret pembilang dan penyebut pecahan |
+| **Pangkat Tiga Selisih** | $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ | Sama, pembilang $(a^3 - b^3)$ langsung tercoret oleh $(a^2 + ab + b^2)$ |
+| **Jumlah & Selisih Kebalikan** | $x^2 + \frac{1}{x^2} = \left(x + \frac{1}{x}\right)^2 - 2$ | Jika $x + \frac{1}{x} = 4 \implies x^2 + \frac{1}{x^2} = 16 - 2 = 14$ |
+
+**Hubungan Khusus $(a + b)$ dan $(a - b)$:**
+
+$$(a + b)^2 - (a - b)^2 = 4ab \qquad \text{dan} \qquad (a + b)^2 + (a - b)^2 = 2(a^2 + b^2)$$
+
+## 2. Persamaan Linear Satu Variabel (PLSV) dan Pecahan
+
+**Aturan pindah ruas yang aman:**
+
+- Penjumlahan $\leftrightarrow$ pengurangan; perkalian $\leftrightarrow$ pembagian.
+- Untuk persamaan berbentuk pecahan, kalikan seluruh ruas dengan **KPK penyebutnya** agar langsung bebas pecahan.
+- **Sifat perkalian silang** (hanya jika kedua ruas berupa satu pecahan utuh):
+
+$$\frac{a}{b} = \frac{c}{d} \iff ad = bc \quad (b \neq 0, d \neq 0)$$
+
+## 3. Sistem Persamaan Linear Dua Variabel (SPLDV)
+
+Bentuk umum:
+
+$$\begin{cases} a_1 x + b_1 y = c_1 \\ a_2 x + b_2 y = c_2 \end{cases}$$
+
+**Trik Cepat TIU (Sebelum Eliminasi Penuh):**
+
+- Jika soal menanyakan **$x + y$** atau **$x - y$**, periksa dulu apakah dua persamaan bisa langsung **dijumlahkan atau dikurangkan** tanpa perlu mencari nilai $x$ dan $y$ satu per satu!
+- Jika memang harus mencari $x$ dan $y$, gunakan **eliminasi** untuk menghabiskan variabel berkoefisien paling kecil/mudah, lalu **substitusi** ke persamaan paling sederhana.
+
+## 4. Persamaan Kuadrat (Faktorisasi dan Rumus Vieta)
+
+Bentuk umum: $ax^2 + bx + c = 0$ (dengan $a \neq 0$).
+
+Jika akar-akarnya adalah $x_1$ dan $x_2$, kamu **tidak perlu** selalu memfaktorkan satu per satu—gunakan **Rumus Vieta**:
+
+- **Jumlah akar:** $x_1 + x_2 = -\frac{b}{a}$
+- **Hasil kali akar:** $x_1 \cdot x_2 = \frac{c}{a}$
+- **Selisih akar:** $\vert{}x_1 - x_2\vert{} = \frac{\sqrt{D}}{\vert{}a\vert{}}$, dengan diskriminan $D = b^2 - 4ac$.
+
+**Turunan yang Sering Ditanya:**
+
+- $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2 x_1 x_2$
+- $\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1 x_2}$
+
+## 5. Pertidaksamaan Linear dan Kuadrat (Sangat Penting di Soal Perbandingan X vs Y)
+
+Aturan wajib yang sering jadi jebakan:
+
+1. Jika kedua ruas **dikali atau dibagi bilangan negatif**, **tanda pertidaksamaan WAJIB dibalik** (kurang dari menjadi lebih dari, begitu pula sebaliknya). Contoh: $-2x < 6 \implies x > -3$.
+2. Untuk **menentukan rentang nilai $X - Y$** jika diketahui $a \le X \le b$ dan $c \le Y \le d$:
+   - **Nilai minimum $X - Y$:** $X_{\min} - Y_{\max} = a - d$
+   - **Nilai maksimum $X - Y$:** $X_{\max} - Y_{\min} = b - c$
+   *(Jangan asal mengurangkan batas bawah dengan batas bawah!)*
+
+## 6. Aljabar Bentuk Akar, Perbandingan X vs Y, dan Daftar Jebakan Klasik
+
+- **Bentuk Akar Berulang ($\sqrt{a + \sqrt{a + \dots}}$):** misalkan nilainya $x$, lalu kuadratkan kedua ruas menjadi $x^2 = a + x \implies x^2 - x - a = 0$.
+- **Perbandingan $x$ vs $y$:** hati-hati jika diketahui $x^2 = 16$ dan $y = 4$. Nilai $x$ bisa **$+4$ atau $-4$**, sehingga hubungan $x$ dan $y$ adalah **tidak dapat ditentukan** (kecuali soal mencantumkan syarat $x > 0$).
+- **Jebakan Klasik Lainnya:**
+  - Menulis $(a + b)^2 = a^2 + b^2$ (lupa suku tengah $+2ab$).
+  - Menulis $\frac{a + b}{a} = b$ (mencoret suku penjumlahan; yang benar adalah $1 + \frac{b}{a}$).
+  - Lupa mengecek apakah yang ditanya soal adalah $x$, $y$, atau ekspresi seperti **$2x - y$**.
+
+## 15 Soal Latihan TIU: Aljabar (Bertingkat)
+
+> Kunci jawaban cepat dan pembahasan lengkap berada di bagian paling bawah agar kamu bisa mencoba mengerjakan terlebih dahulu.
+
+### Level 1: Dasar (Soal 1–5)
+
+**1.** Nilai dari $\frac{237^2 - 163^2}{237 - 163}$ adalah $\dots$
+
+- A. $74$
+- B. $148$
+- C. $300$
+- D. $400$
+- E. $474$
+
+**2.** Jika $4x - 7 = 2x + 11$, maka nilai dari $3x - 5$ adalah $\dots$
+
+- A. $18$
+- B. $22$
+- C. $27$
+- D. $32$
+- E. $35$
+
+**3.** Jika $a + b = 9$ dan $ab = 14$, maka nilai dari $a^2 + b^2$ adalah $\dots$
+
+- A. $53$
+- B. $67$
+- C. $81$
+- D. $95$
+- E. $109$
+
+**4.** Diketahui $\frac{2x - 1}{3} = \frac{x + 5}{4}$. Nilai $x$ yang memenuhi persamaan tersebut adalah $\dots$
+
+- A. $2$
+- B. $3,2$
+- C. $3,8$
+- D. $4$
+- E. $5$
+
+**5.** Diketahui $x$ memenuhi pertidaksamaan $5 - 3x \ge 20$. Himpunan nilai $x$ yang memenuhi adalah $\dots$
+
+- A. $x \ge -5$
+- B. $x \le -5$
+- C. $x \ge 5$
+- D. $x \le 5$
+- E. $x \le -\frac{25}{3}$
+
+### Level 2: Menengah (Soal 6–10)
+
+**6.** Nilai dari $\frac{18^3 - 12^3}{18^2 + 18 \cdot 12 + 12^2}$ adalah $\dots$
+
+- A. $6$
+- B. $12$
+- C. $18$
+- D. $30$
+- E. $36$
+
+**7.** Jika $3x + 2y = 29$ dan $2x + 3y = 26$, maka nilai dari $x + y$ adalah $\dots$
+
+- A. $9$
+- B. $10$
+- C. $11$
+- D. $12$
+- E. $13$
+
+**8.** Jika $x + \frac{1}{x} = 5$, maka nilai dari $x^2 + \frac{1}{x^2}$ adalah $\dots$
+
+- A. $21$
+- B. $23$
+- C. $25$
+- D. $27$
+- E. $29$
+
+**9.** Persamaan kuadrat $x^2 - 7x + 10 = 0$ memiliki akar-akar $x_1$ dan $x_2$. Nilai dari $\frac{1}{x_1} + \frac{1}{x_2}$ adalah $\dots$
+
+- A. $-\frac{7}{10}$
+- B. $\frac{2}{5}$
+- C. $\frac{7}{10}$
+- D. $\frac{10}{7}$
+- E. $\frac{7}{5}$
+
+**10.** Harga 2 buku tulis dan 3 pulpen adalah Rp19.000, sedangkan harga 3 buku tulis dan 2 pulpen adalah Rp21.000. Jika Rina membeli 1 buku tulis dan 1 pulpen dengan membayar uang Rp10.000, berapakah uang kembalian yang diterima Rina?
+
+- A. Rp1.500
+- B. Rp2.000
+- C. Rp2.500
+- D. Rp3.000
+- E. Rp3.500
+
+### Level 3: Sulit / HOTS (Soal 11–15)
+
+**11.** Diketahui $x$ dan $y$ adalah bilangan real yang memenuhi $x^2 = 36$ dan $y = 6$. Hubungan yang tepat antara kuantitas $x$ dan $y$ adalah $\dots$
+
+- A. $x > y$
+- B. $x < y$
+- C. $x = y$
+- D. $2x = y$
+- E. Hubungan $x$ dan $y$ tidak dapat ditentukan
+
+**12.** Diketahui $2 \le a \le 7$ dan $-3 \le b \le 4$. Jika $c = a - b$, maka rentang nilai $c$ yang tepat adalah $\dots$
+
+- A. $5 \le c \le 3$
+- B. $-2 \le c \le 10$
+- C. $-1 \le c \le 11$
+- D. $2 \le c \le 10$
+- E. $-2 \le c \le 11$
+
+**13.** Jika $a + b = 8$ dan $a^2 + b^2 = 34$, maka nilai dari $(a - b)^2$ adalah $\dots$
+
+- A. $4$
+- B. $9$
+- C. $12$
+- D. $16$
+- E. $20$
+
+**14.** Nilai dari bentuk akar tak hingga $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ adalah $\dots$
+
+- A. $3$
+- B. $3,5$
+- C. $4$
+- D. $4,5$
+- E. $6$
+
+**15.** Jika $x_1$ dan $x_2$ adalah akar-akar dari persamaan kuadrat $2x^2 - 8x + 6 = 0$, maka nilai dari $x_1^2 + x_2^2$ adalah $\dots$
+
+- A. $8$
+- B. $10$
+- C. $12$
+- D. $14$
+- E. $16$
+
+## Kunci Jawaban Cepat
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Kunci** | **D** | **B** | **A** | **C** | **B** | **A** | **C** | **B** | **C** | **B** | **E** | **B** | **A** | **C** | **B** |
+
+## Pembahasan Lengkap (Soal 1–15)
+
+**1. Jawaban: D ($400$)**
+
+- Gunakan identitas selisih kuadrat $a^2 - b^2 = (a + b)(a - b)$:
+
+$$\frac{(237 + 163)(237 - 163)}{237 - 163} = 237 + 163 = \mathbf{400}$$
+
+**2. Jawaban: B ($22$)**
+
+- Pindahkan suku sejenis:
+
+$$4x - 2x = 11 + 7 \implies 2x = 18 \implies x = 9$$
+
+- Substitusikan ke yang ditanyakan ($3x - 5$):
+
+$$3(9) - 5 = 27 - 5 = \mathbf{22}$$
+
+**3. Jawaban: A ($53$)**
+
+- Gunakan identitas $a^2 + b^2 = (a + b)^2 - 2ab$:
+
+$$a^2 + b^2 = 9^2 - 2(14) = 81 - 28 = \mathbf{53}$$
+
+**4. Jawaban: C ($3,8$)**
+
+- Kalikan silang kedua ruas:
+
+$$4(2x - 1) = 3(x + 5)$$
+
+$$8x - 4 = 3x + 15$$
+
+$$5x = 19 \implies x = \frac{19}{5} = \mathbf{3,8}$$
+
+**5. Jawaban: B ($x \le -5$)**
+
+- Pindahkan konstanta ke ruas kanan:
+
+$$-3x \ge 20 - 5 \implies -3x \ge 15$$
+
+- Bagi kedua ruas dengan **$-3$** (tanda pertidaksamaan **wajib dibalik**):
+
+$$x \le \frac{15}{-3} \implies \mathbf{x \le -5}$$
+
+**6. Jawaban: A ($6$)**
+
+- Gunakan identitas $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ dengan $a = 18$ dan $b = 12$:
+
+$$\frac{(18 - 12)(18^2 + 18 \cdot 12 + 12^2)}{18^2 + 18 \cdot 12 + 12^2} = 18 - 12 = \mathbf{6}$$
+
+**7. Jawaban: C ($11$)**
+
+- Trik cepat: langsung jumlahkan kedua persamaan tanpa eliminasi!
+
+$$(3x + 2y) + (2x + 3y) = 29 + 26$$
+
+$$5x + 5y = 55$$
+
+- Bagi kedua ruas dengan $5$:
+
+$$x + y = \mathbf{11}$$
+
+**8. Jawaban: B ($23$)**
+
+- Kuadratkan kedua ruas dari $x + \frac{1}{x} = 5$:
+
+$$\left(x + \frac{1}{x}\right)^2 = 25$$
+
+$$x^2 + 2 + \frac{1}{x^2} = 25 \implies x^2 + \frac{1}{x^2} = 25 - 2 = \mathbf{23}$$
+
+**9. Jawaban: C ($\frac{7}{10}$)**
+
+- Dari $x^2 - 7x + 10 = 0$ ($a = 1, b = -7, c = 10$):
+  - $x_1 + x_2 = -\frac{b}{a} = 7$
+  - $x_1 x_2 = \frac{c}{a} = 10$
+- Samakan penyebut:
+
+$$\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1 x_2} = \mathbf{\frac{7}{10}}$$
+
+**10. Jawaban: B (Rp2.000)**
+
+- Misal buku = $b$ dan pulpen = $p$:
+
+$$\begin{cases} 2b + 3p = 19.000 \\ 3b + 2p = 21.000 \end{cases}$$
+
+- Jumlahkan langsung kedua persamaan:
+
+$$5b + 5p = 40.000 \implies b + p = 8.000$$
+
+- Uang kembalian: $\text{Rp}10.000 - \text{Rp}8.000 = \mathbf{\text{Rp}2.000}$.
+
+**11. Jawaban: E (Hubungan $x$ dan $y$ tidak dapat ditentukan)**
+
+- Dari $x^2 = 36$, ada dua solusi real: $x = 6$ atau $x = -6$.
+- Jika $x = 6$, maka $x = y$. Jika $x = -6$, maka $x < y$.
+- Karena tidak ada syarat $x > 0$, hubungan $x$ dan $y$ **tidak dapat ditentukan**.
+
+**12. Jawaban: B ($-2 \le c \le 10$)**
+
+- Untuk mencari rentang $c = a - b$:
+  - $c_{\min} = a_{\min} - b_{\max} = 2 - 4 = -2$
+  - $c_{\max} = a_{\max} - b_{\min} = 7 - (-3) = 10$
+- Jadi rentang nilai $c$ adalah **$-2 \le c \le 10$**.
+
+**13. Jawaban: A ($4$)**
+
+- Gunakan identitas $(a + b)^2 + (a - b)^2 = 2(a^2 + b^2)$:
+
+$$8^2 + (a - b)^2 = 2(34)$$
+
+$$64 + (a - b)^2 = 68 \implies (a - b)^2 = \mathbf{4}$$
+
+**14. Jawaban: C ($4$)**
+
+- Misalkan $x = \sqrt{12 + \sqrt{12 + \dots}}$ (jelas $x > 0$).
+- Kuadratkan kedua ruas:
+
+$$x^2 = 12 + x \implies x^2 - x - 12 = 0$$
+
+$$(x - 4)(x + 3) = 0$$
+
+- Karena nilai akar positif, ambil $x = \mathbf{4}$.
+
+**15. Jawaban: B ($10$)**
+
+- Dari $2x^2 - 8x + 6 = 0$ (sederhanakan dulu dibagi $2$ menjadi $x^2 - 4x + 3 = 0$):
+  - $x_1 + x_2 = 4$
+  - $x_1 x_2 = 3$
+- Hitung jumlah kuadrat akar:
+
+$$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2 x_1 x_2 = 4^2 - 2(3) = 16 - 6 = \mathbf{10}$$
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

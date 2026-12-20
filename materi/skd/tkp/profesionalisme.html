@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profesionalisme — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Profesionalisme</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · Profesionalisme
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Akuntabel &amp; Kompeten
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Profesionalisme
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Landasan hukum, nilai Akuntabel &amp; Kompeten, empat pilar profesionalisme ASN, jebakan klasik TKP, serta latihan 15 soal beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Profesionalisme ASN bukan sekadar "bisa bekerja", melainkan konsistensi menjaga standar mutu, disiplin, dan integritas meskipun berada di bawah tekanan tenggat, keterbatasan sumber daya, atau godaan konflik kepentingan.
+
+| **Landasan Hukum / Konsep** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **KepmenPANRB No. 674 Tahun 2026** | Acuan kisi-kisi TKP SKD CPNS 2026, termasuk aspek **Profesionalisme** untuk mengukur kemampuan melaksanakan tugas dan fungsi sesuai tuntutan jabatan. |
+| **UU No. 20 Tahun 2023** tentang ASN (**Pasal 3 & 4**) | Nilai dasar **Akuntabel** (jujur, bertanggung jawab, cermat, disiplin, berintegritas tinggi) dan **Kompeten** (meningkatkan kompetensi diri, membantu orang lain belajar, melaksanakan tugas dengan kualitas terbaik). |
+| **PP No. 94 Tahun 2021** tentang **Disiplin PNS** | Kewajiban masuk kerja & menaati jam kerja, menolak gratifikasi, tidak menyalahgunakan wewenang, menjaga rahasia jabatan, serta larangan mendukung konflik kepentingan. |
+| **SE MenPANRB No. 20 Tahun 2021** | Implementasi *Core Values* ASN **BerAKHLAK** sebagai standar perilaku kerja profesional di seluruh instansi pemerintah. |
+
+## 2. Nilai Inti "Akuntabel & Kompeten" serta Pilar Profesionalisme
+
+### A. Tiga Panduan Perilaku Akuntabel & Kompeten
+
+1. **Melaksanakan tugas dengan jujur, bertanggung jawab, cermat, disiplin, dan berintegritas tinggi** — tidak memanipulasi data, tidak menunda pekerjaan, serta berani mengakui kesalahan.
+2. **Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan efisien** — tidak memakai fasilitas kantor untuk kepentingan pribadi atau bisnis sampingan.
+3. **Meningkatkan kompetensi diri dan melaksanakan tugas dengan kualitas terbaik** — terus belajar hal baru, terbuka pada kritik/evaluasi, dan tidak puas dengan hasil "asal selesai".
+
+> **Kata kunci opsi skor tinggi:** bertanggung jawab penuh, menyelesaikan tepat waktu, menjaga kualitas/akurasi, mengakui kesalahan & memperbaiki, memisahkan urusan pribadi dan dinas, menolak konflik kepentingan/gratifikasi, terbuka pada masukan, belajar mandiri, koordinasi profesional.
+>
+> **Kata kunci opsi skor rendah:** menunda-nunda, menyalahkan rekan/keadaan, memanipulasi data, memakai fasilitas kantor untuk pribadi, menerima *side job* yang mengganggu jam dinas, defensif saat dikritik, bekerja "asal jadi", menutup-nutupi kesalahan.
+
+### B. Empat Pilar Profesionalisme ASN
+
+| **Pilar** | **Fokus Utama** | **Contoh Implementasi Skor 5** |
+| --- | --- | --- |
+| **1. Integritas & Akuntabilitas** | Kejujuran, kepatuhan aturan, bebas konflik kepentingan, berani menanggung risiko kerja. | Mengakui kekeliruan laporan kepada atasan sebelum dipakai rapat dan langsung menyodorkan draf revisi. |
+| **2. Disiplin & Manajemen Waktu** | Prioritas tugas, ketepatan tenggat, pemanfaatan jam kerja efektif. | Menyelesaikan tugas prioritas tinggi lebih dulu dan mengomunikasikan kendala kapasitas secara jujur. |
+| **3. Kompetensi & Mutu Kerja** | Penguasaan teknis jabatan, ketelitian (*zero error*), kemauan terus belajar. | Segera mempelajari regulasi/metode baru untuk memastikan output pekerjaan sesuai standar terbaru. |
+| **4. Objektivitas & Etos Kerja** | Memisahkan emosi/relasi pribadi dari keputusan kerja, tahan banting di bawah tekanan. | Tetap menilai kinerja rekan atau vendor secara objektif sesuai indikator meski ada hubungan pertemanan. |
+
+## 3. Ruang Lingkup Skenario yang Paling Sering Keluar
+
+1. **Tenggat & Prioritas Tugas:** Dua pekerjaan penting menumpuk di waktu bersamaan, atau atasan memberi tugas mendadak di luar rencana.
+2. **Kesalahan Kerja & Kritik:** Anda atau tim melakukan salah hitung/salah kirim dokumen, atau menerima kritik pedas dari pimpinan saat rapat.
+3. **Urusan Pribadi vs Dinas:** Masalah keluarga mendesak, tawaran *freelance*/bisnis sampingan, atau godaan memakai fasilitas/kendaraan/jam kantor untuk kepentingan pribadi.
+4. **Konflik Kepentingan & Objektivitas:** Diminta meloloskan kenalan, menyembunyikan temuan negatif agar citra aman, atau memanipulasi angka laporan kinerja.
+5. **Pengembangan Diri & Kepatuhan Prosedur:** Diberi tugas baru di luar kebiasaan, rotasi jabatan, atau perubahan standar kerja yang menuntut pembelajaran cepat.
+
+## 4. Peta Skor 1–5 dan 6 Jebakan Klasik TKP Profesionalisme
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Tuntas + Akuntabel + Objektif + Berorientasi Mutu:** Menyelesaikan tugas dengan kualitas terbaik sesuai aturan, berani mengakui/memperbaiki kesalahan, tegas memisahkan kepentingan pribadi, dan terus meningkatkan kompetensi. |
+| **4** | **Bertanggung Jawab, tetapi Kurang Strategis / Parsial:** Jujur dan mau bekerja keras, namun belum mengomunikasikan prioritas secara efektif, belum melakukan pencegahan berulang, atau sedikit kaku. |
+| **3** | **Moderat / Pasif:** Tidak melanggar aturan atau integritas, tetapi cenderung menunggu arahan, bekerja sebatas standar minimal, atau ragu mengambil keputusan. |
+| **2** | **Kurang Disiplin / Defensif / Ceroboh:** Sering menunda, mencampur sedikit urusan pribadi dengan jam kerja, atau tersinggung saat dikritik. |
+| **1** | **Tidak Profesional / Melanggar Etika:** Memanipulasi data, menyalahkan orang lain, menerima suap/konflik kepentingan, memakai aset negara untuk pribadi, atau mengabaikan tugas utama. |
+
+### 6 Jebakan Klasik yang Sering Menjebak Peserta
+
+1. **Jebakan "Asal Cepat Selesai":** Mengejar tenggat dengan mengorbankan akurasi data atau melompati prosedur verifikasi. Profesionalisme menuntut **tepat waktu sekaligus akurat**.
+2. **Jebakan "Lembur Diam-Diam":** Mengambil beban melebihi kapasitas tanpa melapor atau menyelaraskan prioritas dengan atasan sehingga mutu pekerjaan justru anjlok.
+3. **Jebakan "Tutup Mulut demi Aman":** Menyembunyikan kesalahan kecil atau angka laporan yang meleset agar tidak dimarahi atasan. Ini pelanggaran akuntabilitas (**skor 1**).
+4. **Jebakan "Bantu Teman/Keluarga di Jam Kerja":** Mengerjakan urusan pribadi atau pekerjaan sampingan menggunakan komputer/jam dinas meskipun mengaku "nanti diganti lembur".
+5. **Jebakan "Mengelak karena Bukan Bidang":** Menolak penugasan baru dengan alasan tidak sesuai jurusan kuliah atau kebiasaan lama tanpa berusaha mempelajari dan berkoordinasi.
+6. **Jebakan "Defensif Saat Dikritik":** Membantah masukan pimpinan di depan umum dengan alasan kondisi sulit tanpa fokus pada solusi perbaikan.
+
+## 5. Latihan 15 Soal TKP Profesionalisme
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Anda menemukan kesalahan perhitungan penting pada laporan kinerja bulanan yang sudah telanjur dikirim ke email atasan satu jam yang lalu dan akan digunakan dalam rapat pimpinan besok pagi. Tindakan paling tepat adalah ...
+
+- A. Membiarkannya saja dengan harapan kesalahan kecil tersebut tidak disadari oleh pimpinan selama rapat berlangsung.
+- B. Segera menyampaikan informasi kesalahan tersebut kepada atasan secara jujur, melampirkan draf revisi yang telah diperiksa ulang, serta memetakan langkah verifikasi agar tidak terulang.
+- C. Mengirimkan email revisi diam-diam dengan judul sama tanpa menjelaskan adanya perubahan angka di bagian isi.
+- D. Menunggu sampai atasan menanyakannya saat rapat besok, lalu baru menjelaskan bahwa Anda telah menyadari kekeliruan tersebut.
+- E. Menyalahkan rekan tim yang sebelumnya mengirimkan data mentah sebagai penyebab utama kesalahan laporan.
+
+**2.** Atasan memberikan Anda tugas baru yang cukup mendadak dengan tenggat besok siang, padahal hari ini Anda sedang menyelesaikan laporan wajib berprioritas tinggi yang juga harus selesai sore ini. Sikap Anda adalah ...
+
+- A. Menghentikan laporan wajib yang sedang dikerjakan lalu langsung berpindah ke tugas baru agar atasan merasa senang.
+- B. Menerima tugas baru tersebut lalu berusaha mengerjakan keduanya secara paralel dengan tergesa-gesa meskipun akurasi data rawan menurun.
+- C. Menolak tugas baru tersebut secara tegas dengan alasan beban kerja Anda sudah penuh hari ini.
+- D. Menyampaikan kondisi progres laporan saat ini secara jujur kepada atasan, menyepakati skala prioritas atau penyesuaian tenggat yang realistis, dan menyelesaikan kedua tugas sesuai urutan terbaik.
+- E. Mengerjakan laporan wajib terlebih dahulu hingga selesai lalu baru melapor besok pagi bahwa tugas mendadak belum sempat disentuh.
+
+**3.** Saat rapat evaluasi kinerja, pimpinan melontarkan kritik yang cukup tajam terhadap kualitas analisis pada dokumen yang Anda susun. Sebagian rekan memandang teguran itu terlalu keras. Respons Anda adalah ...
+
+- A. Mendengarkan kritik tersebut dengan tenang tanpa bersikap defensif, mencatat poin perbaikan yang objektif, dan segera menyusun revisi dokumen agar memenuhi standar kualitas.
+- B. Segera menyela penjelasan pimpinan untuk memaparkan kendala teknis dan keterbatasan waktu sebagai alasan kurang maksimalnya hasil.
+- C. Menerima kritik secara lisan saat rapat, namun mengeluhkan sikap pimpinan yang terlalu keras kepada rekan kerja seusai rapat.
+- D. Merasa demotivasi sehingga memilih menurunkan inisiatif pada penugasan analisis berikutnya agar terhindar dari risiko dikritik lagi.
+- E. Diam saja sepanjang rapat sambil menahan rasa kesal dan menyerahkan keputusan revisi sepenuhnya kepada arahan rekan lain.
+
+**4.** Seorang kenalan menawarkan proyek lepas (*freelance*) pengembangan sistem dengan bayaran sangat besar. Namun, jadwal rapat proyek tersebut berbenturan dengan jam kerja kantor dan ada potensi konflik kepentingan dengan salah satu vendor instansi Anda. Sikap Anda adalah ...
+
+- A. Menerima proyek tersebut secara diam-diam dan sesekali menggunakan alasan izin keluar kantor untuk menghadiri rapat proyek.
+- B. Menolak proyek tersebut secara tegas dan santun karena berbenturan dengan jam dinas serta berisiko menimbulkan konflik kepentingan terhadap jabatan Anda.
+- C. Tetap menerima proyek tersebut dengan rencana mengerjakannya menggunakan laptop dan jaringan internet kantor saat jam istirahat.
+- D. Menerima proyek tersebut namun mendaftarkannya atas nama anggota keluarga agar tidak tercatat sebagai aktivitas pribadi Anda.
+- E. Menunda jawaban sambil mempertimbangkan apakah proyek tersebut masih bisa dijalankan jika atasan tidak mengetahuinya.
+
+**5.** Anda mendapatkan rotasi penempatan ke subbagian baru yang bidang kerjanya cukup berbeda dari latar belakang pendidikan dan pengalaman kerja Anda sebelumnya. Tindakan Anda yang paling profesional adalah ...
+
+- A. Mengajukan permohonan kembali ke subbagian lama karena merasa keahlian Anda tidak akan terpakai secara maksimal di tempat baru.
+- B. Menjalankan tugas baru sebatas perintah harian yang sangat jelas tanpa banyak berinisiatif mempelajari aturan teknis yang lebih luas.
+- C. Menerima penempatan tersebut dengan sikap terbuka, aktif mempelajari regulasi dan alur kerja baru, serta berkonsultasi dengan senior agar segera dapat berkontribusi optimal.
+- D. Meminta rekan satu subbagian mengerjakan sebagian besar tugas teknis Anda karena Anda masih berstatus pegawai baru di sana.
+- E. Menerima penempatan tersebut namun sering mengeluhkan ketidaksesuaian jurusan kepada rekan kerja selama masa adaptasi.
+
+**6.** Menjelang akhir pekan, Anda mendapati printer warna dan stok kertas khusus di ruangan kantor dalam keadaan hampir habis. Sementara itu, keponakan Anda meminta bantuan mencetak tugas kuliah berjumlah puluhan halaman berwarna menggunakan fasilitas kantor tersebut. Tindakan Anda adalah ...
+
+- A. Mencetak tugas tersebut di kantor menggunakan kertas bawaan sendiri agar tidak terlalu merugikan stok ruangan.
+- B. Menolak permintaan mencetak menggunakan fasilitas kantor, menjelaskan bahwa aset negara hanya untuk kepentingan dinas, dan mengarahkannya mencetak di percetakan umum.
+- C. Mencetak seluruh tugas tersebut pada sore hari sepulang kerja ketika kondisi ruangan sudah sepi.
+- D. Meminta izin kepada staf pengelola barang agar diperbolehkan memakai fasilitas kantor sekali ini saja untuk keperluan keluarga.
+- E. Membawa sebagian kertas dan tinta cadangan dari lemari kantor ke rumah agar bisa dicetak menggunakan printer pribadi.
+
+**7.** Anda ditugaskan menjadi anggota tim seleksi pengadaan barang/jasa. Salah satu peserta seleksi ternyata adalah perusahaan milik teman dekat Anda sejak masa sekolah, dan ia mengajak bertemu secara pribadi di luar kantor. Sikap Anda yang paling tepat adalah ...
+
+- A. Tetap ikut menilai perusahaan teman Anda seperti biasa sambil berjanji dalam hati untuk bersikap objektif tanpa melapor ke pimpinan.
+- B. Menolak pertemuan pribadi tersebut, melaporkan potensi konflik kepentingan kepada pimpinan/ketua tim seleksi, dan memastikan proses evaluasi berjalan objektif sesuai aturan.
+- C. Menghadiri pertemuan pribadi itu sekadar untuk menjaga tali silaturahmi tanpa membicarakan sedikit pun soal materi pengadaan.
+- D. Membantu meloloskan perusahaan teman Anda ke tahap wawancara karena menganggap kualitas pekerjaannya sudah pasti baik.
+- E. Mengundurkan diri dari seluruh pekerjaan kantor yang berkaitan dengan pengadaan tanpa menjelaskan alasan yang jelas.
+
+**8.** Suatu pagi Anda mendapat kabar bahwa orang tua Anda mendadak sakit dan harus segera diantar ke fasilitas kesehatan, tepat pada hari Anda memiliki agenda presentasi laporan rutin kepada pimpinan. Langkah paling profesional adalah ...
+
+- A. Langsung meninggalkan kantor tanpa memberi tahu siapa pun agar dapat segera menemani orang tua ke fasilitas kesehatan.
+- B. Tetap memaksakan presentasi sampai selesai tanpa memberi tahu keluarga bahwa ada kebutuhan medis mendesak.
+- C. Segera mengabari pimpinan dengan jujur mengenai kondisi darurat keluarga, mengajukan izin resmi, serta menyerahkan bahan presentasi dan poin penting kepada rekan pengganti agar agenda kantor tetap berjalan.
+- D. Mengirim pesan singkat kepada rekan satu meja saja untuk meminta tolong menyampaikan alasan ketidakhadiran Anda kepada atasan.
+- E. Mematikan ponsel setelah izin singkat melalui pesan pribadi agar tidak terganggu saat mendampingi orang tua.
+
+**9.** Anda mendapati salah satu bagian data pada laporan tahunan tim tampak tidak wajar akibat kesalahan input berbulan-bulan lalu. Seorang rekan menyarankan untuk "merapikan sedikit angkanya" agar laporan terlihat mulus dan cepat ditandatangani pimpinan. Respons Anda adalah ...
+
+- A. Menolak tegas manipulasi data, menelusuri sumber asli kesalahan secara cermat, lalu memperbaiki angka sesuai fakta sebenarnya dan melaporkannya kepada pimpinan secara transparan.
+- B. Mengikuti saran rekan tersebut karena perbedaannya tidak terlalu besar dan tenggat penyerahan laporan tinggal beberapa jam lagi.
+- C. Memilih diam dan membiarkan rekan tersebut yang mengubah angkanya agar Anda tidak tercatat sebagai pelaku perubahan data.
+- D. Menyampaikan penolakan untuk mengubah angka, namun membiarkan kesalahan lama tetap tercantum agar proses tanda tangan tidak tertunda.
+- E. Menunda penyerahan laporan tanpa batas waktu yang jelas hingga seluruh anggota tim sepakat siapa yang salah.
+
+**10.** Seorang rekan kerja di tim Anda sedang mengalami tekanan pribadi yang berat sehingga sering melewatkan tenggat dan menurunkan mutu bagian pekerjaannya. Anda bertugas membantu memastikan output tim tetap terjaga. Tindakan Anda adalah ...
+
+- A. Langsung membicarakan kekurangan kinerjanya di depan seluruh anggota tim agar ia terdorong untuk segera bangkit.
+- B. Membiarkannya saja tanpa tindakan karena masalah pribadi dan hasil kerja masing-masing dianggap tanggung jawab individu.
+- C. Mengajaknya berdiskusi secara empatik namun profesional, menyepakati target kerja harian yang lebih terkelola, serta berkoordinasi dengan atasan bila diperlukan penyesuaian beban kerja sementara.
+- D. Mengambil alih seluruh tugasnya secara diam-diam sepanjang bulan agar hasil tim tetap baik tanpa pernah mengajaknya berbicara.
+- E. Mengajukan permintaan tertulis agar rekan tersebut segera dikenai sanksi disiplin karena mengganggu pencapaian target tim.
+
+**11.** Instansi Anda menetapkan perubahan peraturan teknis yang cukup rumit dan mulai berlaku minggu depan. Untuk saat ini, belum ada jadwal bimbingan teknis (bimtek) resmi dari bagian kepegawaian. Sikap Anda adalah ...
+
+- A. Menunggu hingga jadwal bimtek resmi diselenggarakan sebelum mulai membaca atau menyesuaikan cara kerja dengan aturan baru.
+- B. Segera mempelajari naskah aturan terbaru secara mandiri, mencatat poin perubahan yang berdampak pada pekerjaan harian, dan mendiskusikannya bersama rekan atau atasan agar penerapan di tim tetap tepat.
+- C. Tetap menggunakan aturan lama sepanjang belum ada teguran tertulis dari pihak pengawas internal.
+- D. Membaca sekilas judul dan ringkasan aturan baru di media sosial tanpa menelaah dokumen resmi instansi.
+- E. Menyarankan agar unit kerja Anda menunda penerapan aturan baru tersebut sampai seluruh pegawai mengikuti pelatihan formal.
+
+**12.** Anda melihat target pekerjaan harian Anda sudah selesai seluruhnya dua jam sebelum jam pulang kantor berakhir. Di sisi lain, meja kerja ruangan masih memiliki beberapa arsip yang belum terindeks rapi dan rekan di sebelah tampak sangat sibuk mengejar tenggat. Apa yang Anda lakukan?
+
+- A. Menghabiskan sisa waktu dua jam dengan bermain ponsel atau berselancar di media sosial secara tenang di balik meja kerja.
+- B. Langsung merapikan tas dan pulang lebih awal karena seluruh target kerja pribadi hari ini telah tuntas.
+- C. Melakukan pemeriksaan ulang kualitas hasil kerja hari ini, menawarkan bantuan secara proporsional kepada rekan yang sedang sibuk, atau merapikan arsip pendukung guna memperlancar tugas esok hari.
+- D. Meminta atasan memastikan bahwa tidak ada pekerjaan tambahan, lalu memilih beristirahat santai di ruang istirahat hingga jam pulang.
+- E. Mengaku masih mengerjakan revisi agar tidak diberi tambahan pekerjaan lain oleh pimpinan sebelum jam pulang.
+
+**13.** Saat Anda menyusun kajian kebijakan penting, Anda menyadari ada dua sumber data resmi yang menyajikan angka berbeda secara signifikan. Tenggat penyerahan kajian tinggal satu hari lagi. Tindakan Anda yang paling profesional adalah ...
+
+- A. Memilih salah satu angka secara acak yang paling mendukung kesimpulan awal Anda agar kajian cepat selesai.
+- B. Merata-ratakan kedua angka tersebut tanpa memverifikasi metodologi atau periode pencatatannya.
+- C. Memverifikasi metodologi, waktu pemutakhiran, dan sumber otoritatif dari kedua data tersebut, berkonsultasi dengan unit penyedia data, serta mencantumkan catatan penjelasan secara transparan dalam kajian.
+- D. Menghapus bagian tabel yang memuat data berbeda tersebut agar laporan tidak menimbulkan pertanyaan dari pimpinan.
+- E. Menyalin kedua angka mentah begitu saja ke dalam laporan tanpa memberikan keterangan atau rekomendasi analisis apa pun.
+
+**14.** Anda dipercaya mengelola sebuah proyek bernilai penting yang menuntut koordinasi dengan jadwal sangat ketat. Di tengah jalan, anggaran operasional mengalami pemangkasan sebesar 20% dari rencana awal. Sikap Anda adalah ...
+
+- A. Menghentikan pelaksanaan proyek tersebut dan menunggu sampai tahun anggaran berikutnya jika dana kembali normal.
+- B. Tetap menjalankan rencana awal secara paksa hingga memicu kekurangan dana di akhir proyek tanpa pemberitahuan dini.
+- C. Melakukan peninjauan ulang anggaran secara cermat, memfokuskan dana pada komponen prioritas yang paling berdampak pada mutu hasil, serta mengajukan penyesuaian rencana kerja secara akuntabel kepada pimpinan.
+- D. Menurunkan kualitas seluruh komponen kegiatan secara drastis tanpa kajian dampak agar semua item di proposal tetap terlaksana.
+- E. Mengeluhkan pemangkasan anggaran tersebut di hadapan mitra kerja eksternal sebagai alasan atas potensi gagalnya proyek.
+
+**15.** Seorang pegawai baru yang baru bekerja dua minggu melakukan kekeliruan teknis saat menyusun draf surat dinas sehingga format dan tujuannya kurang tepat. Kebetulan Anda bertugas meninjau draf tersebut sebelum naik ke meja pimpinan. Tindakan Anda adalah ...
+
+- A. Membiarkan draf tersebut naik ke meja pimpinan apa adanya agar pegawai baru tersebut belajar dari teguran langsung pimpinan.
+- B. Langsung menulis ulang seluruh surat sendiri tanpa memberi tahu letak kesalahannya agar proses tanda tangan cepat selesai.
+- C. Mengembalikan draf tersebut sambil melontarkan sindiran bahwa ia kurang teliti mempelajari pedoman tata naskah dinas.
+- D. Menunjukkan letak kesalahan secara konstruktif, menjelaskan standar tata naskah dinas yang benar, dan membimbingnya memperbaiki draf sebelum diteruskan ke pimpinan.
+- E. Menunda pemeriksaan draf tersebut hingga keesokan hari karena Anda merasa bukan tugas Anda mengajari pegawai baru.
+
+## 6. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **B** | **D** | **A** | **B** | **C** | **B** | **B** | **C** | **A** | **C** | **B** | **C** | **C** | **C** | **D** |
+
+*(Target latihan mandiri: 65–75 = sangat kuat; 58–64 = baik, fokus tajamkan pembeda skor 4 vs 5; di bawah 58 = ulangi bagian 4 pilar dan 6 jebakan klasik.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: B | Urutan skor: B (5) – C (4) – D (3) – A (2) – E (1)**
+
+- **B (5):** Puncak akuntabilitas — jujur mengakui kekeliruan secara proaktif, langsung menawarkan solusi revisi yang sudah terverifikasi, dan mencegah terulangnya kesalahan.
+- **C (4):** Tetap berupaya memperbaiki data, namun kurang transparan karena tidak menjelaskan perubahan secara jelas kepada atasan.
+- **D (3):** Pasif menunggu ditanya padahal mengetahui ada kekeliruan yang memengaruhi rapat penting.
+- **A (2):** Menyembunyikan kesalahan demi rasa aman sesaat.
+- **E (1):** Melempar tanggung jawab dan menyalahkan rekan kerja.
+
+**2. Kunci: D | Urutan skor: D (5) – E (4) – B (3) – A (2) – C (1)**
+
+- **D (5):** Manajemen prioritas profesional — komunikasi jujur atas kapasitas kerja, penyelarasan tenggat bersama atasan, dan penyelesaian keduanya secara terukur.
+- **E (4):** Tetap menuntaskan tugas prioritas awal, tetapi kurang komunikatif memberi kabar sejak awal kepada atasan.
+- **B (3):** Menerima semua tugas tanpa negosiasi prioritas sehingga mengorbankan akurasi dan mutu kerja.
+- **A (2):** Mengabaikan pekerjaan wajib yang tenggatnya lebih dulu tanpa koordinasi.
+- **C (1):** Menolak tugas baru secara kaku tanpa menawarkan opsi pengaturan prioritas.
+
+**3. Kunci: A | Urutan skor: A (5) – C (4) – E (3) – B (2) – D (1)**
+
+- **A (5):** Kematangan emosi dan orientasi mutu — terbuka terhadap kritik, tidak defensif, dan langsung menindaklanjuti perbaikan.
+- **C (4):** Tidak membantah di forum resmi, namun masih meluapkan emosi negatif di belakang yang dapat merusak iklim kerja.
+- **E (3):** Pasif menahan kesal dan kurang menunjukkan kepemilikan (*ownership*) atas perbaikan dokumen.
+- **B (2):** Bersikap defensif dengan mencari pembenaran di hadapan pimpinan.
+- **D (1):** Menurunkan kinerja dan inisiatif akibat kritik profesional.
+
+**4. Kunci: B | Urutan skor: B (5) – E (4) – C (3) – D (2) – A (1)**
+
+- **B (5):** Tegas menjaga **disiplin jam kerja** dan **bebas konflik kepentingan**, sembari tetap menolak secara santun.
+- **E (4):** Menunda jawaban belum mengambil keputusan melanggar, namun kurang tegas menolak potensi konflik kepentingan.
+- **C (3):** Memakai fasilitas kantor di luar tugas dinas tetap melanggar disiplin aset negara.
+- **D (2):** Mengakali aturan menggunakan nama keluarga tetap merupakan bentuk pelanggaran integritas.
+- **A (1):** Menerima proyek berkonflik kepentingan dan izin palsu di jam dinas (pelanggaran paling berat).
+
+**5. Kunci: C | Urutan skor: C (5) – B (4) – A (3) – E (2) – D (1)**
+
+- **C (5):** Adaptif dan pembelajar aktif — menerima penugasan secara positif, segera menguasai regulasi/alur baru, dan proaktif berkonsultasi.
+- **B (4):** Tetap menjalankan tugas tanpa protes, namun minim inisiatif memperluas penguasaan teknis.
+- **A (3):** Kurang fleksibel menghadapi dinamika penempatan organisasi.
+- **E (2):** Mengeluhkan penugasan kepada rekan sehingga menurunkan semangat kerja tim.
+- **D (1):** Melepas tanggung jawab kerja kepada orang lain.
+
+**6. Kunci: B | Urutan skor: B (5) – D (4) – A (3) – C (2) – E (1)**
+
+- **B (5):** Konsisten menjaga akuntabilitas **barang milik negara** — menolak tegas pemakaian pribadi secara santun dan memberi alternatif wajar.
+- **D (4):** Masih berupaya meminta izin untuk keperluan pribadi yang seharusnya tidak dibebankan ke fasilitas dinas.
+- **A (3):** Tetap memakai tinta/listrik/perangkat kantor untuk kepentingan pribadi.
+- **C (2):** Menyalahgunakan aset negara secara diam-diam di luar jam kerja.
+- **E (1):** Mengambil aset/stok kantor untuk dibawa pulang (pelanggaran berat integritas).
+
+**7. Kunci: B | Urutan skor: B (5) – A (4) – C (3) – E (2) – D (1)**
+
+- **B (5):** Standar tertinggi penanganan **konflik kepentingan** — menolak pertemuan informal, melaporkan secara transparan ke pimpinan/ketua tim, dan menjaga objektivitas.
+- **A (4):** Berniat objektif namun tidak mendeklarasikan potensi konflik kepentingan kepada pimpinan.
+- **C (3):** Tetap menemui peserta seleksi di luar kantor yang rawan menimbulkan kecurigaan dan pelanggaran etik.
+- **E (2):** Menghindari masalah secara berlebihan tanpa komunikasi profesional.
+- **D (1):** Nepotisme langsung yang merusak keadilan pengadaan.
+
+**8. Kunci: C | Urutan skor: C (5) – D (4) – A (3) – B (2) – E (1)**
+
+- **C (5):** Menggabungkan empati keluarga dan profesionalisme dinas — izin resmi jujur kepada atasan serta **serah terima tugas** agar organisasi tetap berjalan.
+- **D (4):** Mengabari rekan satu meja untuk izin, namun tidak langsung melapor ke atasan dan tidak menyerahkan bahan presentasi.
+- **B (3):** Tetap mendahulukan kerja namun mengabaikan koordinasi kondisi darurat medis yang sah.
+- **E (2):** Memutus komunikasi saat darurat setelah mengirim pesan singkat sepihak.
+- **A (1):** Meninggalkan tugas tanpa izin maupun pemberitahuan (indisipliner).
+
+**9. Kunci: A | Urutan skor: A (5) – D (4) – C (3) – E (2) – B (1)**
+
+- **A (5):** Jujur, akurat, dan bertanggung jawab — menolak manipulasi data, menelusuri akar kesalahan, dan memperbaiki sesuai fakta secara transparan.
+- **D (4):** Menjaga diri tidak memanipulasi angka baru, namun tetap membiarkan kesalahan lama lolos tanpa koreksi.
+- **C (3):** Pasif membiarkan manipulasi terjadi asal bukan diri sendiri yang mengetiknya.
+- **E (2):** Menghambat jadwal karena sibuk mencari siapa yang salah alih-alih memperbaiki data.
+- **B (1):** Ikut memanipulasi data laporan resmi (pelanggaran integritas berat).
+
+**10. Kunci: C | Urutan skor: C (5) – D (4) – B (3) – A (2) – E (1)**
+
+- **C (5):** Keseimbangan ideal — empatik secara personal, menjaga mutu kerja lewat target harian terukur, serta koordinasi dukungan resmi bila perlu.
+- **D (4):** Membantu menjaga hasil tim, tetapi menyembunyikan masalah sebenarnya dan membiarkan ketergantungan berlanjut.
+- **B (3):** Apatis terhadap dinamika yang memengaruhi kinerja kolektif tim.
+- **A (2):** Mempermalukan rekan di depan tim justru memperburuk kondisi kerjanya.
+- **E (1):** Langsung mendorong sanksi tanpa pendampingan atau komunikasi awal yang proporsional.
+
+**11. Kunci: B | Urutan skor: B (5) – A (4) – D (3) – E (2) – C (1)**
+
+- **B (5):** Inisiatif pengembangan kompetensi mandiri — mempelajari aturan resmi terbaru sejak dini dan menyelaraskannya dengan tim.
+- **A (4):** Patuh mengikuti jalur formal, tetapi pasif menunggu jadwal pelatihan.
+- **D (3):** Mengandalkan ringkasan tidak resmi di media sosial yang berisiko keliru.
+- **E (2):** Menghambat kepatuhan pada regulasi yang sudah resmi berlaku.
+- **C (1):** Sengaja mengabaikan aturan baru selama belum ditegur.
+
+**12. Kunci: C | Urutan skor: C (5) – D (4) – A (3) – B (2) – E (1)**
+
+- **C (5):** Etos kerja optimal — menjaga kualitas hasil sendiri, membantu tim, dan memanfaatkan sisa jam kerja untuk aktivitas produktif yang bermanfaat.
+- **D (4):** Tetap menjaga disiplin berada di kantor dan berkoordinasi, namun pasif di sisa waktu kerja.
+- **A (3):** Menyia-nyiakan jam dinas untuk aktivitas pribadi non-produktif.
+- **E (2):** Tidak jujur memanipulasi kesan sibuk demi menghindari tugas.
+- **B (1):** Melanggar disiplin jam kerja dengan pulang lebih awal tanpa izin.
+
+**13. Kunci: C | Urutan skor: C (5) – E (4) – B (3) – A (2) – D (1)**
+
+- **C (5):** Standar ketelitian analitis — memverifikasi metodologi/sumber resmi, mengklarifikasi ke penyedia data, dan transparan mencatatnya di kajian.
+- **E (4):** Jujur menyajikan kedua data, namun kurang memberikan nilai tambah analisis/verifikasi.
+- **B (3):** Merata-ratakan data berbeda secara sembarangan (kesalahan metodologi).
+- **A (2):** Memilih data secara bias demi membenarkan asumsi pribadi.
+- **D (1):** Menyembunyikan informasi penting agar terhindar dari pertanyaan pimpinan.
+
+**14. Kunci: C | Urutan skor: C (5) – A (4) – D (3) – B (2) – E (1)**
+
+- **C (5):** Adaptif dan akuntabel — mengoptimalkan sumber daya terbatas pada prioritas berdampak tinggi serta melaporkan penyesuaian rencana secara transparan.
+- **A (4):** Menghindari risiko kekurangan dana, namun terlalu pasif dengan langsung menghentikan seluruh proyek.
+- **D (3):** Memotong kualitas secara merata tanpa kajian dampak pada hasil utama proyek.
+- **B (2):** Memaksakan rencana awal tanpa mengantisipasi defisit anggaran.
+- **E (1):** Mengeluhkan kebijakan internal ke pihak eksternal (tidak profesional).
+
+**15. Kunci: D | Urutan skor: D (5) – B (4) – E (3) – C (2) – A (1)**
+
+- **D (5):** Menggabungkan **penjaminan mutu** dan nilai **membantu orang lain belajar** (*Kompeten*) — draf terkoreksi dan kompetensi pegawai baru ikut meningkat.
+- **B (4):** Menjaga kualitas surat agar cepat selesai, namun tidak memberi pembelajaran kepada pegawai baru.
+- **E (3):** Kurang kolaboratif dan menunda kelancaran alur kerja instansi.
+- **C (2):** Mengembalikan draf dengan gaya sindiran yang menurunkan kepercayaan diri pegawai baru.
+- **A (1):** Membiarkan kesalahan lolos ke meja pimpinan demi mempermalukan rekan.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 3]
+
+Catatan kecil: pada pembahasan soal nomor 4 di file Markdown asli ada catatan koreksi *drafting* (*"Menjaga integritas? Tidak — ... (koreksi urutan: ...)"*). Di atas saya rapikan agar langsung menampilkan penjelasan dan urutan skor final `B (5) – E (4) – C (3) – D (2) – A (1)` dengan bersih[cite: 3].

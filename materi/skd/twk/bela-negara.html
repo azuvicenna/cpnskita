@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bela Negara — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Bela Negara</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Pertahanan Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Bela Negara
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Pengertian dan landasan hukum bela negara, sejarah Hari Bela Negara dan PDRI, lima nilai dasar, bentuk keikutsertaan, Sishankamrata, Komcad, serta latihan soal HOTS.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Bela Negara
+
+### 1. Pengertian dan Hakikat Bela Negara
+
+Berdasarkan **Pasal 1 angka 11 UU No. 23 Tahun 2019** tentang Pengelolaan Sumber Daya Nasional (PSDN) untuk Pertahanan Negara, **bela negara** adalah *tekad, sikap, dan perilaku serta tindakan warga negara, baik secara perseorangan maupun kolektif, dalam menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa dan negara yang dijiwai oleh kecintaannya kepada NKRI*.
+
+> **Catatan penting ujian:** Bela negara **tidak sama** dengan wajib militer. Penjelasan Pasal 6 ayat (1) UU No. 23 Tahun 2019 menegaskan bahwa usaha bela negara diwujudkan dalam setiap aktivitas warga negara, **baik fisik maupun nonfisik**, sesuai kapasitas dan kompetensinya di bidang ideologi, politik, ekonomi, sosial budaya, serta pertahanan keamanan—baik pada masa damai maupun masa perang.
+
+### 2. Landasan Hukum Bela Negara
+
+| **Dasar Hukum** | **Substansi Kunci** |
+| --- | --- |
+| **Pembukaan UUD 1945 Alinea ke-4** | Amanat tujuan negara untuk *melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia*. |
+| **Pasal 27 ayat (3) UUD 1945** *(Amandemen II)* | *"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."* |
+| **Pasal 30 ayat (1)–(5) UUD 1945** *(Amandemen II)* | Mengatur hak dan kewajiban pertahanan dan keamanan negara melalui **Sishankamrata**: ayat (2) TNI dan Polri sebagai **kekuatan utama** serta rakyat sebagai **kekuatan pendukung**; ayat (3) tugas TNI (AD, AL, AU); ayat (4) tugas Polri (Kamtibmas dan penegakan hukum); ayat (5) rincian diatur dengan undang-undang. |
+| **UU No. 3 Tahun 2002** *(Pertahanan Negara)* | Mengatur asas pertahanan defensif aktif dan bebas aktif, pembedaan penanganan ancaman militer vs nonmiliter (Pasal 7), serta 4 bentuk keikutsertaan warga negara dalam bela negara (Pasal 9). |
+| **UU No. 23 Tahun 2019** *(PSDN)* | Mengatur Pembinaan Kesadaran Bela Negara, 5 nilai dasar bela negara (Pasal 7), pembentukan **Komcad**, penataan **Komduk**, serta **Mobilisasi dan Demobilisasi**. *(Peraturan pelaksana: **PP No. 3 Tahun 2021** dan **Permenhan No. 3 Tahun 2021**; wacana revisi UU PSDN masih dibahas di DPR RI).* |
+| **UU No. 3 Tahun 2025** *(Revisi UU TNI)* | Memperbarui ketentuan Operasi Militer Selain Perang (OMSP), termasuk Pasal 7 ayat (2) huruf b angka 15 mengenai peran TNI *membantu dalam upaya menanggulangi ancaman pertahanan siber* tanpa menggantikan tugas utama lembaga sipil terkait (seperti BSSN). |
+| **Keppres No. 28 Tahun 2006** | Ditetapkan 18 Desember 2006 oleh Presiden Susilo Bambang Yudhoyono: menetapkan **19 Desember** sebagai **Hari Bela Negara** *(bukan hari libur)*. |
+
+### 3. Sejarah Hari Bela Negara & Pemerintahan Darurat Republik Indonesia (PDRI)
+
+Untuk memaknai mengapa bela negara lekat dengan ketangguhan pemerintahan sipil di daerah, lihat **Monumen Nasional Bela Negara** di Koto Tinggi, Kabupaten Lima Puluh Kota, Sumatera Barat berikut ini. Bangunan beratap melengkung kembar di tengah perbukitan tersebut menandai kawasan hutan dan pegunungan tempat **PDRI** bergerilya mempertahankan eksistensi Republik Indonesia selama Agresi Militer Belanda II.
+
+Agresi Militer Belanda II & Mandat PDRI
+
+19 Desember 1948
+
+Belanda menduduki Yogyakarta serta menangkap Presiden Soekarno dan Wapres Moh. Hatta. Sebelum tertangkap, sidang kabinet mengirim mandat kepada Menteri Kemakmuran **Mr. Sjafruddin Prawiranegara** di Sumatera untuk membentuk **Pemerintahan Darurat Republik Indonesia (PDRI)** demi menjaga kesinambungan pemerintahan RI.
+
+Penyusunan Kabinet PDRI
+
+22 Desember 1948
+
+Tokoh nasional di Sumatera Barat (antara lain Sjafruddin Prawiranegara, Teuku Moh. Hasan, Sutan Moh. Rasjid, Kolonel Hidayat, dan Lukman Hakim) menyusun kabinet PDRI dengan Sjafruddin sebagai Ketua merangkap Menteri Pertahanan, Penerangan, dan Luar Negeri *ad interim*.
+
+Diplomasi Radio PDRI ke Luar Negeri
+
+17 Januari 1949
+
+Dari wilayah gerilya Sumatera Barat (bergerak melalui Halaban, Koto Tinggi, dan Bidar Alam), stasiun radio PDRI berhasil menjalin kontak dengan New Delhi dan meneruskan pesan bahwa pemerintah RI masih berdiri tegak sehingga diplomasi L.N. Palar di PBB tetap berjalan.
+
+Pengembalian Mandat PDRI
+
+13 Juli 1949
+
+Pasca-Persetujuan Roem–Royen, Sjafruddin Prawiranegara mengembalikan mandat pemerintahan kepada Soekarno–Hatta demi menjaga keutuhan dan mencegah perpecahan (serah terima resmi dilanjutkan 14 Juli 1949).
+
+Regulasi Pertahanan & Hari Bela Negara
+
+2002 – 2006
+
+Disahkan **UU No. 3 Tahun 2002** tentang Pertahanan Negara, disusul **Keppres No. 28 Tahun 2006** (ditetapkan 18 Desember 2006) yang mengukuhkan **19 Desember** sebagai Hari Bela Negara sebagai penghormatan terhadap perjuangan PDRI.
+
+UU PSDN & Pelantikan Pertama Komcad
+
+2019 – 2021
+
+Disahkan **UU No. 23 Tahun 2019** (PSDN), aturan pelaksana **PP No. 3 Tahun 2021**, serta pelantikan angkatan pertama **Komponen Cadangan (Komcad)** pada **7 Oktober 2021**.
+
+Pembaruan OMSP melalui UU No. 3 Tahun 2025
+
+2025
+
+Revisi UU TNI menegaskan kembali prinsip supremasi sipil serta memasukkan dukungan penanggulangan **ancaman pertahanan siber** sebagai bagian dari Operasi Militer Selain Perang (OMSP).
+
+### 4. Lima Nilai Dasar Bela Negara (Pasal 7 ayat 3 UU No. 23/2019)
+
+| **Nilai Dasar** | **Indikator & Contoh Pengamalan** | **Cara Membedakan Cepat di Soal** |
+| --- | --- | --- |
+| **1. Cinta Tanah Air** | Menjaga tanah dan pekarangan serta seluruh ruang wilayah Indonesia, bangga sebagai bangsa Indonesia, mencintai produk dalam negeri, melestarikan lingkungan & budaya | Fokus pada **rasa memiliki, merawat, dan bangga** terhadap bumi, produk, dan budaya Indonesia |
+| **2. Sadar Berbangsa dan Bernegara** | Disiplin dan patuh pada hukum/aturan lalu lintas, bayar pajak tepat waktu, ikut serta dalam pemilu, berpikir/berperilaku sesuai hak dan kewajiban warga negara | Fokus pada **ketaatan hukum, aturan publik, dan peran resmi warga negara** |
+| **3. Setia pada Pancasila sebagai Ideologi Negara** | Memahami dan mengamalkan nilai Pancasila, menolak ideologi transnasional/radikal pemecah belah, menjadikan Pancasila pemersatu bangsa | Fokus pada **benteng ideologis** dan penolakan paham yang bertentangan dengan Pancasila |
+| **4. Rela Berkorban untuk Bangsa dan Negara** | Bersedia mengorbankan waktu, tenaga, pikiran, dan harta bagi kemajuan bangsa; siap membantu sesama warga saat bencana/ancaman | Fokus pada **pengorbanan nyata** (waktu/biaya/kenyamanan/jiwa) melebihi kewajiban rutin |
+| **5. Kemampuan Awal Bela Negara** | Memelihara kesehatan jasmani dan rohani, menguasai pengetahuan/keterampilan, literasi digital anti-hoaks, pelatihan P3K/tanggap bencana, etos kerja profesional | Fokus pada **kesiapsiagaan fisik, mental, dan kompetensi/keterampilan diri** |
+
+### 5. Empat Bentuk Keikutsertaan Bela Negara
+
+Sesuai **Pasal 9 ayat (2) UU No. 3 Tahun 2002** dan **Pasal 6 ayat (2) UU No. 23 Tahun 2019**, keikutsertaan warga negara dilaksanakan melalui empat jalur:
+
+1. **Pendidikan Kewarganegaraan:** Dilaksanakan melalui Pembinaan Kesadaran Bela Negara (PKBN) untuk menanamkan 5 nilai dasar bela negara—mencakup **3 lingkup**: (a) pendidikan (seluruh jalur dan jenjang), (b) masyarakat (tokoh agama, adat, ormas, parpol, komunitas), dan (c) pekerjaan (lembaga negara, K/L, Pemda, TNI/Polri, dll.).
+2. **Pelatihan Dasar Kemiliteran (Latsarmil) secara Wajib:** Menurut Pasal 13 dan Pasal 35 UU No. 23 Tahun 2019, kewajiban Latsarmil **hanya berlaku bagi calon Komcad yang mendaftar dan lolos seleksi**—bukan wajib militer bagi seluruh warga sipil.
+3. **Pengabdian sebagai Prajurit TNI** secara sukarela atau secara wajib.
+4. **Pengabdian sesuai dengan Profesi:** Kontribusi sesuai keahlian untuk kepentingan pertahanan negara serta penanggulangan akibat perang atau bencana (misalnya tenaga medis, insinyur, guru di perbatasan, praktisi keamanan siber, atau relawan logistik).
+
+### 6. Sishankamrata, Komponen Pertahanan, dan Komcad
+
+**Jebakan klasik perbandingan dasar hukum — jangan sampai tertukar:**
+
+| **Aspek** | **Pasal 30 ayat (2) UUD 1945 (Pertahanan & Keamanan)** | **UU No. 3/2002 & UU No. 23/2019 (Pertahanan Negara)** |
+| --- | --- | --- |
+| **Kekuatan / Komponen Utama** | **TNI dan Polri** | **TNI** *(AD, AL, AU)* |
+| **Cadangan** | *(tidak menggunakan istilah ini)* | **Komponen Cadangan (Komcad):** warga negara, SDA, SDB, serta sarana dan prasarana nasional yang disiapkan untuk dikerahkan melalui **mobilisasi** |
+| **Pendukung** | **Rakyat** | **Komponen Pendukung (Komduk):** warga negara (sukarela), SDA, SDB, dan sarpras nasional yang meningkatkan kemampuan Komponen Utama dan Cadangan |
+
+**Pembedaan Penanganan Ancaman (Pasal 7 UU No. 3 Tahun 2002):**
+
+- **Ancaman militer dan hibrida:** TNI sebagai unsur/komponen utama (dapat diperkuat mobilisasi Komcad).
+- **Ancaman nonmiliter** (pandemi, krisis ekonomi, serangan siber sipil, bencana alam): menempatkan **lembaga pemerintah di luar bidang pertahanan sebagai unsur utama** sesuai sifat ancaman (misalnya Kemenkes/BNPB saat wabah/bencana atau BSSN saat insiden siber sipil), didukung unsur kekuatan bangsa lain.
+
+**Ketentuan Penting Komponen Cadangan (Komcad):**
+
+- **Persyaratan dasar:** WNI, beriman dan bertakwa, berusia **18–35 tahun**, sehat jasmani dan rohani, setia kepada NKRI, serta tidak pernah dipidana penjara.
+- **Durasi Latsarmil:** **3 bulan** (setara 600 jam pelajaran).
+- **Masa pengabdian:** Terdiri atas **masa aktif** (saat pelatihan penyegaran atau mobilisasi) dan **masa tidak aktif** (kembali bekerja/berkuliah seperti biasa), hingga batas **usia 48 tahun**.
+- **Kepangkatan (Permenhan No. 3/2021):** Berdasarkan ijazah pendaftaran (misalnya lulusan SLTA sederajat diberi pangkat Bintara Sersan Dua; SLTP sederajat Tamtama Prajurit Dua).
+- **Mobilisasi dan Demobilisasi:** Dinyatakan oleh **Presiden dengan persetujuan DPR**. Pengembalian Komcad pasca-demobilisasi berada di bawah komando Panglima TNI, serta penggunaan SDA/SDB/sarpras milik swasta saat mobilisasi **tidak memutus hak kepemilikan** pemiliknya.
+- **Prinsip pertahanan ke luar:** **Defensif aktif** (tidak agresif dan tidak ekspansif sejauh kepentingan nasional tidak terancam) serta **bebas aktif** (tidak terikat pakta pertahanan militer dengan negara lain).
+
+## II. 15 Soal Latihan HOTS TWK Bela Negara
+
+**1.** Seorang mahasiswa menyatakan bahwa program bela negara hanya pantas diikuti oleh generasi muda yang bersedia memegang senjata dan dikirim ke medan pertempuran, sehingga kontribusi di bidang riset, pendidikan, maupun teknologi tidak relevan. Berdasarkan UU No. 23 Tahun 2019, kekeliruan utama pandangan tersebut adalah...
+
+- A. Bela negara hanya berlaku selama kondisi darurat perang dinyatakan secara resmi oleh PBB
+- B. Bela negara merupakan kewajiban khusus aparatur sipil negara yang bekerja di perbatasan darat
+- C. Bela negara mencakup seluruh aktivitas warga negara baik fisik maupun nonfisik sesuai kapasitas dan profesi, pada masa damai maupun masa perang
+- D. Seluruh mahasiswa wajib meninggalkan bangku kuliah untuk mengikuti wajib militer permanen selama dua tahun
+- E. Hanya warga negara berusia di atas 35 tahun yang diperbolehkan mengikuti kegiatan bela negara nonfisik
+
+**2.** Penetapan tanggal **19 Desember** sebagai Hari Bela Negara melalui Keppres No. 28 Tahun 2006 berakar pada peristiwa bersejarah tahun 1948 ketika Yogyakarta jatuh ke tangan Belanda. Nilai kebangsaan terpenting yang melandasi penghormatan terhadap peristiwa tersebut adalah...
+
+- A. Ketangguhan inisiatif pembentukan PDRI oleh Sjafruddin Prawiranegara cs. untuk memastikan roda pemerintahan dan eksistensi Republik Indonesia tetap hidup di tengah situasi genting
+- B. Penyerahan penuh kedaulatan militer Indonesia kepada pasukan sekutu untuk mengakhiri agresi
+- C. Pemindahan ibu kota negara secara permanen dari Jakarta ke Bukittinggi untuk selamanya
+- D. Kemenangan diplomasi dalam Konferensi Meja Bundar yang mengubah Indonesia menjadi negara serikat
+- E. Berakhirnya seluruh perlawanan bersenjata di Pulau Jawa melalui perjanjian gencatan senjata sepihak
+
+**3.** Cermati bunyi dua pasal UUD 1945 berikut:
+
+- *Pasal X*: "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."
+- *Pasal Y*: "Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh TNI dan Polri, sebagai kekuatan utama, dan rakyat, sebagai kekuatan pendukung."
+
+Pasangan pasal yang tepat untuk **Pasal X** dan **Pasal Y** adalah...
+
+- A. Pasal 28A dan Pasal 29 ayat (1)
+- B. Pasal 30 ayat (1) dan Pasal 27 ayat (1)
+- C. Pasal 27 ayat (2) dan Pasal 30 ayat (4)
+- D. Pasal 27 ayat (3) dan Pasal 30 ayat (2)
+- E. Pasal 30 ayat (3) dan Pasal 30 ayat (5)
+
+**4.** Ketika bencana banjir bandang melanda sejumlah kabupaten terisolasi, sekelompok insinyur telekomunikasi sipil secara terkoordinasi membantu memulihkan jaringan komunikasi darurat, sementara para dokter dan perawat memberikan layanan medis lapangan bagi para pengungsi. Berdasarkan Pasal 9 ayat (2) UU No. 3 Tahun 2002 dan UU No. 23 Tahun 2019, tindakan mereka merupakan bentuk keikutsertaan bela negara melalui jalur...
+
+- A. Pelatihan dasar kemiliteran secara wajib bagi seluruh penduduk terdampak
+- B. Pengabdian sesuai dengan profesi
+- C. Pengabdian sebagai prajurit TNI reguler
+- D. Mobilisasi senjata permanen lintas negara
+- E. Pendidikan kewarganegaraan di sekolah dasar
+
+**5.** Sebuah perusahaan teknologi nasional menyelenggarakan pelatihan rutin literasi keamanan siber dan tata kelola data bagi seluruh pegawainya, bekerja sama dengan instansi terkait agar seluruh pekerja mampu mengenali ancaman rekayasa sosial (*phishing*) dan menjaga aset digital strategis negara. Program ini paling selaras dengan penyelenggaraan Pembinaan Kesadaran Bela Negara (PKBN) pada lingkup...
+
+- A. Pendidikan dasar dan menengah semata
+- B. Mobilisasi militer darurat di wilayah perbatasan
+- C. Organisasi militer internasional di kawasan regional
+- D. Pendidikan politik praktis menjelang pemilihan kepala daerah
+- E. Lingkungan pekerjaan melalui jalur pendidikan kewarganegaraan
+
+**6.** Seorang pegawai baru rutin berolahraga setiap pagi, menjaga pola makan dan stabilitas emosi agar tetap prima menghadapi tekanan tugas pelayanan, serta aktif mengikuti pelatihan pertolongan pertama pada kecelakaan (P3K) dan simulasi evakuasi kebakaran di kantornya. Tindakan pegawai tersebut paling menonjolkan salah satu dari **5 nilai dasar bela negara**, yakni...
+
+- A. Cinta tanah air
+- B. Setia pada Pancasila sebagai ideologi negara
+- C. Kemampuan awal bela negara
+- D. Rela berkorban untuk bangsa dan negara
+- E. Sadar berbangsa dan bernegara
+
+**7.** Walaupun jalan raya tampak sepi pada dini hari tanpa pengawasan petugas kepolisian maupun kamera tilang, seorang pengendara sepeda motor tetap berhenti tepat di belakang garis marka saat lampu lalu lintas menyala merah serta memastikan pembayaran pajaknya tidak pernah terlambat. Pengamalan nilai dasar bela negara yang paling dominan dalam perilaku ini adalah...
+
+- A. Kemampuan awal bela negara melalui ketahanan jasmani
+- B. Rela berkorban harta di medan bencana alam
+- C. Cinta tanah air lewat promosi wisata daerah
+- D. Sadar berbangsa dan bernegara dengan menaati peraturan hukum yang berlaku
+- E. Setia pada Pancasila dalam dialog lintas agama
+
+**8.** Sebuah organisasi kepemudaan aktif menyelenggarakan diskusi kebangsaan untuk membedah bahaya infiltrasi ideologi transnasional yang hendak mengganti dasar negara Indonesia dengan sistem kekuasaan berbasis satu tafsir eksklusif. Upaya membentengi generasi muda agar tidak terpengaruh paham tersebut paling mencerminkan nilai dasar bela negara...
+
+- A. Kemampuan awal bela negara
+- B. Setia pada Pancasila sebagai ideologi negara
+- C. Rela berkorban untuk kepentingan pribadi
+- D. Sadar berbangsa dan bernegara melalui pajak kendaraan
+- E. Cinta tanah air dalam kompetisi olahraga internasional
+
+**9.** Beredar informasi menyesatkan di media sosial bahwa pemerintah mewajibkan seluruh pemuda berusia 18 hingga 35 tahun di Indonesia mengikuti pelatihan militer penuh selama dua tahun seperti wajib militer di beberapa negara lain. Berdasarkan UU No. 23 Tahun 2019, klarifikasi fakta yang paling tepat adalah...
+
+- A. Pendaftaran Komponen Cadangan (Komcad) bersifat sukarela bagi WNI berusia 18–35 tahun yang memenuhi syarat; pelatihan dasar kemiliteran wajib selama 3 bulan hanya berlaku bagi calon yang telah mendaftar dan lulus seleksi
+- B. Seluruh lulusan SMA wajib menjalani dinas militer aktif penuh selama lima tahun di perbatasan
+- C. Warga yang lulus seleksi Komcad otomatis diangkat menjadi prajurit TNI aktif permanen seumur hidup
+- D. Pelatihan dasar kemiliteran bagi calon Komcad berlangsung tanpa batas waktu dan dilarang diikuti pekerja swasta
+- E. Komponen Cadangan hanya dibentuk pada saat terjadi perang terbuka dengan negara lain
+
+**10.** Dalam situasi ancaman militer serius yang memaksa dikeluarkannya pernyataan **Mobilisasi Nasional**, pemerintah memanfaatkan sementara armada kapal kargo milik perusahaan pelayaran swasta untuk mendukung distribusi logistik pertahanan. Mengacu pada ketentuan UU No. 23 Tahun 2019, syarat konstitusional dan status kepemilikan armada tersebut adalah...
+
+- A. Mobilisasi cukup ditetapkan oleh Menteri Pertahanan tanpa persetujuan lembaga lain, dan kapal otomatis disita menjadi milik negara
+- B. Mobilisasi ditetapkan oleh Panglima TNI bersama gubernur setempat dengan menghapus hak perusahaan pemilik kapal
+- C. Perusahaan swasta berhak menjual kapal tersebut kepada negara asing saat masa mobilisasi berlangsung
+- D. Presiden dapat menetapkan mobilisasi selamanya tanpa ada mekanisme demobilisasi di kemudian hari
+- E. Mobilisasi dan demobilisasi dinyatakan oleh Presiden dengan persetujuan DPR, serta penggunaan sarana milik swasta tidak memutus hubungan kepemilikan dan wajib dikembalikan setelah demobilisasi
+
+**11.** Perhatikan dua pernyataan berikut:
+
+- (1) TNI bersama Polri bertugas sebagai kekuatan utama dalam sistem pertahanan dan keamanan rakyat semesta.
+- (2) TNI merupakan komponen utama dalam penyelenggaraan pertahanan negara.
+
+Analisis perbandingan kedua pernyataan tersebut berdasarkan dasar hukum yang berlaku di Indonesia adalah...
+
+- A. Pernyataan (1) salah karena Polri bukan bagian dari sistem keamanan nasional
+- B. Pernyataan (2) salah karena komponen utama pertahanan negara hanya terdiri atas Komcad
+- C. Kedua pernyataan bertentangan sehingga tidak boleh digunakan secara bersamaan dalam ujian
+- D. Keduanya benar sesuai konteks hukumnya: (1) merujuk pada **Pasal 30 ayat (2) UUD 1945** (pertahanan dan keamanan), sedangkan (2) merujuk pada **UU No. 3 Tahun 2002 dan UU No. 23 Tahun 2019** (pertahanan negara)
+- E. Kedua istilah tersebut berlaku khusus bagi negara berbentuk federal seperti RIS
+
+**12.** Suatu negara menghadapi wabah penyakit menular berbahaya lintas provinsi yang mengancam stabilitas pelayanan kesehatan serta aktivitas ekonomi nasional. Merujuk pada ketentuan **Pasal 7 ayat (3) UU No. 3 Tahun 2002** mengenai penanganan **ancaman nonmiliter**, pihak yang ditempatkan sebagai **unsur utama** dalam menghadapinya adalah...
+
+- A. Lembaga pemerintah di luar bidang pertahanan sesuai bentuk dan sifat ancaman (misalnya Kemenkes/BNPB), dengan dukungan unsur-unsur kekuatan bangsa lain
+- B. Pasukan tempur infanteri sebagai pelaksana tunggal tanpa koordinasi instansi sipil
+- C. Komponen Cadangan yang dimobilisasi penuh untuk menggantikan tugas seluruh dokter sipil
+- D. Pakta pertahanan militer regional negara-negara tetangga
+- E. Aparat kepolisian lalu lintas sebagai satu-satunya penentu kebijakan fiskal kesehatan
+
+**13.** Seorang pejabat negara mengusulkan agar Indonesia bergabung ke dalam aliansi pakta pertahanan militer blok kekuatan besar guna mempermudah operasi militer menyerang wilayah sengketa milik negara tetangga sebagai tindakan pencegahan dini. Usulan tersebut bertentangan dengan doktrin dan prinsip pertahanan negara Indonesia karena...
+
+- A. Indonesia tidak memiliki hak hukum untuk membangun industri pertahanan dalam negeri
+- B. Indonesia menganut politik bebas aktif (tidak terikat pakta pertahanan militer asing) serta prinsip pertahanan ke luar yang bersifat **defensif aktif**, yakni tidak agresif dan tidak ekspansif
+- C. UUD 1945 melarang keras Indonesia mengirimkan pasukan perdamaian di bawah bendera PBB
+- D. Pertahanan negara Indonesia hanya boleh dijalankan oleh negara sahabat melalui perjanjian sewa pangkalan
+- E. Prinsip defensif aktif mewajibkan Indonesia menutup seluruh hubungan diplomatik luar negeri
+
+**14.** Pasca-disahkannya **UU No. 3 Tahun 2025** tentang perubahan atas UU TNI, muncul kekhawatiran publik bahwa TNI akan mengambil alih seluruh fungsi penegakan hukum siber dan pengamanan sistem elektronik instansi sipil. Berdasarkan substansi norma *membantu dalam upaya menanggulangi ancaman pertahanan siber* pada pasal OMSP UU tersebut, penjelasan yang paling akurat adalah...
+
+- A. UU tersebut membubarkan Badan Siber dan Sandi Negara (BSSN) dan mengalihkan seluruh pegawainya ke struktur militer
+- B. Seluruh kejahatan penipuan daring masyarakat umum kini hanya boleh diadili melalui peradilan militer
+- C. TNI ditetapkan sebagai satu-satunya pengawas konten media sosial sipil secara menyeluruh
+- D. Penanggulangan ancaman siber menjadi larangan mutlak bagi seluruh lembaga pemerintah sipil
+- E. Peran TNI dalam konteks tersebut bersifat **mendukung/membantu** pertahanan siber guna menghindari tumpang tindih dengan lembaga sipil yang berfokus pada penegakan hukum dan keamanan siber seperti BSSN
+
+**15.** Ketika menemukan unggahan provokatif yang memuat hoaks pemecah belah antardaerah dan berpotensi memicu ketegangan sosial menjelang hari raya, langkah warga negara yang paling tepat mencerminkan sikap **bela negara nonfisik** sekaligus cerdas secara hukum adalah...
+
+- A. Langsung menyebarkan ulang unggahan tersebut ke grup keluarga agar semua orang merasa waspada meski belum diperiksa kebenarannya
+- B. Membalas unggahan dengan ancaman kekerasan serta meretas akun pribadi pengunggah secara sepihak
+- C. Memverifikasi fakta informasi terlebih dahulu, menahan diri tidak menyebarkan hoaks, mengedukasi lingkungan secara tenang, serta melaporkan konten melalui kanal resmi aparat/platform
+- D. Menggelar pengerahan massa untuk merusak fasilitas umum milik pihak yang diduga membuat konten
+- E. Menghapus seluruh berita resmi pemerintah agar tidak dapat diakses masyarakat luas
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **C** | 6 | **C** | 11 | **D** |
+| 2 | **A** | 7 | **D** | 12 | **A** |
+| 3 | **D** | 8 | **B** | 13 | **B** |
+| 4 | **B** | 9 | **A** | 14 | **E** |
+| 5 | **E** | 10 | **E** | 15 | **C** |
+
+1. **Jawaban: C.** Penjelasan Pasal 6 ayat (1) UU No. 23 Tahun 2019 menegaskan bahwa usaha bela negara tidak terbatas pada pertempuran bersenjata, melainkan mencakup **seluruh aktivitas warga negara (fisik maupun nonfisik)** sesuai kapasitas dan kompetensinya di berbagai bidang kehidupan, baik masa damai maupun masa perang.
+2. **Jawaban: A.** Hari Bela Negara (19 Desember) ditetapkan melalui **Keppres No. 28 Tahun 2006** untuk menghormati keberanian dan tanggung jawab kenegaraan para tokoh **PDRI** (dipimpin Mr. Sjafruddin Prawiranegara) yang menjaga kesinambungan eksistensi pemerintahan RI selama Agresi Militer Belanda II 1948.
+3. **Jawaban: D.** **Pasal 27 ayat (3) UUD 1945** mengatur hak dan kewajiban *upaya pembelaan negara*, sedangkan **Pasal 30 ayat (2) UUD 1945** mengatur sistem pertahanan dan keamanan rakyat semesta (**Sishankamrata**) dengan TNI dan Polri sebagai kekuatan utama serta rakyat sebagai kekuatan pendukung.
+4. **Jawaban: B.** Insinyur memulihkan jaringan telekomunikasi dan tenaga medis merawat pengungsi bencana merupakan contoh nyata **pengabdian sesuai dengan profesi** sebagaimana diatur dalam Pasal 9 ayat (2) UU No. 3/2002 dan penjelasan Pasal 6 UU No. 23/2019 (termasuk menanggulangi akibat perang atau bencana).
+5. **Jawaban: E.** Pelatihan kesadaran keamanan siber di dalam perusahaan tergolong ke dalam jalur **pendidikan kewarganegaraan** melalui Pembinaan Kesadaran Bela Negara (PKBN) pada **lingkup pekerjaan** (sesuai pembagian lingkup pendidikan, masyarakat, dan pekerjaan dalam UU No. 23/2019).
+6. **Jawaban: C.** Menjaga kebugaran fisik/mental, stabilitas emosi, serta menguasai keterampilan praktis seperti P3K dan simulasi evakuasi kebakaran adalah inti dari indikator **kemampuan awal bela negara**.
+7. **Jawaban: D.** Kedisiplinan menaati peraturan lalu lintas meski tanpa pengawasan serta patuh membayar pajak mencerminkan kepatuhan hukum sebagai warga negara—yakni nilai dasar **sadar berbangsa dan bernegara**.
+8. **Jawaban: B.** Membentengi diri dan generasi muda dari infiltrasi ideologi transnasional/ekstremis yang mengancam dasar negara merupakan ciri khas pengamalan nilai **setia pada Pancasila sebagai ideologi negara**.
+9. **Jawaban: A.** Komcad **bukan** wajib militer massal: pendaftaran bersifat **sukarela** (usia 18–35 tahun memenuhi syarat), lalu peserta yang lolos seleksi wajib mengikuti Latsarmil selama **3 bulan** (600 jam pelajaran) dan dapat kembali ke profesinya pada masa tidak aktif hingga usia maksimal 48 tahun.
+10. **Jawaban: E.** Menurut UU No. 23 Tahun 2019, **mobilisasi dan demobilisasi** dinyatakan oleh **Presiden dengan persetujuan DPR**. Sarana dan prasarana milik swasta atau perseorangan yang digunakan saat mobilisasi **tidak memutus hubungan kepemilikan** dan wajib dikembalikan setelah demobilisasi.
+11. **Jawaban: D.** Ini salah satu jebakan paling sering keluar di TWK: ketika soal menanyakan *kekuatan utama* dalam konteks **pertahanan DAN keamanan (UUD 1945 Pasal 30 ayat 2)**, jawabannya **TNI dan Polri**. Namun bila merujuk *komponen utama* **pertahanan negara (UU 3/2002 dan UU 23/2019)**, jawabannya **TNI**.
+12. **Jawaban: A.** Sesuai **Pasal 7 ayat (3) UU No. 3 Tahun 2002**, dalam menghadapi **ancaman nonmiliter** (seperti wabah penyakit, krisis ekonomi, atau bencana alam), sistem pertahanan menempatkan **lembaga pemerintah di luar bidang pertahanan sebagai unsur utama** sesuai sifat ancamannya, didukung unsur lain kekuatan bangsa.
+13. **Jawaban: B.** Penjelasan UU No. 3 Tahun 2002 menegaskan bahwa Indonesia menganut politik **bebas aktif** (tidak bergabung dalam pakta pertahanan militer negara lain) serta doktrin pertahanan ke luar yang **defensif aktif**—tidak agresif maupun ekspansif selama kepentingan nasional tidak terancam.
+14. **Jawaban: E.** Dalam **UU No. 3 Tahun 2025** (Pasal 7 ayat 2 huruf b angka 15), penggunaan frasa *membantu* dalam menanggulangi ancaman pertahanan siber secara sengaja menegaskan peran **dukungan** TNI agar tidak tumpang tindih dengan tugas pokok lembaga siber sipil seperti **BSSN**.
+15. **Jawaban: C.** Di era digital, disinformasi merupakan bagian dari ancaman nonmiliter/hibrida. Tindakan bela negara nonfisik menuntut literasi digital: memverifikasi fakta, memutus rantai hoaks, mengedukasi lingkungan secara tenang, dan melaporkan lewat saluran resmi—bukan main hakim sendiri atau meretas secara ilegal (opsi B) maupun menyebar ulang hoaks (opsi A).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

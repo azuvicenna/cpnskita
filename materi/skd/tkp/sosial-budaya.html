@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sosial Budaya — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Sosial Budaya</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · Sosial Budaya
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Harmonis
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Sosial Budaya
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Landasan hukum, nilai Harmonis, adaptasi keragaman, batas toleransi vs hukum, jebakan klasik TKP, serta latihan 15 soal beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Kemampuan sosial budaya menuntut aparatur menjadi jembatan persatuan — bukan sekadar "menoleransi secara pasif", melainkan mampu mengelola perbedaan menjadi lingkungan kerja dan masyarakat yang aman, setara, serta produktif.
+
+| **Landasan Hukum** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **UU No. 20 Tahun 2023** tentang ASN (**Pasal 3, 4, & 10**) | **Pasal 10** menegaskan fungsi ASN sebagai **perekat dan pemersatu bangsa**. **Pasal 3** mengunci nilai dasar **BerAKHLAK**, sedangkan **Pasal 4** menjabarkan panduan perilaku **Harmonis**. |
+| **SE MenPANRB No. 20 Tahun 2021** | Implementasi *Core Values* ASN **BerAKHLAK**, dengan nilai **Harmonis** sebagai fondasi utama TKP Sosial Budaya. |
+| **KepmenPANRB No. 674 Tahun 2026** | Acuan kisi-kisi TKP SKD CPNS 2026, termasuk penguasaan adaptasi dan efektivitas kerja di lingkungan majemuk (beragam suku, agama, budaya, dan latar belakang). |
+| **UUD 1945** (**Pasal 28E, 29, 32, & 36A**) | Jaminan kebebasan beragama/berkeyakinan (Pasal 28E & 29 ayat 2), pemajuan kebudayaan nasional dan penghormatan budaya daerah (Pasal 32 ayat 1), serta semboyan **Bhinneka Tunggal Ika** (Pasal 36A). |
+
+## 2. Nilai Inti "Harmonis" & Konsep Kunci Sosial Budaya
+
+### A. Tiga Panduan Perilaku Harmonis (Pasal 4 UU No. 20 Tahun 2023)
+
+1. **Menghargai setiap orang apa pun latar belakangnya** — tidak menilai rekan atau warga berdasarkan suku, agama, logat, status ekonomi, gender, usia, atau kondisi fisik/disabilitas.
+2. **Suka menolong orang lain** — peka terhadap kesulitan rekan maupun masyarakat di sekitar (misalnya saat musibah, kendala bahasa, atau masa adaptasi baru) secara proporsional.
+3. **Membangun lingkungan kerja yang kondusif** — meredam prasangka, mencegah pengucilan/perundungan, mengelola candaan agar tidak melukai kelompok minoritas, dan menjaga ketenangan saat muncul perbedaan pandangan.
+
+> **Kata kunci opsi skor tinggi:** adaptif, menghargai, inklusif, empati, dialog setara, menjembatani perbedaan, mempelajari adat/bahasa lokal, menjaga kerukunan, berpartisipasi aktif, solutif tanpa melanggar aturan/integritas, membangun norma bersama.
+>
+> **Kata kunci opsi skor rendah:** membatasi pergaulan, mengejek/stereotip, ikut tertawa pada candaan SARA, memihak satu golongan, memaksakan budaya mayoritas, acuh tak acuh, mengucilkan minoritas, mengorbankan aturan keselamatan/hukum atas nama tradisi.
+
+### B. Istilah Sosial Budaya yang Sering Menjadi Konteks Soal
+
+| **Konsep** | **Arti Praktis** | **Arah Sikap Skor Tinggi** |
+| --- | --- | --- |
+| **Etnosentrisme** | Menilai budaya lain menggunakan ukuran budaya sendiri dan menganggap budayanya paling unggul. | Dihindari; ganti dengan sikap terbuka dan saling menghormati. |
+| **Stereotip & Prasangka** | Pelabelan kaku atau dugaan negatif terhadap suatu suku/gender/generasi tanpa bukti objektif. | Dinetralkan lewat klarifikasi fakta dan penilaian berbasis kompetensi individu. |
+| **Primordialisme** | Ikatan berlebihan pada daerah asal, suku, atau kelompok sehingga membentuk klik eksklusif. | Ditekan agar tidak memicu pengucilan atau pilih kasih di kantor. |
+| **Akomodasi / Akulturasi Sehat** | Menyesuaikan cara komunikasi dan interaksi dengan tradisi setempat tanpa menghilangkan identitas maupun melanggar hukum. | Diterapkan secara aktif saat mutasi daerah atau tugas lapangan. |
+| **Inklusivitas** | Memastikan semua kelompok — termasuk disabilitas, lansia, minoritas, dan perempuan — punya ruang partisipasi setara. | Diwujudkan lewat penyesuaian fasilitas, bahasa, jadwal, dan peran. |
+
+### C. Pembeda Kunci Antar-Aspek TKP (Agar Tidak Tertukar)
+
+| **Aspek TKP** | **Fokus Utama Penilaian** | **Contoh Situasi Pembeda** |
+| --- | --- | --- |
+| **Sosial Budaya** *(Harmonis)* | Adaptasi keragaman, empati sosial, penghormatan adat/agama/gender/generasi, keutuhan lingkungan. | Mengatur ulang jadwal rapat agar rekan minoritas bisa beribadah dan tetap produktif. |
+| **Jejaring Kerja** *(Kolaboratif)* | Sinergi lintas unit/instansi, berbagi data & sumber daya, kesepakatan kerja bersama. | Merumuskan mekanisme resmi berbagi data program antar-dinas. |
+| **Pelayanan Publik** *(Berorientasi Pelayanan)* | Mutu layanan ke masyarakat, SOP loket, ketepatan waktu, solusi komplain warga. | Memprioritaskan ibu hamil di antrean sambil menjelaskan aturan secara tenang. |
+| **Anti-Radikalisme** *(Perekat Bangsa – Ideologi)* | Penolakan paham ekstrem/intoleran, kekerasan ideologis, dan ancaman terhadap Pancasila/NKRI. | Melaporkan serta mengonfrontasi secara bijak penyebaran propaganda anti-NKRI/intoleransi ekstrem. |
+
+## 3. Ruang Lingkup & Dimensi Situasi Sosial Budaya
+
+Dalam soal TKP, situasi sosial budaya biasanya muncul di tiga lingkaran interaksi:
+
+1. **Lingkungan Kerja Internal:** perbedaan agama/jadwal ibadah, candaan SARA, jarak generasi (senior vs pegawai baru), bias gender dalam pembagian tugas, serta pengucilan rekan berdasarkan logat, kampus, atau gaya hidup.
+2. **Masyarakat & Daerah Penugasan Baru:** mutasi ke luar daerah, adaptasi bahasa/adat setempat, sosialisasi ke warga desa dengan istilah lokal, keterlibatan kerja bakti/kegiatan sosial, serta aksesibilitas bagi penyandang disabilitas.
+3. **Irisan Budaya dengan Regulasi & Etika:** tradisi memberi bingkisan hasil panen (potensi gratifikasi), adat yang bertabrakan dengan standar keselamatan kerja (K3), hingga penolakan bekerja sama dengan golongan tertentu (irisan Anti-Radikalisme).
+
+## 4. Alur Menghadapi Gesekan Sosial Budaya & Batas Toleransi
+
+### A. Urutan Respons Ideal (Skor 5) Saat Terjadi Ketegangan Berbasis Budaya
+
+1. **Tahan emosi & jaga netralitas** — tidak ikut tersulut provokasi, tidak ikut tertawa pada candaan sensitif, dan tidak menyebarkan isu.
+2. **Lindungi pihak yang rentan/terdampak** — pastikan rekan minoritas, pegawai baru, atau kelompok rentan merasa aman dan didengarkan.
+3. **Lakukan dialog empatik & edukasi setara** — bicara langsung secara sopan (empat mata bila menyangkut kekeliruan rekan) untuk mengurai prasangka tanpa mempermalukan di depan umum.
+4. **Cari titik temu yang adil & sistemik** — rumuskan kesepakatan norma bersama, jadwal inklusif, atau fasilitas ramah keragaman agar masalah tidak berulang.
+5. **Eskalasi berjenjang bila terus mengganggu** — koordinasi dengan pimpinan/tokoh adat/aparat apabila menyangkut konflik luas, pelanggaran hukum, atau intoleransi yang terus berulang.
+
+### B. Batas Tegas: Menghormati Tradisi vs Hukum & Integritas
+
+Toleransi dalam TKP **bukan berarti tanpa batas**. Tiga hal yang **tidak boleh dikorbankan** atas nama menghormati adat atau perasaan sosial:
+
+- **Keselamatan jiwa & hukum positif** (misalnya standar K3 atau aturan resmi negara).
+- **Integritas & larangan gratifikasi** (bingkisan bernilai materiil terkait jabatan tetap ditolak dengan santun).
+- **Persatuan & nondiskriminasi** (tidak boleh membiarkan pemisahan tim berbasis SARA atau bias gender demi "menghindari ribut").
+
+## 5. Peta Skor 1–5 dan 6 Jebakan Klasik TKP Sosial Budaya
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Adaptif + Inklusif + Solutif + Sistemik:** Menghargai perbedaan secara aktif, melindungi pihak terdampak, berdialog membangun norma bersama, serta tetap menjaga hukum, keselamatan, dan integritas. |
+| **4** | **Ramah & Menghargai, tetapi Jangka Pendek / Parsial:** Empatik dan sopan terhadap situasi saat itu, namun belum membangun kesepakatan norma, inklusivitas menyeluruh, atau langkah pencegahan jangka panjang. |
+| **3** | **Pasif / Kompromi Permukaan:** Tidak melanggar aturan atau menghina siapa pun, tetapi hanya bersikap sebatas minimal (mengalihkan topik, menyumbang dari jauh, menunggu arahan) tanpa menyelesaikan akar ketegangan. |
+| **2** | **Kaku / Kurang Peka / Membiarkan Ketimpangan:** Mengutamakan kenyamanan mayoritas secara kaku, menegur kasar di depan umum, memisahkan pihak berbeda, atau menghindari interaksi. |
+| **1** | **Diskriminatif / Mengabaikan Aturan / Memicu Konflik:** Ikut bercanda SARA, mengucilkan minoritas, menerima gratifikasi berkedok adat, mengabaikan keselamatan kerja, atau menyebarkan provokasi. |
+
+### 6 Jebakan Klasik yang Sering Menurunkan Skor
+
+1. **Jebakan "Toleransi Berlebihan hingga Melanggar Aturan":** Menyetujui penghapusan prosedur K3 atau menerima bingkisan besar karena takut menyinggung adat — bukan skor 5, melainkan **skor 1**.
+2. **Jebakan "Biar Aman, Dipisahkan Saja":** Memisahkan jadwal/meja kerja rekan yang berbeda keyakinan atau membatasi perempuan hanya di balik meja agar "tidak ribut" justru melegitimasi diskriminasi.
+3. **Jebakan "Diam Itu Emas" pada Candaan SARA:** Sekadar tidak ikut tertawa memang tidak seburuk ikut mengejek, tetapi tanpa upaya menenangkan pihak terdampak dan edukasi santun, skornya tertahan di **3**.
+4. **Jebakan "Tegas tapi Kasar":** Menolak gratifikasi adat sambil menuduh warga menyuap, atau menegur rekan di depan umum hingga mempermalukannya — menjaga integritas/etika memang perlu, tetapi gaya konfrontatif merusak harmoni (sering jatuh di **skor 2**).
+5. **Jebakan "Adaptasi Satu Arah":** Hanya menyuruh pegawai baru mengikuti kebiasaan senior atau memaksa warga desa langsung memahami istilah birokrasi — skor 5 selalu mencari jembatan **dua arah**.
+6. **Jebakan "Cukup Ramah ke Satu Orang":** Menemani pegawai yang dikucilkan makan siang berdua itu baik (**skor 4**), tetapi merangkulnya masuk ke interaksi kelompok agar tim benar-benar inklusif itulah **skor 5**.
+
+## 6. Latihan 15 Soal TKP Sosial Budaya
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Anda baru saja dipindahtugaskan ke kabupaten di luar pulau yang memiliki bahasa daerah, tata krama adat, dan kebiasaan sosial masyarakat yang cukup berbeda dari daerah asal Anda. Sikap Anda yang paling tepat adalah ...
+
+- A. Menolak berinteraksi dengan warga lokal, memilih hanya bergaul dengan sesama pendatang, dan segera mengajukan permohonan pindah tugas.
+- B. Melaksanakan tugas kantor sesuai aturan, namun membatasi pergaulan dengan warga sekitar agar terhindar dari salah paham adat.
+- C. Berusaha bersikap ramah kepada warga sekitar dan mempelajari kebiasaan umum mereka sembari tetap menjalankan tugas kantor dengan baik.
+- D. Aktif mempelajari bahasa serta adat istiadat setempat, ikut serta secara wajar dalam kegiatan sosial masyarakat, dan menyesuaikan gaya komunikasi tanpa mengorbankan netralitas maupun profesionalisme tugas.
+- E. Mengikuti kegiatan sosial warga hanya apabila diundang secara resmi oleh kantor supaya hubungan dengan pimpinan daerah tetap terjaga.
+
+**2.** Tim Anda perlu mengadakan rapat penyusunan program penting minggu ini, tetapi waktu rapat yang direncanakan bertepatan dengan jadwal ibadah khusus salah seorang rekan kerja yang berbeda agama. Tindakan Anda sebagai anggota tim adalah ...
+
+- A. Mengusulkan penyesuaian jadwal atau skema jeda istirahat rapat agar seluruh anggota dapat menjalankan ibadah dengan tenang tanpa menghambat target penyelesaian program.
+- B. Tetap menjalankan rapat sesuai jadwal semula dengan alasan mayoritas anggota tim dapat hadir dan hasil rapat dapat dibaca belakangan.
+- C. Mempersilakan rekan tersebut keluar sebentar saat waktu ibadah tiba lalu menjelaskan ulang ringkasan pembahasan setelah ia kembali.
+- D. Menyerahkan sepenuhnya keputusan jadwal kepada pimpinan rapat tanpa mengajukan usul penyesuaian apa pun.
+- E. Meminta rekan tersebut menunda jadwal ibadahnya sekali ini demi kedisiplinan rapat karena kepentingan kantor dinilai lebih mendesak.
+
+**3.** Saat jam istirahat di ruang kantor, seorang rekan melontarkan candaan yang menyudutkan suku tertentu. Di ruangan itu kebetulan duduk seorang pegawai baru dari suku yang dimaksud yang tampak diam dan tidak nyaman. Respons Anda adalah ...
+
+- A. Tidak ikut tertawa lalu segera mengalihkan topik pembicaraan agar suasana cair kembali tanpa menyinggung candaan tersebut.
+- B. Mengalihkan suasana dengan tenang, mendampingi pegawai baru agar tetap nyaman, lalu mengajak rekan yang bercanda berdiskusi empat mata mengenai dampak stereotip dan etika komunikasi inklusif.
+- C. Ikut tertawa ringan demi menjaga keakraban suasana ruang istirahat karena menganggapnya sekadar candaan biasa antarteman.
+- D. Menyampaikan secara langsung dan sopan di hadapan rekan-rekan di ruangan agar lebih berhati-hati memilih candaan supaya tidak menyinggung latar belakang siapa pun.
+- E. Menegur keras rekan tersebut di depan semua orang dengan nada emosional sehingga suasana ruangan menjadi tegang dan canggung.
+
+**4.** Dalam pelaksanaan pembangunan fasilitas umum di sebuah wilayah adat, warga menolak sebagian prosedur keselamatan kerja (K3) karena menganggapnya tidak selaras dengan tradisi turun-temurun setempat. Langkah paling tepat yang Anda ambil adalah ...
+
+- A. Mengabaikan keberatan warga dan tetap memaksakan pekerjaan sesuai aturan teknis dengan bantuan aparat agar target waktu tercapai.
+- B. Mengajak tokoh adat berdialog dengan sopan untuk menjelaskan fungsi prosedur keselamatan dan menenangkan kekhawatiran warga sebelum pekerjaan dilanjutkan.
+- C. Menyetujui penghapusan prosedur keselamatan tersebut sepenuhnya demi menghormati tradisi lokal dan menghindari penolakan warga.
+- D. Menunda sementara seluruh kegiatan di lapangan dan menunggu arahan pimpinan pusat mengenai cara menyikapi penolakan warga.
+- E. Mengajak tokoh adat dan masyarakat berdialog secara hormat, mengedukasi pentingnya perlindungan keselamatan warga, serta mencari titik temu penyesuaian seremonial budaya tanpa melanggar standar keselamatan maupun regulasi.
+
+**5.** Di unit kerja Anda timbul ketegangan antara pegawai senior yang mengutamakan sopan santun hierarkis dan pegawai baru yang terbiasa berkomunikasi cepat, langsung ke inti, dan bernuansa santai dalam rapat. Sikap Anda yang paling tepat adalah ...
+
+- A. Mengajak kedua pihak memahami bahwa perbedaan gaya komunikasi tersebut bukan berlandaskan niat buruk agar saling berprasangka baik.
+- B. Memihak pegawai senior secara mutlak dan menilai generasi muda kurang beretika sehingga pendapatnya perlu dibatasi dalam rapat.
+- C. Menjembatani dialog kedua pihak secara setara, membangun saling pengertian lintas generasi, dan menyepakati norma komunikasi kantor yang tetap santun namun efektif.
+- D. Membiarkan saja perbedaan tersebut berkembang sendiri karena setiap generasi dianggap sulit disatukan dan bukan urusan Anda.
+- E. Menyarankan pegawai baru segera menyesuaikan tata krama bicaranya agar pegawai senior merasa lebih nyaman selama rapat berlangsung.
+
+**6.** Seorang rekan kerja perantau yang tinggal jauh dari keluarganya baru saja mendapat kabar duka sehingga tampak sangat terpukul, padahal tim Anda memiliki jadwal penyelesaian laporan rutin minggu ini. Tindakan Anda adalah ...
+
+- A. Mengucapkan belasungkawa singkat lalu tetap memintanya menuntaskan bagian tugas tepat waktu agar beban rekan lain tidak bertambah.
+- B. Menyampaikan empati tulus, membantu mengoordinasikan penyesuaian tugas sementara bersama tim dan atasan sesuai prosedur cuti atau izin, serta memastikan ia tetap merasa didukung.
+- C. Menyampaikan empati secara langsung dan mengambil alih sebagian tugas mendesaknya sambil menunggu arahan lanjutan dari atasan.
+- D. Menganggap masalah keluarga sebagai urusan pribadi yang seharusnya tidak mengganggu fokus dan jadwal kerja tim.
+- E. Mengirimkan pesan simpati melalui grup kantor dan mengikuti keputusan tim mengenai pembagian tugas pengganti.
+
+**7.** Anda menjadi panitia sosialisasi program publik di balai desa yang direncanakan bertempat di lantai dua tanpa fasilitas lift. Menjelang acara dimulai, hadir peserta penyandang disabilitas netra dan pengguna kursi roda, sementara seluruh bahan paparan hanya berupa *slide* visual. Apa langkah terbaik Anda?
+
+- A. Tetap melanjutkan acara di lantai dua sesuai susunan acara karena memindahkan lokasi dianggap merepotkan panitia dan memperlambat jadwal.
+- B. Menyarankan peserta tersebut membaca rangkuman hasil sosialisasi yang akan dibagikan kemudian setelah acara selesai.
+- C. Meminta bantuan panitia untuk memandu dan mengangkat kursi roda menuju lantai dua secara hati-hati tanpa mengubah lokasi maupun bentuk materi.
+- D. Memindahkan sesi atau menyediakan pendampingan khusus di lantai dasar dengan materi yang dijelaskan secara lisan agar peserta dapat mengikuti seluruh rangkaian acara.
+- E. Segera memindahkan ruang kegiatan ke lantai dasar yang aksesibel, memastikan penyampaian informasi verbal yang jelas dan ramah disabilitas, serta mengevaluasi standar inklusivitas untuk kegiatan berikutnya.
+
+**8.** Seusai mendampingi program pemberdayaan di sebuah desa, tokoh masyarakat setempat mengantarkan hasil panen bernilai cukup besar dan bingkisan khusus kepada Anda sebagai bentuk penghormatan adat. Mereka khawatir apabila dikembalikan langsung, hal itu dianggap menghina tradisi warga. Respons Anda adalah ...
+
+- A. Mengucapkan terima kasih dan menghormati adat setempat secara hangat, menolak pemberian bernilai materiil dengan penjelasan santun tentang aturan integritas ASN, serta mengarahkan apresiasi ke bentuk non-materiil seperti doa bersama atau surat apresiasi program.
+- B. Menolak bingkisan tersebut secara halus sambil menjelaskan larangan menerima hadiah terkait tugas kedinasan, namun belum memberi alternatif simbol penghormatan yang selaras dengan adat.
+- C. Menghindari penolakan langsung dan mengarahkan tokoh masyarakat menemui pimpinan atau unit terkait tanpa memberikan penjelasan awal.
+- D. Menolak dengan nada keras di hadapan warga sambil menyebut pemberian semacam itu sebagai bentuk suap yang melanggar hukum.
+- E. Menerima pemberian tersebut lalu membagikannya kepada rekan tim dengan alasan menjaga perasaan dan kearifan lokal masyarakat.
+
+**9.** Ketika tim Anda menyusun panitia kegiatan pemantauan lapangan di kawasan terpencil, seorang rekan menyarankan agar pegawai perempuan tidak dilibatkan ke lokasi dan cukup mengurus administrasi kantor dengan alasan "kurang kuat secara fisik". Sikap Anda adalah ...
+
+- A. Menyampaikan bahwa pegawai perempuan tetap boleh ikut apabila bersedia, sambil memastikan beban tugas fisik dikurangi agar mereka nyaman.
+- B. Menyetujui usulan tersebut demi melindungi kenyamanan pegawai perempuan dan meminimalkan risiko selama perjalanan lapangan.
+- C. Mengingatkan secara objektif tentang prinsip kesetaraan kesempatan, serta mengusulkan pembagian peran berdasarkan kompetensi, kesiapan individu, dan standar keselamatan kerja yang sama tanpa bias gender.
+- D. Memilih diam mengikuti kesepakatan mayoritas tim karena tidak ingin memicu perdebatan mengenai isu gender di ruang rapat.
+- E. Menyarankan agar pegawai perempuan ditempatkan di posko komunikasi lapangan saja selama seluruh kegiatan berlangsung.
+
+**10.** Seorang pegawai baru dari luar provinsi sering tampak makan siang sendiri dan jarang diajak berbincang oleh rekan-rekan lama karena perbedaan logat bicara serta gaya hidup yang sederhana. Sikap Anda yang paling tepat adalah ...
+
+- A. Menyapa dan mengajaknya berbicara sesekali saat berpapasan di koridor atau ketika ada kebutuhan tugas bersama.
+- B. Membiarkannya beradaptasi sendiri karena setiap pegawai dewasa dianggap mampu mencari teman tanpa perlu bantuan orang lain.
+- C. Ikut menjaga jarak dengannya karena merasa kecocokan sosial hanya tumbuh alami dari kesamaan latar belakang dan gaya hidup.
+- D. Secara aktif mengajaknya bergabung makan siang dan berbincang bersama tim, membuka percakapan inklusif untuk mengenal budayanya, serta mendorong suasana kerja hangat tanpa sekat asal-usul.
+- E. Mengajaknya makan siang berdua saja sambil mendengarkan ceritanya agar ia tidak merasa sendirian di kantor baru.
+
+**11.** Menjelang perayaan hari besar di wilayah binaan Anda, beredar pesan berantai bernuansa suku dan agama di media sosial lokal yang mulai memicu ketegangan antarkelompok warga. Langkah Anda yang paling profesional adalah ...
+
+- A. Menonaktifkan notifikasi grup warga tersebut agar tidak ikut terseret dalam perdebatan yang semakin memanas.
+- B. Mengunggah pesan imbauan perdamaian singkat di grup warga agar masyarakat tidak mudah terprovokasi berita yang belum jelas sumbernya.
+- C. Tetap tenang dan tidak menyebarkan isu, segera berkoordinasi dengan pimpinan, tokoh agama atau adat, serta aparat terkait guna meluruskan fakta secara bijak dan menjaga kerukunan masyarakat.
+- D. Meneruskan pesan berantai tersebut ke beberapa rekan guna menanyakan kebenarannya tanpa mempertimbangkan dampaknya terlebih dahulu.
+- E. Menunggu perkembangan situasi terlebih dahulu hingga pihak berwenang merilis pernyataan resmi sebelum ikut menenangkan warga.
+
+**12.** Anda ditunjuk sebagai ketua panitia acara kebersamaan (*gathering*) kantor yang diikuti pegawai dari beragam agama dan keyakinan. Saat menyusun agenda serta menu konsumsi, sikap Anda adalah ...
+
+- A. Memastikan seluruh menu ramah dan terjamin kehalalannya maupun pantangan masing-masing, menyediakan jeda waktu serta ruang ibadah yang layak, dan merancang hiburan netral agar seluruh pegawai menikmati acara secara setara.
+- B. Memisahkan meja makanan sesuai pantangan masing-masing dan mempersilakan pegawai yang memiliki jadwal ibadah izin sementara selama acara.
+- C. Menyusun acara sesuai kebiasaan mayoritas pegawai terlebih dahulu dan menyediakan menu pengganti hanya bila ada permintaan khusus.
+- D. Menggunakan format acara dan menu tahun sebelumnya tanpa mendata ulang kebutuhan peserta agar kerja panitia lebih ringkas.
+- E. Meminta peserta yang memiliki pantangan makanan tertentu membawa bekal sendiri dari rumah agar anggaran konsumsi tetap hemat.
+
+**13.** Saat Anda memimpin penyuluhan di desa pedalaman, warga tampak pasif dan ragu bertanya karena materi yang disampaikan terlalu banyak menggunakan istilah teknis baku yang kurang akrab bagi mereka. Tindakan terbaik Anda adalah ...
+
+- A. Membagikan lembar ringkasan materi cetak agar warga dapat mempelajarinya kembali di rumah secara perlahan bersama keluarga.
+- B. Tetap melanjutkan pemaparan menggunakan istilah teknis baku demi menjaga ketepatan definisi ilmiah seluruh materi.
+- C. Menyederhanakan kalimat ke dalam bahasa Indonesia yang lebih ringan serta membuka sesi tanya jawab santai agar warga berani berpartisipasi.
+- D. Mengakhiri sesi tanya jawab lebih cepat karena menilai tingkat pemahaman dan minat warga setempat terhadap materi masih rendah.
+- E. Menyesuaikan penyampaian dengan bahasa sederhana dan contoh keseharian setempat, serta melibatkan penyuluh atau tokoh lokal sebagai jembatan bahasa daerah agar komunikasi dua arah berjalan efektif dan pesan tetap akurat.
+
+**14.** Seorang rekan kerja di tim Anda secara terbuka menolak duduk atau bekerja satu tim dengan pegawai lain akibat perbedaan agama dan pandangan hidup, lalu mulai mengajak rekan lain bersikap serupa. Respons Anda adalah ...
+
+- A. Membiarkan sikap tersebut dengan alasan setiap orang berhak memilih rekan kerja yang dianggap paling nyaman sesuai keyakinannya.
+- B. Menolak ajakan eksklusif itu secara tegas dan santun, mengingatkan nilai persatuan serta kode etik **Harmonis**, melakukan dialog pribadi yang objektif, dan melaporkannya secara berjenjang bila terus mengganggu kerukunan maupun layanan instansi.
+- C. Menolak ajakannya secara halus tanpa menegur maupun mendiskusikan dampak sikap tersebut terhadap kekompakan tim.
+- D. Mengajak rekan tersebut berdiskusi empat mata untuk meluruskan bahwa keberagaman adalah kekuatan tim yang wajib dihormati dalam tugas kedinasan.
+- E. Mengusulkan pemisahan jadwal kerja keduanya untuk sementara waktu agar suasana kantor terhindar dari ketegangan langsung.
+
+**15.** Di lingkungan perumahan tempat tinggal baru Anda sebagai ASN, diadakan kegiatan kerja bakti warga pada akhir pekan. Anda sebenarnya merasa cukup lelah setelah bekerja sepekan penuh dan sempat berencana beristirahat penuh di rumah. Apa yang Anda lakukan?
+
+- A. Menutup pagar dan beristirahat di dalam rumah tanpa memberi kabar karena hari libur merupakan hak penuh untuk kebutuhan pribadi.
+- B. Tetap ikut serta membantu kerja bakti sebentar bersama warga meskipun tidak hadir penuh sampai selesai, sambil berinteraksi ramah dengan tetangga.
+- C. Menyumbangkan air minum atau makanan ringan untuk warga yang bekerja bakti lalu meminta izin tidak ikut karena sedang kelelahan.
+- D. Tetap hadir dan berpartisipasi aktif dalam kerja bakti dengan mengatur waktu istirahat secara seimbang, memanfaatkan momen tersebut untuk mempererat kerukunan sekaligus memberi teladan sosial yang positif sebagai ASN.
+- E. Menyampaikan kepada ketua RT bahwa Anda memilih beristirahat karena merasa iuran kebersihan bulanan sudah memadai untuk membayar petugas.
+
+## 7. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **D** | **A** | **B** | **E** | **C** | **B** | **E** | **A** | **C** | **D** | **C** | **A** | **E** | **B** | **D** |
+
+*(Target latihan mandiri: 65–75 = sangat kuat; 58–64 = baik, fokus latih pembeda skor 4 vs 5; di bawah 58 = ulangi bagian batas toleransi dan 6 jebakan klasik.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: D | Urutan skor: D (5) – C (4) – E (3) – B (2) – A (1)**
+
+- **D (5):** Adaptasi aktif menyeluruh — mempelajari bahasa dan adat, berbaur wajar di masyarakat, sembari tetap menjaga profesionalisme dan netralitas tugas.
+- **C (4):** Ramah dan mau belajar kebiasaan umum, namun belum menunjukkan keterlibatan aktif maupun penyeimbangan dengan netralitas tugas.
+- **E (3):** Bersikap reaktif; hanya berbaur saat diwajibkan atau diundang resmi.
+- **B (2):** Membatasi interaksi sosial sehingga menghambat pemahaman konteks lokal.
+- **A (1):** Menutup diri secara eksklusif dan tidak adaptif terhadap penugasan.
+
+**2. Kunci: A | Urutan skor: A (5) – C (4) – D (3) – B (2) – E (1)**
+
+- **A (5):** Solusi **win-win dan inklusif** — menghormati hak beribadah seluruh anggota tanpa mengorbankan target penyelesaian program tim.
+- **C (4):** Menghormati ibadah rekan, namun tetap membuat rekan tertinggal sebagian diskusi dan harus mengulang penjelasan.
+- **D (3):** Pasif tanpa inisiatif menawarkan alternatif yang menghargai keragaman.
+- **B (2):** Mengutamakan kenyamanan mayoritas dan mengabaikan kebutuhan ibadah minoritas.
+- **E (1):** Intoleran terhadap hak beribadah (bertentangan dengan Pasal 29 ayat 2 UUD 1945 dan nilai Harmonis).
+
+**3. Kunci: B | Urutan skor: B (5) – D (4) – A (3) – E (2) – C (1)**
+
+- **B (5):** Penanganan lengkap — meredam situasi tanpa mempermalukan, melindungi rasa aman pegawai baru, dan memberi edukasi empat mata yang membangun.
+- **D (4):** Berani mengingatkan secara sopan untuk menghentikan stereotip, namun tidak menenangkan pihak terdampak dan disampaikan di hadapan semua orang.
+- **A (3):** Mengalihkan topik menghindari eskalasi, tetapi tidak menyelesaikan perilaku stereotip yang muncul.
+- **E (2):** Niat membela benar, namun cara emosional di depan umum memicu konflik dan memperkeruh suasana kerja.
+- **C (1):** Ikut melegitimasi candaan bernuansa stereotip suku/SARA.
+
+**4. Kunci: E | Urutan skor: E (5) – B (4) – D (3) – A (2) – C (1)**
+
+- **E (5):** Menunjukkan **batas toleransi ideal** — menghormati adat lewat dialog dan penyesuaian seremonial budaya tanpa sedikit pun melanggar standar K3 maupun regulasi.
+- **B (4):** Pendekatan dialog yang sopan dan edukatif, namun belum menawarkan jalan tengah budaya yang menjembatani kekhawatiran warga.
+- **D (3):** Pasif; menghentikan pekerjaan tanpa upaya menjembatani komunikasi lokal.
+- **A (2):** Mengabaikan kearifan lokal dan menempuh pemaksaan yang rawan memicu konflik sosial.
+- **C (1):** Mengorbankan keselamatan jiwa dan hukum atas nama tradisi.
+
+**5. Kunci: C | Urutan skor: C (5) – A (4) – E (3) – D (2) – B (1)**
+
+- **C (5):** Menjembatani komunikasi **dua arah** lintas generasi dan melahirkan **norma bersama** yang santun sekaligus efektif.
+- **A (4):** Membangun saling pengertian positif bagi kedua pihak, tetapi belum mengunci kesepakatan pola komunikasi kerja.
+- **E (3):** Adaptasi satu arah — hanya menuntut generasi muda berubah tanpa mendorong keterbukaan senior.
+- **D (2):** Acuh tak acuh terhadap ketegangan yang mengganggu kekompakan unit.
+- **B (1):** Bias generasi dan membungkam partisipasi anggota tim.
+
+**6. Kunci: B | Urutan skor: B (5) – C (4) – E (3) – A (2) – D (1)**
+
+- **B (5):** Implementasi utuh panduan **suka menolong** dan **lingkungan kondusif** — empati tulus, penataan tugas sementara sesuai prosedur resmi, serta dukungan moral.
+- **C (4):** Peduli membantu tugas secara personal, tetapi belum mengoordinasikan penyesuaian resmi bersama tim dan atasan.
+- **E (3):** Simpati standar tanpa inisiatif bantuan konkret.
+- **A (2):** Kurang empatik terhadap rekan yang sedang mengalami musibah berat.
+- **D (1):** Kaku ekstrem dan menghilangkan nilai kemanusiaan di lingkungan kerja.
+
+**7. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – B (2) – A (1)**
+
+- **E (5):** Inklusivitas bermartabat dan **berorientasi perbaikan sistem** — akses fisik setara di lantai dasar, materi ramah disabilitas, dan evaluasi untuk kegiatan mendatang.
+- **D (4):** Menyelesaikan kebutuhan akses peserta pada acara tersebut, namun belum menyentuh evaluasi standar inklusivitas ke depannya.
+- **C (3):** Membantu secara fisik tetapi kurang aman serta tetap mempertahankan hambatan akses ruang dan materi visual.
+- **B (2):** Menyisihkan peserta disabilitas dari partisipasi langsung.
+- **A (1):** Mengabaikan hak aksesibilitas penyandang disabilitas.
+
+**8. Kunci: A | Urutan skor: A (5) – B (4) – C (3) – D (2) – E (1)**
+
+- **A (5):** Keseimbangan sempurna antara **integritas** dan **kepekaan budaya** — menolak materiil secara hangat dan mengalihkan apresiasi adat ke wujud non-materiil.
+- **B (4):** Berintegritas dan sopan, namun belum memberi ruang simbol penghormatan pengganti agar warga tetap merasa dihargai.
+- **C (3):** Menghindar dari kewajiban menolak dan menjelaskan aturan sejak awal.
+- **D (2):** Menjaga integritas tetapi dengan gaya konfrontatif yang merusak hubungan sosial dengan warga.
+- **E (1):** Menerima gratifikasi berkedok penghormatan adat.
+
+**9. Kunci: C | Urutan skor: C (5) – A (4) – E (3) – D (2) – B (1)**
+
+- **C (5):** Menolak bias gender secara objektif dengan menempatkan **kompetensi, kesiapan, dan standar keselamatan yang setara** bagi seluruh pegawai.
+- **A (4):** Membuka kesempatan keikutsertaan perempuan, namun masih menyisakan perlakuan berbeda atas dasar asumsi fisik.
+- **E (3):** Masih membatasi ruang peran perempuan hanya di posisi tertentu.
+- **D (2):** Membiarkan keputusan bias terjadi demi menghindari perdebatan.
+- **B (1):** Mengafirmasi stereotip gender secara langsung.
+
+**10. Kunci: D | Urutan skor: D (5) – E (4) – A (3) – B (2) – C (1)**
+
+- **D (5):** Mengubah dinamika menjadi **inklusif di tingkat tim** — bukan hanya berteman secara pribadi, tetapi mengintegrasikan rekan baru ke lingkungan kerja bersama tanpa sekat asal-usul.
+- **E (4):** Empatik dan hangat secara individual, namun belum membangun penerimaan di lingkaran rekan-rekan lainnya.
+- **A (3):** Sopan sebatas sapaan permukaan tanpa mengurangi rasa keterasingan.
+- **B (2):** Acuh tak acuh terhadap kondisi sosial pegawai baru.
+- **C (1):** Ikut melanggengkan pengucilan berbasis perbedaan latar belakang.
+
+**11. Kunci: C | Urutan skor: C (5) – B (4) – E (3) – A (2) – D (1)**
+
+- **C (5):** Perwujudan nyata fungsi **perekat dan pemersatu bangsa** — tenang, tidak menyebarkan isu, serta mengoordinasikan tokoh lokal dan aparat untuk klarifikasi terpercaya.
+- **B (4):** Respons positif meredam suasana di grup, namun belum menggerakkan koordinasi lintas tokoh dan pihak berwenang untuk menyelesaikan akar ketegangan.
+- **E (3):** Pasif menunggu arahan resmi saat ketegangan lokal sedang berkembang.
+- **A (2):** Menghindar dari tanggung jawab sosial menjaga kerukunan wilayah binaan.
+- **D (1):** Ikut menyebarkan konten provokatif sebelum verifikasi.
+
+**12. Kunci: A | Urutan skor: A (5) – B (4) – C (3) – D (2) – E (1)**
+
+- **A (5):** Perencanaan **inklusif sejak awal** yang menjamin kenyamanan makanan, ruang ibadah, dan hiburan netral bagi semua peserta secara setara.
+- **B (4):** Sudah menghormati pantangan dan waktu ibadah, namun pemisahan dan izin keluar masih menyisakan rasa kurang menyatu.
+- **C (3):** Masih berpusat pada kebiasaan mayoritas; kebutuhan minoritas hanya dilayani bila diminta.
+- **D (2):** Tidak peka mengecek perubahan keragaman kebutuhan peserta tahun berjalan.
+- **E (1):** Membebankan konsekuensi perbedaan keyakinan kepada individu minoritas secara tidak adil.
+
+**13. Kunci: E | Urutan skor: E (5) – C (4) – A (3) – B (2) – D (1)**
+
+- **E (5):** Adaptasi budaya dan komunikasi efektif — menggabungkan bahasa sederhana, konteks lokal, dan tokoh setempat sebagai jembatan tanpa mengurangi akurasi materi.
+- **C (4):** Usaha baik menyederhanakan bahasa dan membuka ruang tanya jawab, namun belum memanfaatkan jembatan bahasa daerah untuk menjangkau warga secara penuh.
+- **A (3):** Mengandalkan media cetak tanpa memperbaiki hambatan komunikasi lisan di forum.
+- **B (2):** Kaku mempertahankan istilah teknis tanpa memedulikan pemahaman audiens.
+- **D (1):** Berprasangka negatif terhadap kemampuan masyarakat dan menutup ruang partisipasi.
+
+**14. Kunci: B | Urutan skor: B (5) – D (4) – C (3) – E (2) – A (1)**
+
+- **B (5):** Penanganan tegas, bijak, dan lengkap pada irisan Sosial Budaya–Anti-Radikalisme — menolak eksklusivisme, mengingatkan kode etik, berdialog objektif, serta membuka eskalasi terukur bila berlanjut.
+- **D (4):** Dialog empat mata yang konstruktif, tetapi belum menegaskan penolakan atas ajakan eksklusif maupun langkah tindak lanjut bila sikap berulang.
+- **C (3):** Menjaga diri tidak ikut eksklusif, tetapi membiarkan ajakan intoleran tetap hidup di dalam tim.
+- **E (2):** Memisahkan keduanya justru memvalidasi penolakan berbasis agama/pandangan hidup.
+- **A (1):** Menormalisasi diskriminasi di lingkungan kerja ASN.
+
+**15. Kunci: D | Urutan skor: D (5) – B (4) – C (3) – E (2) – A (1)**
+
+- **D (5):** Menjaga keseimbangan fisik sekaligus aktif memperkuat kohesi sosial dan keteladanan ASN di tengah masyarakat.
+- **B (4):** Tetap menunjukkan kepedulian sosial dengan hadir sebagian waktu dan berinteraksi baik.
+- **C (3):** Menjaga hubungan sopan melalui kontribusi materi, namun melewatkan kesempatan berinteraksi dan bekerja bersama warga.
+- **E (2):** Mengukur keguyuban sosial warga semata dari hitung-hitungan iuran uang.
+- **A (1):** Apatis dan terisolasi dari kehidupan sosial masyarakat sekitar.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 4]

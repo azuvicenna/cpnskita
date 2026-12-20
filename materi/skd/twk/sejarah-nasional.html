@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Nasional — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Sejarah Nasional</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Sejarah Nasional
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Wawasan Kebangsaan
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Sejarah Nasional
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Rangkuman lengkap TWK Sejarah Nasional dari Kerajaan Nusantara, era kolonialisme, pendudukan Jepang, Proklamasi 1945, perjuangan mempertahankan kemerdekaan, hingga Reformasi beserta 15 soal latihan HOTS dan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print">
+          <a
+            href="../../../index.html#twk"
+            class="group block rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Sejarah Nasional
+
+### 1. Kerajaan Nusantara sebagai Akar Persatuan & Poros Maritim
+
+Sebelum konsep negara modern Indonesia lahir, kerajaan-kerajaan Nusantara meletakkan fondasi historis persatuan wilayah dan tradisi bahari:
+
+| **Kerajaan** | **Corak / Masa** | **Tokoh & Peninggalan Kunci** | **Nilai Strategis dalam TWK** |
+| --- | --- | --- | --- |
+| **Kutai** | Hindu (abad ke-4 M, Kaltim) | Raja Mulawarman; **7 prasasti Yupa** | Kerajaan Hindu tertua di Nusantara (awal era aksara/sejarah) |
+| **Tarumanegara** | Hindu (abad ke-4–5 M, Jabar) | Raja Purnawarman; Prasasti Tugu, Ciaruteun | Tata kelola pengairan sungai & kesejahteraan rakyat |
+| **Sriwijaya** | Buddha (abad ke-7 M, Palembang) | Dapunta Hyang, Balaputradewa; Prasasti Kedukan Bukit | **Negara maritim pertama** penguasa jalur Selat Malaka & pusat studi Buddha |
+| **Mataram Kuno** | Hindu–Buddha (abad ke-8–10 M) | Dinasti Sanjaya (Candi Prambanan) & Syailendra (Candi Borobudur) | Contoh historis **toleransi** lintas keyakinan dalam satu kerajaan |
+| **Singhasari** | Hindu–Buddha (abad ke-13 M) | Ken Arok, Kertanegara (**Ekspedisi Pamalayu**) | Cikal bakal visi penyatuan kawasan di luar Pulau Jawa |
+| **Majapahit** | Hindu–Buddha (1293–abad ke-16 M) | Raden Wijaya, **Hayam Wuruk**, **Gajah Mada** (*Sumpah Palapa*, 1336) | Cita-cita persatuan **Nusantara**; *Nagarakertagama* & *Sutasoma* |
+| **Samudera Pasai** | Islam (abad ke-13 M, Aceh) | Sultan Malik al-Saleh | Kerajaan Islam tertua di Nusantara, gerbang perdagangan internasional |
+| **Mataram Islam & Gowa-Tallo** | Islam (abad ke-16–17 M) | Sultan Agung (menyerang VOC 1628–1629); Sultan Hasanuddin (**Perjanjian Bongaya**, 1667) | Perlawanan awal terhadap monopoli dagang kolonial VOC |
+
+### 2. Era Kolonialisme Barat & Kebijakan Kunci (1511–1942)
+
+- **Alur Kedatangan Bangsa Eropa:** Portugis merebut Malaka (1511, Alfonso de Albuquerque), Spanyol tiba di Maluku (1521; sengketa diselesaikan lewat **Perjanjian Saragosa**, 1529), Belanda tiba di Banten (1596, Cornelis de Houtman), disusul kongsi dagang Inggris (EIC).
+- **VOC (20 Maret 1602 – 31 Desember 1799):** Memegang **hak oktroi** (hak istimewa: monopoli dagang, mencetak mata uang, memiliki angkatan perang, dan membuat perjanjian dengan raja lokal). VOC bubar terutama karena **korupsi internal**, biaya perang berkepanjangan, dan persaingan dagang Eropa.
+- **Pergeseran Kebijakan Kolonial di Hindia Belanda:**
+
+| **Kebijakan / Periode** | **Tokoh Kunci** | **Isi Kebijakan & Dampak Utama** |
+| --- | --- | --- |
+| **Kerja Rodi** (1808–1811) | Herman Willem Daendels | Pembangunan Jalan Raya Pos (*Grote Postweg*) Anyer–Panarukan (±1.000 km) guna pertahanan melawan Inggris; menelan banyak korban rakyat |
+| **Sewa Tanah / *Landrent*** (1811–1816) | Thomas Stamford Raffles *(Inggris)* | Sistem pajak sewa tanah, penghapusan kerja rodi di atas kertas, pembagian Jawa menjadi 16 karesidenan, penulisan *The History of Java* |
+| **Tanam Paksa / *Cultuurstelsel*** (1830–1870) | Johannes van den Bosch | Menutup defisit kas Belanda akibat Perang Diponegoro; aturan formal (1/5 tanah ditanami komoditas ekspor) **menyimpang parah** di lapangan |
+| **Politik Pintu Terbuka / Liberal** (1870) | *Agrarische Wet* & *Suiker Wet* | Membuka masuknya modal swasta asing untuk perkebunan; tetap mengeksploitasi rakyat sebagai buruh murah |
+| **Politik Etis / Balas Budi** (1901) | **C.Th. van Deventer** (*Een Eereschuld*, 1899) | **Trias van Deventer:** Irigasi, Edukasi, Emigrasi. Menyimpang di praktik (untuk kebutuhan industri/buruh), namun melahirkan **golongan terpelajar** penggerak nasionalisme |
+
+> **Jebakan klasik dua "Douwes Dekker":**
+> 
+> - **Eduard Douwes Dekker** *(nama pena: **Multatuli**)*: Penulis Belanda yang mengkritik kekejaman Tanam Paksa melalui novel ***Max Havelaar*** (1860).
+> - **Ernest Douwes Dekker** *(**Danudirdja Setiabudi**)*: Tokoh Indo-Eropa pendiri **Indische Partij** (1912) bersama Tjipto Mangunkusumo dan Soewardi Soerjaningrat (**Tiga Serangkai**).
+
+**Perbedaan Karakter Perlawanan Pra-1908 vs Pasca-1908:**
+
+- **Pra-1908 (Kedaerahan):** Bersifat lokal, mengandalkan perlawanan fisik/senjata, bergantung penuh pada pemimpin kharismatik, dan mudah dipecah taktik ***devide et impera***. Contoh besar: **Perang Pattimura** (Maluku, 1817), **Perang Padri** (Sumbar, 1821–1837 — Tuanku Imam Bonjol, berawal dari konflik internal Kaum Padri vs Kaum Adat sebelum bersatu melawan Belanda), **Perang Diponegoro** (1825–1830 — paling menguras kas Belanda; dipatahkan siasat **Benteng Stelsel** Jenderal de Kock), **Perang Banjar** (1859–1905 — Pangeran Antasari), **Perang Aceh** (1873–1904 — Cut Nyak Dhien, Teuku Umar; dipecah nasihat **Snouck Hurgronje**), dan **Perang Batak** (1878–1907 — Sisingamangaraja XII).
+- **Pasca-1908 (Pergerakan Nasional):** Bersifat lintas daerah, terorganisasi secara modern (pendidikan, pers, serikat dagang, partai politik), dipimpin kaum terpelajar, dan berlanjut sekalipun pimpinannya ditangkap. Tonggak pentingnya mencakup Budi Utomo (1908), SI (1912), Indische Partij (1912), Sumpah Pemuda (28 Oktober 1928), hingga **Kongres Perempuan Indonesia I** (**22 Desember 1928** di Yogyakarta — asal usul peringatan **Hari Ibu**).
+
+### 3. Pendudukan Jepang & Persiapan Kemerdekaan (1942–1945)
+
+Belanda menyerah tanpa syarat kepada Jepang di **Kalijati, Subang** pada **8 Maret 1942** (Letjen Ter Poorten kepada Letjen Hitoshi Imamura). Pada masa ini terjadi eksploitasi berat seperti **Romusha** (kerja paksa) dan kewajiban membungkuk ke arah Tokyo (*Seikerei*)—yang memicu perlawanan ulama seperti **K.H. Zainal Musthofa** di Tasikmalaya (1944) serta pemberontakan **PETA** di Blitar yang dipimpin **Supriyadi** (14 Februari 1945).
+
+Di sisi lain, organisasi bentukan Jepang justru dimanfaatkan tokoh nasionalis sebagai wahana konsolidasi dan latihan militer:
+
+- **Propaganda & Mobilisasi:** **Gerakan 3A** (1942, gagal), **Putera** (*Pusat Tenaga Rakyat*, 1943 — dipimpin **Empat Serangkai**: Soekarno, Moh. Hatta, Ki Hadjar Dewantara, K.H. Mas Mansyur; dibubarkan Jepang karena terlalu menumbuhkan nasionalisme), lalu diganti **Jawa Hokokai** (1944).
+- **Semimiliter:** *Seinendan* (barisan pemuda), *Keibodan* (pembantu polisi), *Fujinkai* (perempuan), dan *Barisan Pelopor*.
+- **Militer:** **Heiho** (prajurit pembantu langsung tentara Jepang di garis depan) dan **PETA** (*Pembela Tanah Air*, 1943 — melatih calon perwira Indonesia yang kelak menjadi tulang punggung TNI).
+- **Janji Kemerdekaan:** Terdesak perang Pasifik, PM Kuniaki Koiso mengeluarkan **Janji Koiso** (7 September 1944), yang diikuti pembentukan **BPUPKI** (29 April 1945) dan **PPKI** (7 Agustus 1945).
+
+### 4. Proklamasi Kemerdekaan 17 Agustus 1945 & Sidang PPKI
+
+Momen pembacaan teks Proklamasi di halaman rumah **Jalan Pegangsaan Timur No. 56, Jakarta** (pukul 10.00 WIB) terekam dalam foto ikonik karya fotografer Frans Mendur berikut ini. Perhatikan posisi tiga figur utama di barisan depan: **Ir. Soekarno** berdiri di tengah membaca naskah di depan mikrofon, didampingi **Drs. Moh. Hatta** di sisi kirinya (kanan foto) dan komandan PETA **Latief Hendraningrat** berseragam di sisi kanannya (kiri foto).
+
+**Kronologi Kritis Detik-Detik Proklamasi:**
+
+- **6 & 9 Agustus 1945:** Sekutu menjatuhkan bom atom di Hiroshima dan Nagasaki.
+- **14 Agustus 1945:** Jepang menyerah tanpa syarat kepada Sekutu; kabar tersebut ditangkap aktivis muda (seperti Sutan Sjahrir) melalui siaran radio luar negeri.
+- **15–16 Agustus 1945 (Peristiwa Rengasdengklok):** Terjadi perbedaan pendapat soal **waktu dan cara** proklamasi (bukan soal kemerdekaan itu sendiri). **Golongan tua** (Soekarno–Hatta) ingin melalui mekanisme PPKI demi menghindari bentrokan berdarah dengan pasukan Jepang; **golongan muda** (Wikana, Darwis, Chaerul Saleh, Sukarni) menuntut proklamasi segera di luar kendali Jepang. Golongan muda lalu mengamankan Soekarno–Hatta ke **Rengasdengklok** (Karawang). Setelah **Achmad Soebardjo** menjamin proklamasi terlaksana keesokan hari, perumusan teks berlangsung malam hari di rumah **Laksamana Tadashi Maeda** (Jl. Imam Bonjol No. 1, Jakarta).
+
+**Jebakan Perbandingan Naskah *Klad* (Tulisan Tangan Soekarno) vs *Autentik* (Ketikan Sayuti Melik):**
+
+| **Bagian Teks** | **Naskah Klad (Tulisan Tangan)** | **Naskah Autentik (Ketikan Sayuti Melik)** |
+| --- | --- | --- |
+| Kata ulang | *hal2* | *hal-hal* |
+| Kata tempo | ***tempoh*** | ***tempo*** |
+| Tanggal | *Djakarta, **17 - 8 - '05*** *(tahun Jepang Kōki 2605, bukan 1905)* | *Djakarta, **hari 17 boelan 8 tahoen 05*** |
+| Penandatangan | ***Wakil² bangsa Indonesia*** | ***Atas nama bangsa Indonesia*** *(usul Sukarni, diteken Soekarno–Hatta)* |
+| **Jebakan klasik** | *tjara **seksama*** | Tetap tertulis *tjara **seksama*** *(tidak diubah jadi "saksama")* |
+
+*(Bendera Sang Saka Merah Putih dijahit oleh **Fatmawati**, lalu dikibarkan oleh **Latief Hendraningrat** dan **Suhud Sastro Kusumo**).*
+
+**Keputusan Tiga Sidang Awal PPKI:**
+
+- **18 Agustus 1945:** Mengesahkan UUD 1945, memilih Ir. Soekarno dan Drs. Moh. Hatta sebagai Presiden dan Wapres, serta membentuk Komite Nasional untuk membantu tugas presiden sementara.
+- **19 Agustus 1945:** Membagi wilayah RI menjadi **8 provinsi** dan menetapkan **12 kementerian** (ditambah 4 menteri negara).
+- **22 Agustus 1945:** Membentuk **KNIP**, merencanakan **PNI** sebagai partai tunggal *(kemudian dibatalkan karena dianggap tidak demokratis dan diganti sistem multipartai melalui **Maklumat Pemerintah 3 November 1945**)*, serta membentuk **BKR** (*Badan Keamanan Rakyat*, cikal bakal TKR → TRI → TNI).
+
+### 5. Perjuangan Fisik & Diplomasi Mempertahankan Kemerdekaan (1945–1949)
+
+**Pertempuran Surabaya (Hari Pahlawan) — 10 November 1945**
+
+Dipicu insiden perobekan bendera biru di Hotel Yamato dan tewasnya Brigjen A.W.S. Mallaby yang berujung ultimatum Sekutu. Arek-arek Suroboyo bertempur hebat dengan gelora pidato Bung Tomo.
+
+**Pertempuran Ambarawa, Bandung Lautan Api & Margarana — Des 1945 – Nov 1946**
+
+- **Ambarawa (12–15 Des 1945):** Kolonel Soedirman memukul mundur Sekutu memakai taktik **Supit Urang**.
+- **Bandung Lautan Api (23–24 Mar 1946):** Bumi hangus Bandung Selatan agar tak dijadikan markas Sekutu (aksi heroik **Mohammad Toha**).
+- **Puputan Margarana (20 Nov 1946, Bali):** Perjuangan habis-habisan I Gusti Ngurah Rai.
+
+**Perjanjian Linggarjati (paraf 15 Nov 1946) — 25 Maret 1947**
+
+Belanda mengakui *de facto* wilayah RI hanya atas **Jawa, Madura, dan Sumatra**, serta sepakat membentuk **RIS** dan Uni Indonesia–Belanda. *Dilanggar Belanda lewat **Agresi Militer I** (21 Juli 1947).*
+
+**Perjanjian Renville (kapal USS Renville) — 17 Januari 1948**
+
+Wilayah RI kian menyempit di balik **Garis van Mook** (memicu jatuhnya Kabinet Amir Sjarifuddin & *Long March* Divisi Siliwangi). *Dilanggar lewat **Agresi Militer II** (19 Des 1948) yang melahirkan **PDRI**.*
+
+**Serangan Umum 1 Maret 1949 — 1 Maret 1949**
+
+Diprakarsai Sri Sultan Hamengkubuwono IX dan dipimpin Letkol Soeharto di Yogyakarta (menguasai kota 6 jam). Makna strategis terbesarnya: **membuktikan ke dunia internasional dan PBB bahwa RI dan TNI masih ada**.
+
+**Perjanjian Roem–Royen — 7 Mei 1949**
+
+Menyepakati penghentian tembak-menembak, pengembalian pemerintahan RI ke Yogyakarta, serta kesiapan mengikuti Konferensi Meja Bundar.
+
+**Pengakuan Kedaulatan (Hasil KMB) — 27 Desember 1949**
+
+Hasil **KMB** di Den Haag (23 Agt–2 Nov 1949): Belanda mengakui kedaulatan RI dalam bentuk **RIS** (sebelum kembali ke NKRI 17 Agt 1950), sengketa **Irian Barat ditunda 1 tahun**, dan utang Hindia Belanda dibebankan kepada RIS.
+
+### 6. Indonesia Pasca-Pengakuan Kedaulatan (1950–Sekarang)
+
+| **Periode** | **Sistem & Ciri Utama** | **Pencapaian Penting** | **Krisis / Penyimpangan Kunci** |
+| --- | --- | --- | --- |
+| **Demokrasi Liberal / Parlementer** *(1950–1959)* | UUDS 1950, multipartai, **7 kali ganti kabinet** dalam 9 tahun | **KAA Bandung** 1955 (*Kabinet Ali I*); **Pemilu 1955** 2 tahap: DPR & Konstituante (*Kabinet Burhanuddin Harahap*; 4 besar: PNI, Masyumi, NU, PKI); **Deklarasi Djuanda** 1957 (*Kabinet Djuanda*) | Ketidakstabilan kabinet, pemberontakan daerah (DI/TII, PRRI/Permesta), gagalnya Konstituante → **Dekrit Presiden 5 Juli 1959** |
+| **Demokrasi Terpimpin** *(1959–1966)* | Kembali ke UUD 1945, kekuasaan terpusat di Presiden | **Trikora** (19 Des 1961) → Irian Barat kembali (1 Mei 1963) & **Pepera 1969**; Asian Games 1962 | **Nasakom**, pembubaran DPR hasil Pemilu 1955 (diganti DPR-GR), presiden seumur hidup, **Dwikora**, keluar dari PBB (1965), **G30S/PKI** → **Tritura** & **Supersemar** (11 Mar 1966) |
+| **Orde Baru** *(1966–1998)* | Stabilitas politik & pembangunan ekonomi (**Repelita**) | Pendiri **ASEAN** (8 Agt 1967, Adam Malik), masuk kembali ke PBB (1966), **swasembada beras** (1984), penurunan angka kemiskinan | **Dwifungsi ABRI**, **fusi 3 parpol** (1973: PPP, PDI, Golkar), pembatasan pers/kebebasan berpendapat, KKN; krisis moneter 1997–1998 → Soeharto mundur **21 Mei 1998** |
+| **Reformasi** *(1998–sekarang)* | Demokratisasi, **6 Agenda Reformasi**, supremasi hukum | **4 kali amandemen UUD 1945** (1999–2002), **Pilpres langsung 2004**, lahirnya MK, DPD, KY, KPK, pemisahan **TNI & Polri** (2000), kebebasan pers, **MoU Helsinki** (15 Agt 2005, damai Aceh) | Korupsi tetap menjadi tantangan, polarisasi politik identitas, disinformasi digital |
+
+## II. 15 Soal Latihan HOTS TWK Sejarah Nasional
+
+**1.** Pada masa pemerintahan Raja Hayam Wuruk dan Mahapatih Gajah Mada (abad ke-14), Majapahit menggaungkan visi penyatuan kawasan melalui Sumpah Palapa serta memelihara keragaman keyakinan sebagaimana tercermin dalam kitab *Sutasoma*. Sementara itu, Sriwijaya berabad-abad sebelumnya menjadi pusat perdagangan maritim lintas pulau di Selat Malaka. Makna historis utama warisan kedua kerajaan tersebut bagi Indonesia modern adalah...
+
+- A. Bukti bahwa Indonesia harus menerapkan sistem monarki absolut untuk menjaga persatuan wilayah
+- B. Kewajiban menghapus seluruh bahasa daerah agar kembali memakai bahasa Sanskerta nasional
+- C. Landasan hukum bagi Indonesia untuk menaklukkan wilayah negara-negara tetangga di Asia Tenggara
+- D. Akar kesadaran geopolitik Nusantara bahwa persatuan lintas pulau, keunggulan maritim, dan toleransi budaya merupakan modal kebangsaan yang sudah tumbuh jauh sebelum kolonialisme
+- E. Penolakan historis terhadap hubungan dagang dan diplomasi dengan bangsa-bangsa di luar Nusantara
+
+**2.** Salah satu jebakan paling sering muncul dalam ujian sejarah nasional adalah tertukarnya dua tokoh bernama belakang *Douwes Dekker*. Perbandingan identitas dan kontribusi historis yang paling tepat antara **Eduard Douwes Dekker** dan **Ernest Douwes Dekker** adalah...
+
+- A. Eduard mendirikan Indische Partij tahun 1912, sedangkan Ernest menulis novel *Max Havelaar*
+- B. Eduard (Multatuli) adalah penulis Belanda pengkritik Tanam Paksa melalui *Max Havelaar*, sedangkan Ernest (Danudirdja Setiabudi) adalah salah satu pendiri Indische Partij bersama Tiga Serangkai
+- C. Keduanya merupakan nama samaran satu orang yang sama dalam dua periode perjuangan berbeda
+- D. Eduard adalah penggagas *Trias van Deventer*, sedangkan Ernest merupakan pencetus sistem *Cultuurstelsel*
+- E. Eduard memimpin pemberontakan rakyat Maluku 1817, sedangkan Ernest memimpin Perang Diponegoro
+
+**3.** Pemerintah kolonial Belanda menerapkan **Politik Etis** sejak 1901 sebagai respons atas kritik *Een Eereschuld* oleh C.Th. van Deventer melalui tiga program (Irigasi, Edukasi, dan Emigrasi). Meskipun dalam pelaksanaannya banyak diselewengkan demi kepentingan industri kolonial, dampak tak terduga yang justru menjadi bumerang terbesar bagi penjajahan Belanda adalah...
+
+- A. Meluasnya sistem Tanam Paksa hingga akhir masa pendudukan Jepang
+- B. Berakhirnya seluruh diskriminasi hukum antara golongan Eropa dan pribumi sejak tahun 1901
+- C. Terbentuknya kesatuan pasukan militer pribumi yang langsung menaklukkan Belanda di Eropa
+- D. Kembalinya VOC untuk mengelola perdagangan rempah-rempah di Pulau Jawa
+- E. Lahirnya golongan terpelajar bumiputera yang sadar akan hak bangsanya lalu mempelopori organisasi pergerakan nasional modern
+
+**4.** Perjuangan rakyat seperti Perang Diponegoro (1825–1830) dan Perang Padri (1821–1837) berhasil menguras energi serta keuangan kolonial Belanda, namun akhirnya tetap dapat dipatahkan. Faktor struktural pembeda utama yang membuat pergerakan **pasca-1908** lebih tahan banting dibanding perlawanan **pra-1908** adalah...
+
+- A. Pergerakan pasca-1908 bersifat lintas daerah, terorganisasi secara modern melalui diplomasi/pers/pendidikan, dan tidak bergantung penuh pada satu tokoh kharismatik
+- B. Perlawanan pasca-1908 seluruhnya didanai penuh oleh kerajaan-kerajaan Eropa yang bersaing dengan Belanda
+- C. Perlawanan pra-1908 tidak pernah melibatkan partisipasi rakyat maupun pemuka agama daerah
+- D. Pergerakan pasca-1908 tidak memiliki tokoh pemimpin sehingga tidak pernah diawasi pemerintah kolonial
+- E. Perlawanan pra-1908 hanya berlangsung di luar Pulau Jawa dan menggunakan jalur parlemen
+
+**5.** Peringatan **Hari Ibu** setiap tanggal **22 Desember** di Indonesia kerap disalahartikan semata sebagai perayaan kasih sayang keluarga meniru budaya populer Barat. Akar sejarah kebangsaan sesungguhnya yang melatarbelakangi penetapan tanggal tersebut adalah...
+
+- A. Lahirnya pahlawan perempuan Cut Nyak Dhien di wilayah Aceh Barat
+- B. Dibukanya sekolah perempuan pertama oleh pemerintah kolonial Inggris di Bogor
+- C. Diselenggarakannya **Kongres Perempuan Indonesia I** pada 22 Desember 1928 di Yogyakarta yang menyatukan perjuangan kaum perempuan dalam gerakan kebangsaan
+- D. Penandatanganan naskah perjanjian Roem–Royen oleh delegasi perempuan Indonesia
+- E. Pembentukan organisasi semimiliter *Fujinkai* oleh pemerintah militer Jepang pada tahun 1943
+
+**6.** Pada masa pendudukan Jepang, pemerintah militer membentuk organisasi **Putera** (*Pusat Tenaga Rakyat*) yang dipimpin Empat Serangkai serta pasukan **PETA** (*Pembela Tanah Air*) dengan maksud memobilisasi tenaga dan simpati rakyat demi kepentingan perang Jepang. Namun, kedua organisasi tersebut justru berbalik memperkuat perjuangan kemerdekaan Indonesia karena...
+
+- A. Jepang sejak awal memang menyerahkan kedaulatan penuh kepada Empat Serangkai pada tahun 1943
+- B. Tokoh nasionalis memanfaatkan saluran Putera untuk membangkitkan kesadaran kebangsaan, sementara pelatihan militer PETA melahirkan kader perwira terlatih yang kelak menjadi cikal bakal TNI
+- C. Anggota Putera berhasil menandatangani perjanjian damai langsung dengan Amerika Serikat di Rengasdengklok
+- D. PETA seluruhnya terdiri atas perwira Belanda yang membelot ke pihak Indonesia
+- E. Jepang melarang penggunaan bahasa Indonesia di seluruh forum organisasi bentukan tersebut
+
+**7.** Dalam peristiwa **Rengasdengklok** tanggal 16 Agustus 1945, terjadi ketegangan antara golongan tua dan golongan muda menjelang proklamasi. Analisis historis yang paling akurat mengenai akar perbedaan kedua golongan tersebut adalah...
+
+- A. Golongan tua menolak tegas kemerdekaan Indonesia, sedangkan golongan muda menginginkan merdeka penuh
+- B. Golongan muda menghendaki Indonesia menjadi negara bagian di bawah Jepang sampai tahun 1950
+- C. Golongan tua berencana menyerahkan kemerdekaan Indonesia kembali kepada pemerintah Belanda
+- D. Keduanya sama-sama menginginkan kemerdekaan, tetapi berbeda pendapat mengenai **waktu dan cara** proklamasi (mekanisme PPKI guna mencegah pertumpahan darah vs proklamasi segera bebas dari pengaruh Jepang)
+- E. Golongan muda menuntut agar naskah proklamasi ditandatangani oleh Laksamana Maeda atas nama Kaisar Jepang
+
+**8.** Perhatikan pernyataan mengenai perubahan naskah **Proklamasi Kemerdekaan** dari tulisan tangan Ir. Soekarno (*klad*) ke versi ketikan Sayuti Melik (*autentik*):
+
+(1) Kata *"tempoh"* diubah menjadi *"tempo"*.
+
+(2) Frasa *"Wakil-wakil bangsa Indonesia"* diubah menjadi *"Atas nama bangsa Indonesia"*.
+
+(3) Penulisan tanggal *"Djakarta, 17 - 8 - '05"* (merujuk tahun 1905 akibat salah tulis) diubah menjadi *"Djakarta, hari 17 boelan 8 tahoen 05"*.
+
+(4) Kata *"seksama"* diubah menjadi *"saksama"* sesuai EYD pada saat pengetikan oleh Sayuti Melik.
+
+Pernyataan yang **tepat** sesuai fakta sejarah naskah autentik Proklamasi adalah...
+
+- A. (1) dan (2) saja
+- B. (1), (2), dan (3)
+- C. (2), (3), dan (4)
+- D. (1) dan (4) saja
+- E. Semua pernyataan benar
+
+**9.** Pada sidang **PPKI tanggal 22 Agustus 1945**, diputuskan pembentukan tiga lembaga strategis, yaitu KNIP, BKR, dan **PNI** sebagai partai tunggal negara. Tidak lama kemudian, rencana partai tunggal PNI tersebut dibatalkan dan digantikan sistem multipartai melalui Maklumat Pemerintah 3 November 1945. Alasan demokratis utama di balik pembatalan itu adalah...
+
+- A. Indonesia masih wajib mengikuti sistem kepartaian tunggal milik pemerintah militer Jepang
+- B. Keanggotaan PNI hanya dibuka bagi golongan keturunan Eropa di Jakarta
+- C. Seluruh kepala provinsi menolak pendirian lembaga KNIP dan BKR secara bersamaan
+- D. Belum adanya undang-undang dasar yang disahkan hingga akhir tahun 1949
+- E. Sistem partai tunggal bertentangan dengan prinsip demokrasi dan kebebasan berserikat, serta berpotensi memicu tudingan negara fasis dari dunia internasional
+
+**10.** Secara militer, pasukan TNI dalam **Serangan Umum 1 Maret 1949** hanya mampu menguasai Kota Yogyakarta selama kurang lebih enam jam sebelum kembali mundur ke luar kota. Meskipun demikian, peristiwa ini dipandang sebagai titik balik yang sangat menentukan dalam sejarah diplomasi RI karena...
+
+- A. Secara langsung memaksa Belanda menandatangani penyerahan Irian Barat pada hari yang sama
+- B. Berhasil menghancurkan seluruh armada angkatan laut Belanda di wilayah Indonesia timur
+- C. Membuktikan kepada dunia internasional (khususnya PBB) bahwa Republik Indonesia dan TNI masih eksis serta mampu melawan, sehingga memperkuat posisi tawar RI menjelang Roem–Royen dan KMB
+- D. Menghapus seluruh isi Perjanjian Linggarjati sehingga Yogyakarta langsung menjadi ibu kota RIS
+- E. Memicu mundurnya Presiden Soekarno dan pengalihan mandat permanen kepada Letkol Soeharto
+
+**11.** Perhatikan tabel hasil kesepakatan diplomasi berikut:
+
+- *Perjanjian P*: Pengakuan *de facto* RI atas **Jawa, Madura, dan Sumatra**.
+- *Perjanjian Q*: Wilayah RI menyempit di belakang **Garis van Mook**.
+- *Perjanjian R*: Pengembalian pemerintah RI ke Yogyakarta dan penghentian tembak-menembak.
+- *Perjanjian S*: Pengakuan kedaulatan RIS oleh Belanda, namun persoalan **Irian Barat** ditunda 1 tahun.
+
+Pasangan urutan nama perjanjian **P – Q – R – S** yang tepat secara kronologis adalah...
+
+- A. Renville – Linggarjati – KMB – Roem–Royen
+- B. Linggarjati – Renville – Roem–Royen – KMB
+- C. Linggarjati – Roem–Royen – Renville – KMB
+- D. Roem–Royen – Linggarjati – Renville – KMB
+- E. KMB – Renville – Linggarjati – Roem–Royen
+
+**12.** Periode **Demokrasi Liberal (1950–1959)** identik dengan instabilitas politik akibat jatuh-bangunnya tujuh kabinet dalam sembilan tahun. Namun, sejarah mencatat sejumlah capaian luar biasa pada masa tersebut, yakni penyelenggaraan **KAA Bandung (1955)**, pelaksanaan **Pemilu 1955**, dan lahirnya **Deklarasi Djuanda (1957)**. Pasangan kabinet penyelenggara ketiga peristiwa tersebut secara berurutan adalah...
+
+- A. Kabinet Natsir – Kabinet Wilopo – Kabinet Sukiman
+- B. Kabinet Burhanuddin Harahap – Kabinet Ali Sastroamidjojo I – Kabinet Djuanda
+- C. Kabinet Ali Sastroamidjojo II – Kabinet Sukiman – Kabinet Natsir
+- D. Kabinet Ali Sastroamidjojo I – Kabinet Burhanuddin Harahap – Kabinet Djuanda
+- E. Kabinet Djuanda – Kabinet Wilopo – Kabinet Burhanuddin Harahap
+
+**13.** Pada masa **Demokrasi Terpimpin (1959–1966)**, pemerintah memang berhasil menggulirkan operasi **Trikora** yang membuka jalan kembalinya Irian Barat ke pangkuan NKRI. Akan tetapi, dari sudut pandang demokrasi konstitusional, era ini mencatat penyimpangan serius terhadap kedaulatan rakyat, yaitu...
+
+- A. Penyelenggaraan pemilihan presiden secara langsung oleh seluruh rakyat Indonesia setiap lima tahun
+- B. Pemisahan tegas antara kewenangan kelembagaan TNI dan Polri melalui ketetapan MPR
+- C. Penyusunan Undang-Undang Dasar baru oleh Konstituante secara transparan hingga disahkan penuh
+- D. Penguatan independensi pers nasional dan penghapusan seluruh pembatasan partai politik
+- E. Pembubaran DPR hasil Pemilu 1955 (diganti DPR-GR), pemaksaan konsep Nasakom, serta pengangkatan Presiden Soekarno seumur hidup
+
+**14.** Kebijakan **fusi partai politik tahun 1973** pada masa Orde Baru yang meleburkan berbagai partai menjadi hanya tiga kekuatan politik (PPP, PDI, dan Golkar) secara historis dilatarbelakangi tujuan stabilitas politik guna mendukung pembangunan nasional. Namun, dampak negatif utama kebijakan tersebut terhadap kualitas demokrasi Indonesia adalah...
+
+- A. Menyempitnya ruang pluralisme aspirasi rakyat, lemahnya fungsi kontrol parlemen, dan terjadinya sentralisasi kekuasaan eksekutif selama puluhan tahun
+- B. Terjadinya pergantian kabinet rata-rata setiap enam bulan sekali akibat sistem parlementer ekstrem
+- C. Hilangnya keanggotaan Indonesia dari organisasi ASEAN dan PBB sepanjang era Orde Baru
+- D. Kegagalan total program swasembada pangan sejak 1973 hingga awal 1990-an
+- E. Pengambilalihan penuh seluruh proses pemilihan umum oleh Konstituante
+
+**15.** Gerakan **Reformasi 1998** yang dipicu krisis multidimensi mengusung enam agenda besar untuk menata ulang kehidupan berbangsa. Di antara paket perubahan berikut, kelompok capaian kelembagaan yang **seluruhnya** lahir sebagai buah era Reformasi adalah...
+
+- A. Berdirinya BPUPKI, pelaksanaan Konferensi Asia-Afrika, dan Deklarasi Djuanda
+- B. Penerapan sistem *Dwifungsi ABRI*, fusi tiga partai politik, dan program Repelita
+- C. Empat kali amandemen UUD 1945 (1999–2002), Pilpres langsung pertama (2004), pembentukan MK/DPD/KPK, pemisahan TNI–Polri, serta Perjanjian Damai Helsinki (2005)
+- D. Pembubaran RIS menjadi NKRI, Pemilu 1955 dua tahap, dan pemberlakuan UUDS 1950
+- E. Pelaksanaan Trikora, keluarnya Indonesia dari PBB, dan pengangkatan presiden seumur hidup
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **D** | 6 | **B** | 11 | **B** |
+| 2 | **B** | 7 | **D** | 12 | **D** |
+| 3 | **E** | 8 | **A** | 13 | **E** |
+| 4 | **A** | 9 | **E** | 14 | **A** |
+| 5 | **C** | 10 | **C** | 15 | **C** |
+
+1. **Jawaban: D.** Warisan Sriwijaya (kekuatan maritim Nusantara) dan Majapahit (cita-cita persatuan lintas pulau serta pesan toleransi *Sutasoma*) menjadi pijakan historis kesadaran kebangsaan Indonesia modern—bukan dorongan feodalisme (A) maupun ekspansionisme (C).
+2. **Jawaban: B.** **Eduard Douwes Dekker** (*Multatuli*) adalah mantan pejabat Belanda penulis ***Max Havelaar*** (1860) yang membongkar kekejaman Tanam Paksa. Sementara **Ernest Douwes Dekker** (*Danudirdja Setiabudi*) adalah tokoh pergerakan Indo-Eropa pendiri **Indische Partij** (1912) bersama Tjipto Mangunkusumo dan Ki Hadjar Dewantara.
+3. **Jawaban: E.** Meskipun implementasi **Trias van Deventer** (Irigasi, Edukasi, Emigrasi) dimanfaatkan untuk kepentingan ekonomi kolonial, akses pendidikan melahirkan **golongan terpelajar** pribumi (mahasiswa STOVIA, dll.) yang kemudian menjadi motor kebangkitan nasional.
+4. **Jawaban: A.** Pergerakan **pasca-1908** unggul karena sifatnya yang nasional/lintas daerah, memiliki struktur organisasi modern (jalur politik, pendidikan, pers), dan kaderisasi sehingga tidak runtuh meski tokoh utamanya ditahan atau dibuang.
+5. **Jawaban: C.** Penetapan Hari Ibu setiap **22 Desember** berasal dari momentum bersejarah **Kongres Perempuan Indonesia I** (22–25 Desember 1928) di Yogyakarta yang menyatukan berbagai organisasi perempuan dalam cita-cita kebangsaan.
+6. **Jawaban: B.** Meski dirancang untuk kepentingan perang Jepang, kaum nasionalis menggunakan **Putera** untuk menyemai kesadaran politik kemerdekaan di tengah rakyat, sementara **PETA** memberi pengalaman taktis serta melahirkan perwira pribumi yang menjadi tulang punggung TNI.
+7. **Jawaban: D.** Jebakan umum Rengasdengklok adalah mengira golongan tua "menolak merdeka". Faktanya kedua kubu sepakat Indonesia harus merdeka, hanya berbeda pada **cara dan waktunya**: golongan tua mengedepankan jalur PPKI untuk menghindari bentrokan berdarah dengan pasukan Jepang, sedangkan golongan muda menuntut proklamasi secepatnya tanpa campur tangan Jepang.
+8. **Jawaban: A.** Hanya **(1)** (*tempoh* → *tempo*) dan **(2)** (*Wakil-wakil bangsa Indonesia* → *Atas nama bangsa Indonesia*) yang benar. Pernyataan **(3)** salah karena `'05` bukan salah ketik 1905 melainkan merujuk **tahun Jepang Kōki/Sumera 2605**; pernyataan **(4)** salah karena dalam teks ketikan Sayuti Melik kata tersebut tetap tertulis ***seksama*** (bukan *saksama*).
+9. **Jawaban: E.** Usulan **PNI sebagai partai tunggal** hasil sidang PPKI 22 Agustus 1945 segera dibatalkan karena tidak sejalan dengan cita-cita demokrasi serta dikhawatirkan memunculkan citra negara fasis/otoriter bentukan Jepang di mata Sekutu, sehingga diganti **Maklumat 3 November 1945**.
+10. **Jawaban: C.** Makna utama **Serangan Umum 1 Maret 1949** terletak pada dampak **diplomatik dan politis**: membantah klaim propaganda Belanda di PBB bahwa RI dan TNI sudah lenyap, sehingga memaksa dunia internasional menekan Belanda ke meja perundingan.
+11. **Jawaban: B.** Urutan kronologis tepat: **Linggarjati** (tanda tangan 25 Mar 1947 — Jawa, Madura, Sumatra), **Renville** (17 Jan 1948 — Garis van Mook), **Roem–Royen** (7 Mei 1949 — pemulihan RI ke Yogya), dan **KMB** (pengakuan kedaulatan 27 Des 1949 — penundaan Irian Barat).
+12. **Jawaban: D.** Hafalan pasangan kabinet paling sering keluar di TWK: **KAA Bandung (1955)** = Kabinet **Ali Sastroamidjojo I**; **Pemilu 1955** = Kabinet **Burhanuddin Harahap**; **Deklarasi Djuanda (1957)** = Kabinet **Djuanda**.
+13. **Jawaban: E.** Penyimpangan Demokrasi Terpimpin yang paling mencolok adalah pemusatan kekuasaan eksekutif: pembubaran DPR hasil Pemilu 1955 dan pembentukan DPR-GR, penyatuan paksa ideologi Nasakom, serta pengangkatan presiden seumur hidup.
+14. **Jawaban: A.** Meskipun fusi 1973 menekan frekuensi pergantian kabinet, dampak strukturalnya adalah **penyempitan demokrasi**: aspirasi rakyat yang beragam dipaksa masuk ke tiga wadah, fungsi *check and balances* parlemen melemah, dan kekuasaan terkonsentrasi pada eksekutif.
+15. **Jawaban: C.** Seluruh poin pada opsi **C** adalah capaian langsung **era Reformasi**. Opsi A merupakan era Demokrasi Liberal; opsi B era Orde Baru; opsi D era 1950-an; dan opsi E era Demokrasi Terpimpin.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejaring Kerja — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Jejaring Kerja</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · Jejaring Kerja
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Tes Karakteristik Pribadi
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Jejaring Kerja
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Definisi, landasan hukum, nilai Kolaboratif, pendekatan Whole of Government (WoG), penanganan konflik kolaborasi, peta skor 1–5, 6 jebakan klasik, serta 15 latihan soal TKP beserta pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Dalam birokrasi modern, tidak ada unit kerja yang bisa mencapai target seorang diri. Jejaring kerja menuntut aparatur menanggalkan ego sektoral dan aktif mengintegrasikan kontribusi lintas pihak secara sah dan akuntabel.
+
+| **Landasan Hukum / Konsep** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **KepmenPANRB No. 674 Tahun 2026** (Lampiran I huruf F) | Menetapkan kisi-kisi TKP aspek **Jejaring Kerja** dengan tujuan *"mampu membangun dan memelihara kolaborasi"* demi tercapainya sasaran organisasi. |
+| **UU No. 20 Tahun 2023** tentang ASN (**Pasal 3 & Pasal 4**) | **Pasal 3** menetapkan nilai dasar ASN **BerAKHLAK** (berorientasi pelayanan, akuntabel, kompeten, harmonis, loyal, adaptif, **kolaboratif**). **Pasal 4** menjabarkannya dalam kode etik/perilaku, termasuk panduan nilai **Kolaboratif**. |
+| **SE MenPANRB No. 20 Tahun 2021** | Regulasi implementasi *Core Values* dan *Employer Branding* ASN **BerAKHLAK** (berlaku sejak 26 Agustus 2021) sebagai acuan budaya kerja kolaboratif instansi. |
+| **UU No. 30 Tahun 2014** tentang Administrasi Pemerintahan (**Pasal 35–37**) | Mengatur **bantuan kedinasan** atau kerja sama antar-Badan/Pejabat Pemerintahan guna kelancaran administrasi — dalam keadaan darurat, bantuan kedinasan wajib diberikan (**Pasal 36 ayat 3**). |
+
+## 2. Nilai Inti "Kolaboratif" & Pendekatan *Whole of Government* (WoG)
+
+### A. Tiga Panduan Perilaku Kolaboratif (Pasal 4 UU No. 20 Tahun 2023)
+
+1. **Memberi kesempatan kepada berbagai pihak untuk berkontribusi** — melibatkan rekan, lintas bidang, maupun mitra eksternal secara setara dalam proses perencanaan dan pengambilan keputusan.
+2. **Terbuka dalam bekerja sama untuk menghasilkan nilai tambah** — berbagi data/informasi yang sah, menerima kritik membangun, tidak menimbun pengetahuan (*information hoarding*), dan mau belajar dari perspektif pihak lain.
+3. **Menggerakkan pemanfaatan berbagai sumber daya untuk tujuan bersama** — menyatukan SDM, anggaran, sistem, atau jaringan keahlian lintas unit/instansi untuk menuntaskan masalah yang melampaui kapasitas satu unit.
+
+> **Kata kunci opsi skor tinggi:** kolaborasi, koordinasi lintas unit, komunikasi asertif, berbagi informasi sesuai aturan, forum kesepakatan formal, evaluasi internal, solusi *win-win*, mendukung keputusan bersama, memelihara kepercayaan (*trust*), memanfaatkan jejaring secara etis.
+>
+> **Kata kunci opsi skor rendah:** kerja sendiri (*one-man show*), ego sektoral, menyembunyikan informasi, bergosip/membicarakan di belakang, memotong prosedur karena kenalan, melompat ke atasan tanpa koordinasi awal, menyalahkan pihak lain, memutus hubungan kerja.
+
+### B. Pendekatan *Whole of Government* (WoG) & *Collaborative Governance*
+
+Dalam materi pelatihan ASN dan literatur administrasi publik, jejaring kerja diwujudkan melalui dua kerangka besar:
+
+- ***Whole of Government* (WoG):** pendekatan *interagency* yang menyatukan upaya kolaboratif pemerintahan lintas batas sektor untuk menghilangkan sekat sektoral (*silo mentality*) dalam kebijakan, program, dan layanan publik.
+- ***Collaborative Governance* (Ansell & Gash, 2008):** tata kelola kolaboratif yang melibatkan instansi pemerintah bersama pemangku kepentingan non-negara/lintas aktor dalam pengambilan keputusan formal berbasis konsensus. Tiga fondasi utamanya adalah **kepercayaan (*trust*)**, **kepemimpinan fasilitatif (*facilitative leadership*)**, serta **komitmen dan *outcome* bersama**.
+
+### C. Pembeda Kunci Antar-Aspek TKP (Agar Tidak Tertukar)
+
+| **Aspek TKP** | **Fokus Utama Penilaian** | **Contoh Situasi Pembeda** |
+| --- | --- | --- |
+| **Jejaring Kerja** *(Kolaboratif)* | Membangun relasi, koordinasi lintas unit/instansi, menyatukan sumber daya, mencapai target bersama. | Mengajak dinas mitra merumuskan mekanisme berbagi data resmi dan menyepakati peran kerja. |
+| **Sosial Budaya** *(Harmonis)* | Menghargai keragaman latar belakang (suku, agama, usia, budaya), empati sosial, dan suasana kondusif. | Menghormati kebiasaan ibadah/adat rekan baru dari daerah berbeda agar ia merasa diterima. |
+| **Pelayanan Publik** *(Berorientasi Pelayanan)* | Keramahan, ketepatan waktu, solusi bagi warga/masyarakat, perbaikan mutu layanan sesuai SOP. | Menangani komplain antrean warga secara empatik dan mencabut selebaran syarat lama. |
+| **Profesionalisme** *(Akuntabel & Kompeten)* | Disiplin, integritas kerja, penguasaan keahlian teknis, pemisahan urusan pribadi dan dinas. | Menolak tugas sampingan yang mengganggu tenggat resmi serta menjaga akurasi laporan kerja. |
+
+## 3. Ruang Lingkup & Pilar Operasional Jejaring Kerja
+
+Secara skenario soal, jejaring kerja selalu terbagi ke dalam dua lingkaran:
+
+- **Jejaring Internal:** kerja sama dengan sesama rekan satu tim, atasan/bawahan, dan lintas bidang/bagian di dalam satu instansi (mencairkan sekat antar-divisi).
+- **Jejaring Eksternal:** kemitraan dengan instansi pemerintah lain (antar-dinas/kementerian), BUMN, sektor swasta/vendor, perguruan tinggi/akademisi, media, hingga komunitas masyarakat.
+
+Empat pilar praktis yang konsisten diuji:
+
+1. **Inisiatif Membangun Relasi:** tidak pasif menunggu diajak; proaktif memetakan siapa pihak terkait dan bagaimana alur koordinasi mereka.
+2. **Komunikasi Terbuka & Asertif:** menyampaikan maksud dengan jelas, mau mendengar keberatan mitra tanpa defensif, dan menjaga kejelasan kesepakatan.
+3. **Berbagi Informasi & Sumber Daya:** transparan membagikan dokumen, data, atau keahlian yang memang berhak diakses demi keberhasilan kolektif — tetap dalam koridor kerahasiaan negara dan perlindungan data.
+4. **Manajemen Konflik Konstruktif:** meredam gesekan lewat dialog langsung sebelum meledak atau melebar ke pihak yang tidak relevan.
+
+## 4. Alur Menangani Konflik Kolaborasi & Etika Jaringan
+
+### A. Urutan Respons Ideal (Skor 5) Saat Terjadi Gesekan Tim / Lintas Unit
+
+1. **Tahan emosi & jangan bergosip** — hindari membicarakan masalah di belakang atau mempermalukan pihak lain di grup/rapat besar.
+2. **Lakukan dialog langsung / klarifikasi awal** — dengarkan kendala atau perspektif pihak lain secara setara untuk menemukan akar masalah (bukan langsung melapor ke atasan).
+3. **Evaluasi diri/internal** — perbaiki ego sektoral atau alur komunikasi dari sisi tim sendiri terlebih dahulu.
+4. **Rumuskan kesepakatan formal & solusi *win-win*** — sepakati pembagian peran, jadwal, atau format data yang jelas agar konflik serupa tidak terulang.
+5. **Eskalasi terukur hanya bila buntu** — libatkan atasan secara objektif apabila dialog lintas tim sudah ditempuh namun belum menemukan titik temu.
+
+### B. Batas Tegas: Jejaring Profesional vs Nepotisme
+
+Jejaring kerja **bukan** berarti memakai kedekatan personal untuk menerobos antrean, memotong prosedur pengadaan, atau membocorkan dokumen rahasia. Respons ideal selalu **menjaga integritas sekaligus menjaga hubungan** — menolak pelanggaran secara santun, menjelaskan prosedur resmi, dan tetap membuka ruang sinergi yang sah.
+
+## 5. Peta Skor 1–5 dan 6 Jebakan Klasik TKP Jejaring Kerja
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Kolaboratif + Solutif + Sistemik:** Aktif membangun/menjaga relasi, berdialog langsung, menggabungkan sumber daya lintas pihak, menghasilkan kesepakatan formal/perbaikan tata kelola, dan tetap patuh prosedur. |
+| **4** | **Koordinatif, tetapi Jangka Pendek / Kurang Tuntas:** Sudah mau membantu atau berkomunikasi secara baik, namun belum sampai pada perbaikan sistem, kesepakatan formal, atau pemetaan menyeluruh lintas pihak. |
+| **3** | **Moderat / Pasif / Terlalu Cepat Eskalasi:** Tidak merusak hubungan, tetapi hanya menjalankan batas minimal, bersikap menunggu, atau langsung melempar persoalan kecil ke atasan sebelum mencoba dialog langsung. |
+| **2** | **Kaku / Individualistis Ringan / Memutus Relasi:** Bekerja terkotak-kotak, enggan kompromi, menegur keras di depan umum, atau memutus komunikasi demi menghindari konflik. |
+| **1** | **Merusak Kepercayaan (*Trust*) / Melanggar Aturan:** Ego sektoral ekstrem, menyebarkan gosip, menimbun informasi untuk kepentingan pribadi, saling menyalahkan di depan pimpinan, atau memakai koneksi untuk kolusi/nepotisme. |
+
+### 6 Jebakan Klasik yang Sering Menjebak Peserta
+
+1. **Jebakan *One-Man Show* ("Biar Cepat, Saya Kerjakan Sendiri"):** Terlihat rajin dan berdedikasi, tetapi dalam Jejaring Kerja mengambil alih semua tugas tanpa komunikasi justru menggerus kolaborasi dan melatih ketergantungan.
+2. **Jebakan "Langsung Lapor Atasan":** Melompati tahap komunikasi/tabayun langsung kepada rekan atau unit mitra menurunkan skor (sering jatuh di skor 3).
+3. **Jebakan "Menjaga Pertemanan dengan Melanggar Prosedur":** Menolong teman lama memotong alur resmi bukan jejaring kerja, melainkan nepotisme/kolusi (skor 1).
+4. **Jebakan "Memblokir / Memutus Kontak":** Menolak nepotisme lalu memutus komunikasi selamanya memang menjaga integritas, tetapi menghancurkan jejaring potensial yang sebenarnya berguna untuk koordinasi resmi.
+5. **Jebakan "Cukup Pendekatan Personal":** Meredakan kemarahan mitra lewat obrolan pribadi itu baik (skor 4), tetapi jika tata kelola/struktur rapat tidak diperbaiki, konflik akan mudah berulang.
+6. **Jebakan "Sekadar Menerima Keputusan Rapat":** Ada perbedaan tipis antara *pasrah menerima* hasil voting (skor 3–4) vs *aktif mendukung penuh dan ikut memitigasi risiko* dari keputusan bersama (skor 5).
+
+## 6. Latihan 15 Soal TKP Jejaring Kerja
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Anda baru saja diterima bekerja dan hari ini merupakan hari pertama Anda bertugas di sebuah unit kerja baru yang memiliki keterkaitan tugas dengan beberapa bidang lain. Sikap Anda yang paling tepat adalah ...
+
+- A. Menunggu rekan-rekan kerja di ruangan menyapa dan memperkenalkan diri terlebih dahulu agar tidak terkesan terlalu agresif.
+- B. Fokus langsung mempelajari tumpukan berkas di meja kerja sendiri supaya tidak mengganggu konsentrasi rekan lain.
+- C. Berkenalan secukupnya dengan rekan satu meja yang duduk paling dekat untuk membantu adaptasi harian.
+- D. Berkenalan dengan seluruh rekan satu unit dan menanyakan secara aktif alur kerja serta budaya kerja di unit tersebut.
+- E. Berkenalan dengan rekan satu unit, mempelajari alur kerja internal, serta memetakan unit-unit lain yang sering berkoordinasi dengan bidang Anda agar kelancaran kerja sama terbangun sejak awal.
+
+**2.** Menjelang tenggat laporan triwulan, Anda menyadari satu rekan satu tim yang memegang bagian analisis data tampak kewalahan dan beberapa kali melewatkan jadwal pengecekan progres sehingga berpotensi menghambat penyelesaian laporan tim. Langkah terbaik yang Anda ambil adalah ...
+
+- A. Membicarakan kekhawatiran Anda dengan rekan-rekan lain di ruang istirahat agar tim bersiap apabila laporannya nanti terlambat.
+- B. Mengajak rekan tersebut berdiskusi secara langsung dan empatik untuk menanyakan kendalanya, lalu bersama-sama menata ulang pembagian tugas agar tenggat tim tetap tercapai.
+- C. Langsung melaporkan keterlambatan progres rekan tersebut kepada atasan agar segera diberi teguran atau pengganti.
+- D. Mengingatkan kembali rekan tersebut bahwa tenggat sudah sangat dekat dan menawarkan bantuan umum apabila ia sempat memintanya.
+- E. Diam-diam mengambil alih sebagian besar pekerjaan analisis datanya dan menyelesaikannya sendiri hingga larut malam tanpa memberi tahu yang bersangkutan.
+
+**3.** Unit kerja Anda mengelola basis data program yang ternyata sangat dibutuhkan oleh bidang lain untuk menyusun kebijakan intervensi tahun depan. Namun, sebagian rekan di tim Anda merasa keberatan berbagi karena khawatir data tersebut disalahgunakan atau mengurangi capaian eksklusif unit Anda. Sikap Anda adalah ...
+
+- A. Mendukung sikap tim untuk menolak permintaan tersebut karena setiap bidang harus menjaga batas data dan indikator kinerjanya sendiri.
+- B. Mengirimkan data yang diminta bidang lain secara langsung hari itu juga sesuai ketentuan tanpa merumuskan kesepakatan pengelolaan lanjutan.
+- C. Memberikan potongan data mentah seadanya tanpa verifikasi konteks agar permintaan bidang lain cepat gugur dan tidak merepotkan tim.
+- D. Menginisiasi koordinasi resmi antarbidang untuk menyepakati format, batasan akses, dan mekanisme berbagi data yang aman sesuai regulasi agar kedua unit sama-sama diuntungkan.
+- E. Mengarahkan bidang lain mengirim surat permohonan resmi berjenjang dan menunggu keputusan pimpinan tanpa membantu memfasilitasi penjajakan awal.
+
+**4.** Anda ditunjuk sebagai koordinator program kemitraan lintas dinas. Di pertengahan pelaksanaan, perwakilan dari instansi mitra mulai jarang hadir dalam rapat koordinasi karena merasa saran dan kebutuhan teknis mereka kurang didengar oleh tim internal Anda. Tindakan Anda yang paling tepat adalah ...
+
+- A. Mengadakan evaluasi internal tim untuk mengikis ego sektoral terlebih dahulu, lalu mengundang instansi mitra dalam forum koordinasi formal yang secara jelas mengintegrasikan peran dan masukan mereka ke dalam keputusan program.
+- B. Mengirimkan surat teguran resmi dari pimpinan instansi Anda kepada pimpinan instansi mitra agar perwakilannya kembali disiplin menghadiri rapat.
+- C. Mengabaikan ketidakhadiran mereka dan menuntaskan program sepenuhnya dengan sumber daya internal agar jadwal tidak molor.
+- D. Mengusulkan kepada pimpinan untuk mengganti instansi mitra tersebut dengan lembaga lain yang dinilai lebih kooperatif.
+- E. Menghubungi perwakilan instansi mitra secara personal untuk mendengarkan keluhan mereka, lalu menjadwalkan ulang rapat khusus membahas masukan mereka.
+
+**5.** Dalam rapat penetapan konsep kegiatan instansi, Anda mengajukan metode pelaksanaan yang sudah Anda siapkan dengan matang. Namun setelah berdiskusi panjang, mayoritas anggota tim memilih konsep alternatif dari rekan lain. Respons Anda adalah ...
+
+- A. Menerima hasil rapat dengan lapang dada dan tetap menjalankan bagian tugas yang dibebankan kepada Anda sesuai jadwal.
+- B. Merasa kecewa karena analisis Anda diabaikan, sehingga memilih bekerja seperlunya dan menyampaikan keluhan kepada rekan dekat seusai rapat.
+- C. Mendukung penuh keputusan bersama yang telah disepakati, berkontribusi aktif dalam pelaksanaannya, serta tetap memberi saran konstruktif guna meminimalkan potensi risiko pada konsep terpilih.
+- D. Menerima keputusan mayoritas secara lisan, namun dalam eksekusi tetap berusaha menyelipkan bagian besar konsep pribadi Anda agar tidak sia-sia.
+- E. Memilih diam sepanjang sisa rapat dan mengerjakan bagian tugas dengan inisiatif terbatas karena merasa gagasan Anda kurang dihargai.
+
+**6.** Seorang teman lama dari masa kuliah yang kini bekerja di perusahaan vendor menghubungi Anda secara pribadi. Ia meminta Anda membantu mempercepat proses verifikasi administrasi pengajuan perusahaannya atau memberikan bocoran kisi-kisi penilaian agar peluang menang lebih besar. Sikap Anda yang paling tepat adalah ...
+
+- A. Membantu mempercepat sedikit proses verifikasinya tanpa memberi tahu pihak lain demi menjaga hubungan persahabatan jangka panjang.
+- B. Menolak permintaannya secara tegas karena melanggar aturan dan langsung mengakhiri pembicaraan tanpa penjelasan tambahan.
+- C. Langsung memblokir nomor ponsel dan media sosialnya agar Anda terhindar dari risiko pelanggaran kode etik di kemudian hari.
+- D. Mengalihkan pesannya kepada rekan di tim pengadaan agar bukan Anda yang secara langsung memberikan penolakan.
+- E. Menolak permintaan tersebut secara santun dan tegas, menjelaskan bahwa seluruh proses berjalan objektif sesuai prosedur resmi, serta tetap menjaga hubungan baik untuk peluang kerja sama yang sah di masa mendatang.
+
+**7.** Terjadi keadaan darurat bencana banjir di wilayah perbatasan sehingga instansi penanganan kebencanaan membutuhkan bantuan dukungan data pemetaan fasilitas dan koordinasi logistik dari unit Anda secara cepat di luar jam rutin. Tindakan Anda yang paling sesuai dengan prinsip jejaring kerja adalah ...
+
+- A. Menyarankan pihak peminta agar menghubungi instansi teknis di tingkat pusat yang dinilai memiliki kewenangan lebih luas.
+- B. Segera berkoordinasi dengan pimpinan, mengerahkan data serta dukungan sumber daya relevan dalam koridor kewenangan secara cepat, dan mendokumentasikan koordinasi tersebut secara akuntabel.
+- C. Membagikan data yang sudah tersedia di meja Anda sebatas kemampuan pribadi tanpa mengoordinasikan dukungan lintas bidang lain di kantor.
+- D. Menolak permintaan bantuan tersebut karena tidak tercantum dalam sasaran kinerja tahunan unit kerja Anda.
+- E. Meminta instansi peminta melengkapi surat permohonan administratif resmi terlebih dahulu dan menunggu persetujuan penuh sebelum mengirimkan data awal.
+
+**8.** Instansi Anda baru menerapkan sistem manajemen dokumen digital terpadu. Beberapa rekan kerja senior dan pegawai baru di tim Anda masih kesulitan menyesuaikan diri sehingga alur kolaborasi dokumen lintas unit menjadi tersendat. Apa yang Anda lakukan?
+
+- A. Mengirimkan tautan buku panduan resmi dari pengembang aplikasi ke grup tim dan meminta setiap pegawai mempelajarinya secara mandiri.
+- B. Meluangkan waktu mendampingi satu rekan terdekat yang kebingungan hingga ia mampu mengoperasikan sistem dengan lancar.
+- C. Melaporkan kepada atasan bahwa adaptasi rekan-rekan tersebut lambat sehingga menghambat capaian target digitalisasi unit.
+- D. Menyusun panduan singkat langkah demi langkah yang mudah dipahami, mendampingi praktik mereka secara sabar dan setara, serta membuka sesi berbagi kecil agar kemampuan seluruh tim merata.
+- E. Mengambil alih proses pengunggahan dokumen milik rekan yang kesulitan agar alur kerja ke unit lain tidak tertahan minggu ini.
+
+**9.** Anda dipasangkan dalam satu tim proyek bersama seorang rekan senior yang terbiasa bekerja dengan pencatatan manual dan diskusi tatap muka panjang, sedangkan Anda terbiasa bekerja cepat melalui dokumen kolaborasi daring. Perbedaan ini mulai memperlambat ritme kerja. Langkah Anda adalah ...
+
+- A. Mengajak berdiskusi secara setara untuk menyinergikan kelebihan kedua cara kerja — misalnya ketelitian telaah rekan senior dengan kemudahan pelacakan digital — ke dalam kesepakatan alur kerja tim.
+- B. Membagi tugas secara terpisah sejak awal dan bekerja masing-masing sesuai kenyamanan sendiri agar tidak timbul perdebatan.
+- C. Berusaha menyesuaikan gaya komunikasi agar rekan senior nyaman dan mendengarkan pengalamannya terlebih dahulu sebelum menawarkan solusi jalan tengah.
+- D. Mengikuti seluruh pola kerja manual rekan senior demi menjaga kesopanan dan menghindari potensi ketegangan selama proyek berlangsung.
+- E. Menegaskan bahwa metode kerja digital lebih modern dan efisien sehingga tim harus beralih sepenuhnya menggunakan alat yang Anda rekomendasikan.
+
+**10.** Seorang rekan kerja satu tim kerap menahan informasi penting hasil rapat lintas unit dan baru membagikannya mendekati batas waktu agar tampak menjadi pihak yang paling menguasai proyek di hadapan atasan. Tindakan Anda yang paling konstruktif adalah ...
+
+- A. Mencari sendiri informasi tersebut melalui jalur unit lain tanpa perlu menyinggung pola perilaku rekan kerja Anda.
+- B. Langsung menyampaikan kebiasaan buruk rekan tersebut dalam rapat evaluasi besar agar ia merasa malu dan mau berubah.
+- C. Mengajaknya berdiskusi secara pribadi dengan tenang mengenai dampak keterlambatan informasi terhadap target tim, lalu mengusulkan repositori dokumentasi bersama agar seluruh anggota memiliki akses yang transparan.
+- D. Ikut menahan sebagian informasi hasil koordinasi bagian Anda agar posisi tawar Anda di mata atasan tidak kalah darinya.
+- E. Mengajak rekan tersebut berbicara baik-baik secara personal dan memintanya segera mengirimkan informasi rapat yang sedang dibutuhkan tim saat ini.
+
+**11.** Unit kerja Anda sedang menyusun rancangan program pemberdayaan UMKM daerah yang menyentuh langsung kepentingan masyarakat, komunitas lokal, dan akademisi. Agar program mendapat dukungan luas dan berkelanjutan, langkah terbaik Anda adalah ...
+
+- A. Mengundang hanya satu asosiasi mitra yang selama ini sudah akrab dengan pimpinan agar proses penyepakatan program cepat selesai.
+- B. Membuka forum konsultasi partisipatif yang melibatkan komunitas, akademisi, dan instansi terkait sejak tahap perencanaan, menampung masukan objektif, serta menyepakati peran masing-masing pihak secara jelas.
+- C. Menyebarkan kuesioner daring satu arah ke masyarakat tanpa menyelenggarakan diskusi bersama atau kejelasan tindak lanjut hasil survei.
+- D. Menyusun draf lengkap secara internal terlebih dahulu, kemudian mengundang perwakilan pemangku kepentingan dalam sesi sosialisasi guna mendengar tanggapan mereka.
+- E. Merancang dan menjalankan seluruh program secara tertutup oleh tim internal saja agar target anggaran cepat terserap tanpa banyak perdebatan.
+
+**12.** Terjadi kesalahpahaman nada bicara saat koordinasi tugas melalui grup pesan instan (*chat*) lintas unit sehingga diskusi mulai memanas dan saling menyindir antarperwakilan bidang. Sikap Anda sebagai bagian dari tim adalah ...
+
+- A. Menghubungi secara pribadi pihak yang berselisih untuk meluruskan maksud pesan masing-masing tanpa menindaklanjuti hasil kesepakatannya di grup.
+- B. Memilih diam dan menonaktifkan notifikasi grup sementara waktu hingga suasana mereda dengan sendirinya.
+- C. Membalas dengan kalimat tegas dan sedikit menyindir di grup agar perwakilan unit Anda tidak tampak mengalah begitu saja.
+- D. Menuliskan klarifikasi yang sangat panjang dan formal di grup agar seluruh anggota dapat membaca pembelaan tim Anda sekaligus.
+- E. Menenangkan percakapan di grup secara singkat dan profesional, mengalihkan pembahasan substansi ke panggilan atau pertemuan langsung, lalu membagikan rangkuman kesepakatan secara jernih kembali ke grup.
+
+**13.** Di jam makan siang, seorang rekan kerja mulai menyebarkan gosip yang belum terverifikasi tentang integritas salah satu pejabat di unit lain. Anda melihat cerita ini mulai memengaruhi rasa saling percaya dan membuat rekan-rekan enggan berkoordinasi dengan unit tersebut. Respons Anda adalah ...
+
+- A. Tidak ikut menyebarkan gosip, mengajak rekan tersebut berbicara empat mata untuk mengklarifikasi sumber faktanya secara objektif, serta mendorong budaya komunikasi langsung dan sehat demi menjaga kepercayaan antarunit.
+- B. Menegur keras rekan tersebut di depan kelompok makan siang agar ia jera dan tidak lagi merusak reputasi orang lain.
+- C. Menolak ikut larut dalam pembicaraan tersebut dan mengingatkan dengan sopan agar tim tidak berprasangka tanpa bukti yang jelas.
+- D. Meneruskan cerita tersebut kepada satu dua rekan kepercayaan di bidang Anda dengan alasan agar semua berhati-hati saat bekerja sama.
+- E. Mendengarkan saja tanpa menanggapi atau membantah karena tidak ingin dianggap ikut campur dalam urusan orang lain.
+
+**14.** Anda dipercaya menjadi salah satu pelaksana dalam dua proyek kolaborasi lintas unit sekaligus. Menjelang akhir bulan, kedua proyek tersebut sama-sama mempercepat tenggat dengan sumber daya staf yang terbatas. Tindakan Anda yang paling tepat adalah ...
+
+- A. Memprioritaskan proyek yang dipimpin oleh unit asal Anda sendiri dan menunda proyek dari unit lain tanpa pemberitahuan terlebih dahulu.
+- B. Berusaha menyelesaikan keduanya diam-diam dengan lembur tanpa menginformasikan keterbatasan waktu maupun potensi penurunan kualitas kepada kedua koordinator.
+- C. Menolak salah satu proyek dan menyerahkannya sepenuhnya kepada tim lain karena Anda merasa beban kerja terlalu berat.
+- D. Menginisiasi rapat koordinasi singkat antar-koordinator proyek bersama atasan untuk memetakan skala prioritas, menyinergikan sumber daya yang dapat dibagi, dan menyepakati jadwal realistis secara transparan.
+- E. Menghubungi kedua koordinator secara terpisah untuk menyampaikan kapasitas kerja tim saat ini dan meminta kelonggaran tenggat waktu.
+
+**15.** Hasil kajian kebijakan yang disusun bersama oleh tiga divisi ternyata mengandung kesalahan data penting saat dipaparkan kepada pimpinan. Dalam rapat evaluasi, suasana mulai tegang karena beberapa anggota saling menunjuk siapa yang paling bertanggung jawab. Sikap Anda adalah ...
+
+- A. Menyampaikan secara terbuka di depan pimpinan bahwa kesalahan murni bersumber dari divisi lain agar reputasi unit Anda tetap aman.
+- B. Segera menawarkan perbaikan untuk bagian teknis yang paling dekat dengan tugas Anda sambil menginformasikannya kepada rekan terkait.
+- C. Menempatkan kesalahan tersebut sebagai tanggung jawab kolektif tim, mengajak lintas divisi segera memetakan akar masalah dan melakukan perbaikan bersama, serta menyepakati pengecekan berlapis agar tidak terulang.
+- D. Menunggu ketua tim mengambil alih keputusan dan membagikan ulang tugas perbaikan setelah Anda menyampaikan kronologi secara jujur.
+- E. Menjelaskan bahwa data yang salah berasal dari tabel kiriman divisi sebelah sehingga sudah seharusnya mereka yang merevisi semuanya sendiri.
+
+## 7. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **E** | **B** | **D** | **A** | **C** | **E** | **B** | **D** | **A** | **C** | **B** | **E** | **A** | **D** | **C** |
+
+*(Target mandiri: 65–75 = sangat kuat; 58–64 = baik, fokus tajamkan pembeda skor 4 vs 5; di bawah 58 = latih ulang prinsip WoG, alur dialog, dan 6 jebakan klasik.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – A (2) – B (1)**
+
+- **E (5):** Inisiatif membangun jejaring baik internal maupun lintas unit yang relevan sejak hari pertama demi kelancaran koordinasi tugas.
+- **D (4):** Aktif berkenalan dan mempelajari alur kerja, namun masih terbatas pada lingkup unit sendiri.
+- **C (3):** Jejaring sangat sempit (hanya rekan terdekat).
+- **A (2):** Pasif menunggu orang lain memulai interaksi.
+- **B (1):** Individualistis dan menutup diri dari kerja sama tim.
+
+**2. Kunci: B | Urutan skor: B (5) – D (4) – C (3) – E (2) – A (1)**
+
+- **B (5):** Komunikasi langsung yang empatik diikuti **restrukturisasi pembagian beban bersama** agar tujuan tim tercapai dan hubungan tetap sehat.
+- **D (4):** Sudah berkomunikasi dan membuka peluang bantuan, tetapi belum menuntaskan akar masalah melalui pengaturan ulang tugas.
+- **C (3):** Eskalasi prematur ke atasan sebelum menempuh dialog langsung dengan rekan.
+- **E (2):** Terjebak pola *one-man show* tanpa komunikasi; tidak menyelesaikan persoalan tim jangka panjang.
+- **A (1):** Membicarakan rekan di belakang (*backstabbing*), merusak kepercayaan tim.
+
+**3. Kunci: D | Urutan skor: D (5) – B (4) – E (3) – C (2) – A (1)**
+
+- **D (5):** Mematahkan *silo mentality* secara aman dan berkelanjutan — menyepakati mekanisme resmi berbagi data lintas unit dengan solusi *win-win*.
+- **B (4):** Kooperatif dan sesuai ketentuan, tetapi bersifat jangka pendek karena tidak merumuskan tata kelola akses data bersama.
+- **E (3):** Terlalu birokratis dan pasif; menunggu instruksi penuh tanpa menjembatani koordinasi awal.
+- **C (2):** Berbagi informasi secara asal-asalan tanpa menjamin akurasi dan konteks bagi mitra.
+- **A (1):** Ego sektoral murni yang menghambat tujuan organisasi secara menyeluruh.
+
+**4. Kunci: A | Urutan skor: A (5) – E (4) – B (3) – D (2) – C (1)**
+
+- **A (5):** Penyelesaian struktural dan institusional — membenahi ego sektoral internal terlebih dulu lalu mengintegrasikan peran mitra dalam forum formal yang berkelanjutan.
+- **E (4):** Pendekatan personal-informal yang baik untuk meredakan situasi, tetapi belum memperbaiki tata kelola keputusan tim secara permanen.
+- **B (3):** Terlalu represif/kaku lewat surat teguran tanpa menggali akar keluhan mitra.
+- **D (2):** Mengakhiri kemitraan secara sepihak alih-alih membangun ulang kolaborasi.
+- **C (1):** Mengabaikan mitra dan berjalan sendiri (merusak prinsip *collaborative governance*).
+
+**5. Kunci: C | Urutan skor: C (5) – A (4) – D (3) – E (2) – B (1)**
+
+- **C (5):** Bukan sekadar menerima, melainkan memberi **dukungan aktif** dan kontribusi mitigasi risiko bagi keberhasilan keputusan bersama.
+- **A (4):** Menerima dan patuh menjalankan tugas pribadi, namun belum berkontribusi proaktif memikirkan penyempurnaan bersama.
+- **D (3):** Masih berfokus mempertahankan gagasan pribadi daripada menyukseskan keputusan kolektif.
+- **E (2):** Menarik diri dan membatasi inisiatif karena faktor emosional.
+- **B (1):** Tidak mendukung keputusan bersama dan memicu ketidakkompakan di luar forum.
+
+**6. Kunci: E | Urutan skor: E (5) – B (4) – D (3) – C (2) – A (1)**
+
+- **E (5):** Keseimbangan ideal dalam Jejaring Kerja: menjaga integritas/prosedur secara tegas sekaligus **memelihara relasi profesional** untuk kerja sama resmi.
+- **B (4):** Berintegritas dan patuh aturan, tetapi gaya komunikasi terlalu kaku dan kurang membuka ruang relasi resmi yang sehat.
+- **D (3):** Menghindar dari tanggung jawab komunikasi dengan melempar penolakan kepada rekan.
+- **C (2):** Menjaga integritas tetapi memutus jejaring secara tidak proporsional.
+- **A (1):** Penyalahgunaan hubungan/nepotisme yang mencederai integritas dan keadilan.
+
+**7. Kunci: B | Urutan skor: B (5) – C (4) – E (3) – A (2) – D (1)**
+
+- **B (5):** Menerapkan semangat *Whole of Government* dan prinsip **bantuan kedinasan darurat** (Pasal 36 ayat 3 UU 30/2014) secara cepat, terkoordinasi, berwenang, dan akuntabel.
+- **C (4):** Responsif membantu sebatas sumber daya pribadi, namun belum menggerakkan sinergi lintas bidang yang tersedia.
+- **E (3):** Kaku secara administratif sehingga menghambat penanganan kondisi darurat yang membutuhkan aksi cepat.
+- **A (2):** Melempar tanggung jawab ke lembaga lain saat unit sendiri memiliki kapasitas membantu.
+- **D (1):** Menolak kolaborasi lintas instansi karena terkotak oleh target sempit unit sendiri.
+
+**8. Kunci: D | Urutan skor: D (5) – B (4) – A (3) – E (2) – C (1)**
+
+- **D (5):** Kolaborasi berdampak sistemik — membangun panduan bersama, mendampingi setara, dan memperluas pemerataan kompetensi tim.
+- **B (4):** Peduli membantu rekan, tetapi jangkauannya masih terbatas pada satu orang terdekat.
+- **A (3):** Hanya mengandalkan distribusi materi mandiri tanpa memastikan tim benar-benar memahami.
+- **E (2):** Mengambil alih tugas tanpa transfer pengetahuan (membuat tim tetap bergantung).
+- **C (1):** Menyalahkan rekan ke atasan alih-alih membantu dan membina kolaborasi.
+
+**9. Kunci: A | Urutan skor: A (5) – C (4) – B (3) – D (2) – E (1)**
+
+- **A (5):** Menyatukan perbedaan perspektif menjadi **nilai tambah bersama** melalui kesepakatan alur kerja yang adil dan efektif.
+- **C (4):** Empatik dan komunikatif menyesuaikan diri, namun belum merumuskan integrasi metode secara formal.
+- **B (3):** Menghindari konflik dengan bekerja sendiri-sendiri (minim sinergi tim).
+- **D (2):** Pasif mengikuti tanpa berani menawarkan nilai tambah yang sebenarnya bermanfaat bagi tim.
+- **E (1):** Memaksakan kehendak pribadi dan mengabaikan pengalaman rekan.
+
+**10. Kunci: C | Urutan skor: C (5) – E (4) – A (3) – B (2) – D (1)**
+
+- **C (5):** Mengombinasikan dialog personal yang sopan dengan **perbaikan sistem berbagi informasi** (repositori bersama) agar masalah tidak terulang.
+- **E (4):** Berkomunikasi langsung dengan baik untuk kebutuhan saat ini, namun belum membangun solusi transparan jangka panjang.
+- **A (3):** Solusi memutar tanpa menyelesaikan akar hambatan kepercayaan di dalam tim.
+- **B (2):** Mempermalukan rekan di forum besar justru merusak iklim kerja sama tim.
+- **D (1):** Membalas dengan menimbun informasi — melanggengkan kompetisi tidak sehat dan egoisme.
+
+**11. Kunci: B | Urutan skor: B (5) – D (4) – C (3) – A (2) – E (1)**
+
+- **B (5):** Implementasi nyata *collaborative governance* — melibatkan berbagai pemangku kepentingan sejak awal dengan ruang kontribusi dan peran yang jelas.
+- **D (4):** Sudah membuka ruang tanggapan, tetapi keterlibatan terlambat karena draf selesai disusun sendiri secara internal.
+- **C (3):** Partisipasi satu arah tanpa dialog konstruktif maupun komitmen tindak lanjut.
+- **A (2):** Eksklusif dan bias karena hanya merangkul pihak yang sudah dekat.
+- **E (1):** Tertutup dan mengabaikan kebutuhan serta kontribusi pemangku kepentingan.
+
+**12. Kunci: E | Urutan skor: E (5) – A (4) – D (3) – B (2) – C (1)**
+
+- **E (5):** Cerdas meredam konflik komunikasi daring — memindahkan klarifikasi ke medium sinkron (telepon/tatap muka) lalu mengunci **kesepakatan tertulis** kembali ke grup.
+- **A (4):** Baik meredam gesekan secara personal, namun tidak mengembalikan kejelasan hasil kesepakatan kepada anggota grup lain.
+- **D (3):** Berpotensi memperpanjang debat teks di ruang publik grup meski berniat formal.
+- **B (2):** Pasif menghindar saat konflik tim perlu dimediasi.
+- **C (1):** Ikut memanaskan suasana dan memperburuk relasi lintas unit.
+
+**13. Kunci: A | Urutan skor: A (5) – C (4) – E (3) – B (2) – D (1)**
+
+- **A (5):** Aktif melindungi **modal kepercayaan (*trust*) lintas unit** melalui klarifikasi empat mata yang objektif dan dorongan komunikasi sehat.
+- **C (4):** Sikap positif dan santun menolak gosip di meja makan, namun belum mengambil langkah klarifikasi pribadi untuk mencegah penyebaran ulang.
+- **E (3):** Netral pasif; tidak memperkeruh tetapi juga tidak menjaga keutuhan relasi kerja.
+- **B (2):** Mengonfrontasi keras di depan umum dapat menimbulkan permusuhan baru.
+- **D (1):** Ikut menyebarkan rumor tak terverifikasi yang merusak kolaborasi antarunit.
+
+**14. Kunci: D | Urutan skor: D (5) – E (4) – B (3) – A (2) – C (1)**
+
+- **D (5):** Menggerakkan **pemanfaatan sumber daya dan penyelarasan prioritas lintas unit** secara transparan bersama atasan dan seluruh koordinator proyek.
+- **E (4):** Transparan mengomunikasikan kapasitas tim secara terpisah, namun belum mempertemukan para koordinator untuk menyinkronkan solusi.
+- **B (3):** Bekerja keras namun tidak komunikatif; menyembunyikan risiko tenggat dari mitra kolaborasi.
+- **A (2):** Mengutamakan ego unit sendiri dan mengorbankan kesepakatan lintas unit tanpa pemberitahuan.
+- **C (1):** Melepas tanggung jawab kolaborasi secara sepihak.
+
+**15. Kunci: C | Urutan skor: C (5) – B (4) – D (3) – E (2) – A (1)**
+
+- **C (5):** Puncak kematangan kolaborasi: mengambil **akuntabilitas bersama**, memperbaiki hasil lintas divisi secara kompak, dan menyusun pencegahan (verifikasi berlapis).
+- **B (4):** Responsif mengambil tanggung jawab teknis di bagian sendiri, namun belum mengoordinasikan penyempurnaan sistemik lintas divisi.
+- **D (3):** Jujur dan tidak menyalahkan, tetapi cenderung pasif menunggu arahan pimpinan.
+- **E (2):** Defensif dan terkotak-kotak sesuai sekat divisi (*silo mentality*).
+- **A (1):** Menyelamatkan reputasi sendiri dengan menyalahkan mitra di depan pimpinan (merusak *trust* kolaborasi).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Undang-Undang — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Tentang Undang-Undang</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Tentang Undang-Undang
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Wawasan Kebangsaan
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Tentang Undang-Undang
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Substansi undang-undang pokok &amp; sektoral (Edisi 2026) meliputi ketatanegaraan, birokrasi, pelayanan publik, HAM, keuangan negara, serta hukum pidana baru lengkap dengan 15 soal latihan HOTS dan pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print">
+          <a
+            href="../../../index.html#twk"
+            class="group block rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap: Substansi Undang-Undang Pokok & Sektoral (Edisi 2026)
+
+### 1. Tonggak Pembaruan Legislasi Nasional (2022–2026)
+
+Banyak soal TWK modern menjebak peserta dengan mencampuradukkan aturan lama dan aturan baru. Garis waktu berikut merangkum perubahan regulasi utama yang wajib dikuasai per Desember 2026:
+
+**UU Pelindungan Data Pribadi & UU ASN Baru — 2022–2023**
+
+**UU No. 27 Tahun 2022 (PDP)** menjadi payung hukum privasi data dengan sanksi pidana bagi penyalahgunaan data pribadi. Pada **31 Oktober 2023**, **UU No. 20 Tahun 2023 (ASN)** resmi menggantikan UU No. 5/2014.
+
+**UU ITE Baru, UU Desa, dan UU DKJ — 2024**
+
+Revisi kedua UU ITE lahir melalui **UU No. 1 Tahun 2024**. Pada **25 April 2024**, **UU No. 3 Tahun 2024** memperpanjang masa jabatan Kepala Desa menjadi 8 tahun, sementara **UU No. 151 Tahun 2024** mengubah UU No. 2 Tahun 2024 tentang Provinsi Daerah Khusus Jakarta (DKJ).
+
+**Hapus Presidential Threshold & Revisi UU TNI — Jan–Mar 2025**
+
+Pada **2 Januari 2025**, **Putusan MK No. 62/PUU-XXII/2024** menghapus syarat ambang batas pencalonan presiden (*presidential threshold*) dalam Pasal 222 UU No. 7 Tahun 2017. Kemudian disahkan **UU No. 3 Tahun 2025** yang merevisi UU No. 34 Tahun 2004 tentang TNI.
+
+**Berlakunya KUHP, KUHAP, dan Penyesuaian Pidana — 2 Januari 2026**
+
+**UU No. 1 Tahun 2023 (KUHP Nasional)**, **UU No. 20 Tahun 2025 (KUHAP Baru)**, dan **UU No. 1 Tahun 2026 (Penyesuaian Pidana)** mulai berlaku serentak. Ketiganya mengubah wajah hukum acara pidana, mencabut sebagian norma lama (termasuk mengubah Pasal 15 UU 12/2011 dan Pasal 238 UU 23/2014).
+
+**Putusan MK UU Polri & UU Eksekusi Pidana Mati — Nov–Des 2026**
+
+Pada **23 November 2026**, **Putusan MK No. 251/PUU-XXIV/2026** menyatakan **UU No. 5 Tahun 2026** (Perubahan Ketiga UU Polri) **cacat formil** dan memberi waktu perbaikan 1 tahun. Pada **17 Desember 2026**, Rapat Paripurna DPR mengesahkan **UU Tata Cara Pelaksanaan Pidana Mati** menggantikan Penpres No. 2 Tahun 1964.
+
+### 2. Pilar Ketatanegaraan, Pemilu, & Kekuasaan Kehakiman
+
+| **Undang-Undang** | **Poin & Pasal Kunci yang Sering Muncul di TWK** |
+| --- | --- |
+| **UU No. 48 Tahun 2009** *(Kekuasaan Kehakiman)* | Pelaksana kekuasaan kehakiman terdiri atas **Mahkamah Agung (MA)** beserta 4 lingkungan peradilan di bawahnya (**Umum, Agama, Militer, dan Tata Usaha Negara**) serta **Mahkamah Konstitusi (MK)** (Pasal 18–19). Peradilan berasaskan *sederhana, cepat, dan biaya ringan* (Pasal 2 ayat 4). **Komisi Yudisial (KY)** bukan pengadilan, melainkan lembaga pengawas eksternal perilaku hakim. **Eksekusi putusan:** perkara pidana dilaksanakan **jaksa**, sedangkan perkara perdata dilaksanakan **panitera dan juru sita** dipimpin ketua pengadilan. |
+| **UU No. 7 Tahun 2017** *(Pemilu)* jo. **Putusan MK No. 62/PUU-XXII/2024** | Melalui putusan yang diucapkan **2 Januari 2025**, MK menghapus ketentuan *presidential threshold* dalam **Pasal 222** karena dinilai membatasi hak konstitusional warga negara dan mereduksi fungsi rekrutmen partai politik peserta pemilu. |
+| **Hukum Acara Uji Formil di MK** *(Putusan MK 251/PUU-XXIV/2026)* | Permohonan **pengujian formil** UU diajukan paling lama **45 hari** sejak UU/Perppu diundangkan dalam Lembaran Negara RI. Dalam kasus **UU No. 5 Tahun 2026** tentang Perubahan Ketiga UU No. 2/2002 (Polri), MK menyatakan UU tersebut cacat formil dan memberi tenggat perbaikan **1 tahun**; jika tidak diperbaiki, UU menjadi inkonstitusional permanen dan ketentuan sebelumnya berlaku kembali. |
+
+### 3. Pilar Birokrasi, Desa, Pelayanan Publik, & Keterbukaan Informasi
+
+| **Undang-Undang** | **Poin & Angka Krusial (Wajib Hafal)** |
+| --- | --- |
+| **UU No. 20 Tahun 2023** *(ASN)* | Terdiri atas **14 bab dan 77 pasal** (mencabut UU No. 5/2014). Tidak lagi memisahkan istilah **PNS Pusat dan PNS Daerah**—keduanya disebut **Pegawai ASN** yang meliputi **PNS dan PPPK**. Pengaturan hak & kewajiban disetarakan bagi keduanya (termasuk jaminan pensiun dan hari tua). BUP Jabatan Manajerial: **60 tahun** (JPT utama/madya/pratama) dan **58 tahun** (administrator & pengawas). |
+| **UU No. 3 Tahun 2024** *(Perubahan Kedua UU Desa 6/2014)* | **Pasal 39:** Masa jabatan Kepala Desa menjadi **8 tahun** sejak pelantikan, paling banyak **2 kali** masa jabatan (berturut-turut atau tidak). Jika calon terdaftar hanya 1 orang, pendaftaran diperpanjang **15 hari**, lalu jika tetap 1 calon diperpanjang lagi **10 hari**, dan bila tetap 1 calon ditetapkan bersama BPD secara **musyawarah untuk mufakat**. |
+| **UU No. 23 Tahun 2014** *(Pemda)* & **UU No. 151 Tahun 2024** *(DKJ)* | Mengatur pembagian urusan pemerintahan pusat-daerah; ketentuan sanksi Perda pada **Pasal 238 UU 23/2014** turut disesuaikan oleh **UU No. 1 Tahun 2026**. Status Jakarta diubah dari UU 29/2007 melalui UU 2/2024 jo. **UU No. 151 Tahun 2024** tentang Provinsi Daerah Khusus Jakarta. |
+| **UU No. 25 Tahun 2009** *(Pelayanan Publik)* | **Pasal 4** menetapkan **12 asas**: kepentingan umum; kepastian hukum; kesamaan hak; keseimbangan hak dan kewajiban; keprofesionalan; partisipatif; persamaan perlakuan/tidak diskriminatif; keterbukaan; akuntabilitas; fasilitas dan perlakuan khusus bagi kelompok rentan; ketepatan waktu; serta kecepatan, kemudahan, dan keterjangkauan. Kerja sama tertentu penyelenggara dengan pihak lain maksimal **14 hari** dan **tidak boleh diulang**. Pengaduan wajib diputuskan paling lama **60 hari** sejak berkas lengkap. |
+| **UU No. 14 Tahun 2008** *(Keterbukaan Informasi Publik / KIP)* | Mengelompokkan informasi menjadi: wajib diumumkan **berkala (Pasal 9)**, **serta-merta (Pasal 10**, terkait ancaman hajat hidup orang banyak & ketertiban umum), tersedia setiap saat, dan **dikecualikan (Pasal 17**, melalui uji konsekuensi; kerahasiaan tidak permanen). **Pasal 22:** pemberitahuan tertulis paling lambat **10 hari kerja** (dapat diperpanjang **7 hari kerja**). Mediasi di Komisi Informasi: **14 hari kerja** (+ 1x perpanjangan **7 hari kerja**). **Jalur sengketa (Pasal 47):** tergugat Badan Publik Negara ke **PTUN**, Non-Negara ke **Peradilan Umum**. |
+
+### 4. Pilar Kewarganegaraan, HAM, & Keuangan Negara
+
+- **UU No. 12 Tahun 2006 (Kewarganegaraan RI):**
+  - Memadukan asas *ius sanguinis* (keturunan dari ayah **atau** ibu WNI), *ius soli* terbatas, dan **kewarganegaraan ganda terbatas** bagi anak hasil perkawinan campuran/kondisi tertentu.
+  - **Pasal 6:** Anak berkewarganegaraan ganda wajib memilih salah satu kewarganegaraannya paling lambat **3 tahun** setelah berusia **18 tahun** atau sudah kawin.
+  - **Pasal 9 (Syarat Naturalisasi):** Berusia minimal 18 tahun atau sudah kawin; tinggal di wilayah RI paling singkat **5 tahun berturut-turut** atau **10 tahun tidak berturut-turut**; sehat jasmani-rohani; berbahasa Indonesia serta mengakui Pancasila dan UUD 1945; tidak pernah dijatuhi pidana dengan ancaman penjara **1 tahun atau lebih**; tidak menjadi berkewarganegaraan ganda; berpekerjaan/berpenghasilan tetap; dan membayar uang pewarganegaraan ke Kas Negara.
+- **UU No. 39 Tahun 1999 (HAM) & UU No. 26 Tahun 2000 (Pengadilan HAM):**
+  - **Pasal 7 UU 26/2000** membatasi pelanggaran HAM berat pada dua kategori: **kejahatan genosida** (Pasal 8: bermaksud memusnahkan seluruh/sebagian kelompok bangsa, ras, etnis, atau agama) dan **kejahatan terhadap kemanusiaan** (Pasal 9: serangan meluas atau sistematik terhadap penduduk sipil).
+  - Pengadilan HAM **tidak berwenang** mengadili pelaku yang berumur di bawah **18 tahun** saat kejahatan dilakukan. Per 2 Januari 2026, sebagian ketentuan UU 26/2000 turut disesuaikan oleh berlakunya KUHP Nasional (UU No. 1/2023).
+- **UU No. 17 Tahun 2003 (Keuangan Negara):**
+  - Mengunci kaidah fiskal (*fiscal rule*) yang ketat: **defisit anggaran** dibatasi maksimal **3% terhadap PDB** dan **rasio utang** maksimal **60% terhadap PDB**.
+
+### 5. Pilar Hukum Pidana Baru, Korupsi, Keamanan, & Digital
+
+| **Undang-Undang** | **Substansi Baru & Titik Jebakan** |
+| --- | --- |
+| **UU No. 1 Tahun 2023** *(KUHP)* & **UU No. 20 Tahun 2025** *(KUHAP Baru)* | Menggeser paradigma dari retributif (pembalasan) ke korektif-restoratif dan non-perampasan kemerdekaan (pidana bersyarat tidak lagi dikenal, bergeser ke pidana pengawasan). Terobosan utama: **bukti elektronik** diakui sah; **keadilan restoratif** (Pasal 204 KUHAP); **pengakuan bersalah (*plea bargain*, Pasal 234 KUHAP)** untuk tindak pidana dengan ancaman penjara paling lama **7 tahun** sehingga dialihkan ke acara pemeriksaan singkat dengan hukuman **maksimal 2/3** dari ancaman maksimum; **pemaafan hakim (*rechterlijk pardon*, Pasal 54 KUHP & Pasal 246 KUHAP)** yaitu terdakwa dinyatakan bersalah tetapi tidak dijatuhi pidana; **pernyataan pembuka (*opening statement*, Pasal 210 ayat 1 KUHAP)**; penundaan panggilan saksi/ahli dibatasi paling banyak **2 kali** (Pasal 201 KUHAP); dan terdakwa diperiksa di akhir dengan hak sanggahan (*rebuttal*) penuntut umum (Pasal 210 ayat 9–10 KUHAP). |
+| **UU Tata Cara Pelaksanaan Pidana Mati** *(Disahkan DPR 17 Des 2026)* | Menggantikan aturan era lama **Penpres No. 2 Tahun 1964**. Tidak hanya mengatur eksekusi, tetapi juga **masa percobaan, pembinaan, pemeriksaan kesehatan terpidana, hingga mekanisme perubahan hukuman**. |
+| **UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001** *(Tipikor)* | **Pasal 12C:** Ancaman pidana bagi penerima gratifikasi **tidak berlaku** apabila penerima melaporkannya kepada KPK paling lambat **30 hari kerja** terhitung sejak tanggal diterimanya gratifikasi. |
+| **UU No. 3 Tahun 2025** *(Revisi UU 34/2004 TNI)* | **Pasal 47** memperluas jumlah kementerian/lembaga yang dapat diduduki prajurit TNI aktif dari 10 menjadi **14 kementerian/lembaga** (di luar daftar wajib mundur/pensiun). **Pasal 53** menyesuaikan batas usia pensiun menjadi **55 tahun** (bintara & tamtama), **58 tahun** (perwira hingga kolonel), dan **60 tahun** (perwira tinggi bintang 1). |
+| **UU No. 1 Tahun 2024** *(ITE)* & **UU No. 27 Tahun 2022** *(PDP)* | **Pasal 27A UU ITE** menegaskan pencemaran nama baik elektronik sebagai **delik aduan**. **Pasal 67 UU PDP** mengancam penyalahgunaan/pengungkapan data pribadi secara melawan hukum dengan penjara hingga **5 tahun** atau denda hingga **Rp5 miliar** bagi individu, sedangkan bagi **korporasi** sanksi dendanya dapat mencapai **10 kali** batas maksimum denda. |
+
+### 6. Daftar Cepat Jebakan Klasik TWK
+
+| **Jebakan Soal** | **Fakta Hukum yang Benar** |
+| --- | --- |
+| Menyamakan **KY** sebagai peradilan di bawah MA | **Salah.** 4 lingkungan peradilan di bawah MA hanya Umum, Agama, Militer, dan TUN; KY adalah pengawas eksternal perilaku hakim (UU 48/2009). |
+| Menyamakan batas waktu **gratifikasi** dengan **hari kalender** | **Salah.** Pasal 12C UU Tipikor menghitung **30 hari kerja**, bukan hari kalender. |
+| Mengira sengketa **UU KIP** selalu diselesaikan di PTUN | **Salah.** Hanya tergugat Badan Publik **Negara** ke PTUN; Badan Publik **Non-Negara** ke Peradilan Umum (Pasal 47 UU 14/2008). |
+| Menyamakan **naturalisasi biasa** dengan 5 tahun tidak berturut-turut | **Salah.** Syaratnya **5 tahun berturut-turut** *atau* **10 tahun tidak berturut-turut** (Pasal 9 UU 12/2006). |
+| Mengira **pemaafan hakim (*rechterlijk pardon*)** sama dengan putusan bebas | **Salah.** Pada pemaafan hakim, terdakwa tetap dinyatakan **bersalah**, tetapi tidak dijatuhi pidana (Pasal 54 KUHP & Pasal 246 KUHAP). |
+
+## II. 15 Soal Latihan HOTS Baru (Substansi UU & Pembaruan 2026)
+
+**1.** Dalam sengketa perdata yang telah berkekuatan hukum tetap mengenai pembagian warisan tanah, pihak yang kalah menolak menyerahkan objek sengketa secara sukarela. Sementara itu, di perkara lain, seorang terdakwa dinyatakan melanggar hukum pidana dengan putusan penjara. Berdasarkan **UU No. 48 Tahun 2009 tentang Kekuasaan Kehakiman**, pejabat pelaksana putusan pengadilan untuk masing-masing perkara tersebut adalah...
+
+- **A.** Keduanya dieksekusi oleh jaksa sebagai representasi tunggal negara dalam kekuasaan kehakiman.
+- **B.** Perkara perdata dilaksanakan oleh panitera dan juru sita dipimpin ketua pengadilan, sedangkan perkara pidana dilaksanakan oleh jaksa.
+- **C.** Perkara perdata dieksekusi oleh Komisi Yudisial, sedangkan perkara pidana dieksekusi oleh panitera.
+- **D.** Perkara perdata dieksekusi oleh Polri, sedangkan perkara pidana dieksekusi oleh hakim pemeriksa perkara.
+- **E.** Keduanya dilaksanakan langsung oleh Mahkamah Konstitusi selaku pengawal keadilan substantif.
+
+**2.** Salah satu perubahan penting bagi sistem demokrasi elektoral Indonesia menjelang pemilu nasional berikutnya lahir dari **Putusan MK No. 62/PUU-XXII/2024** yang diucapkan pada **2 Januari 2025**. Inti amar perubahan yang memengaruhi **UU No. 7 Tahun 2017 tentang Pemilu** adalah...
+
+- **A.** Menaikkan ambang batas parlemen (*parliamentary threshold*) menjadi 7% secara nasional.
+- **B.** Mewajibkan seluruh calon presiden berpasangan dengan kader dari dua partai koalisi berbeda.
+- **C.** Mengalihkan kewenangan penyelenggaraan Pemilu dari KPU kepada Mahkamah Agung.
+- **D.** Menghapus syarat ambang batas pencalonan presiden (*presidential threshold*) dalam Pasal 222 UU Pemilu.
+- **E.** Menetapkan batas maksimal masa jabatan anggota DPR selama dua periode berturut-turut.
+
+**3.** Pada **23 November 2026**, melalui **Putusan No. 251/PUU-XXIV/2026**, Mahkamah Konstitusi menyatakan pembentukan **UU No. 5 Tahun 2026** tentang Perubahan Ketiga atas UU Polri **cacat formil** dan memerintahkan perbaikan dalam tenggat **1 tahun**. Apabila DPR dan Pemerintah gagal menyelesaikan perbaikan hingga melewati batas waktu tersebut, akibat hukum yang berlaku adalah...
+
+- **A.** UU No. 5 Tahun 2026 menjadi inkonstitusional secara permanen dan ketentuan undang-undang sebelumnya kembali berlaku.
+- **B.** UU No. 5 Tahun 2026 otomatis sah penuh karena dianggap disetujui diam-diam oleh pengadilan.
+- **C.** Kewenangan pembentukan UU Polri dipindahkan sementara kepada Komisi Yudisial.
+- **D.** Presiden wajib mengganti seluruh isi UU Polri menggunakan Peraturan Menteri Koordinator.
+- **E.** Seluruh tindakan kepolisian selama tiga tahun terakhir otomatis batal demi hukum tanpa pengecualian.
+
+**4.** Seorang peserta seleksi mempertanyakan perbedaan hak kesejahteraan dan status antara PNS daerah dan PPPK instansi pusat setelah berlakunya **UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara**. Penjelasan paling tepat menurut UU tersebut adalah...
+
+- **A.** Istilah PNS Daerah tetap terpisah secara yuridis dan tidak berhak mendapatkan fasilitas digitalisasi manajemen ASN.
+- **B.** Hak jaminan pensiun dan hari tua hanya dikhususkan bagi PNS Pusat, sedangkan PPPK tidak pernah tercakup.
+- **C.** Hanya PNS yang digolongkan sebagai Pegawai ASN, sedangkan PPPK berstatus pegawai kontrak luar sistem.
+- **D.** Instansi daerah tetap diizinkan merekrut tenaga honorer baru secara bebas tanpa batas waktu penataan.
+- **E.** Istilah PNS Pusat dan PNS Daerah disatukan menjadi Pegawai ASN, serta hak dan pengakuan PNS maupun PPPK (termasuk jaminan pensiun dan hari tua) diatur setara.
+
+**5.** Menjelang pemilihan Kepala Desa setelah berlakunya **UU No. 3 Tahun 2024**, hanya terdapat **1 orang** bakal calon Kepala Desa yang mendaftar hingga batas akhir pendaftaran. Urutan mekanisme sah yang harus ditempuh panitia pemilihan sesuai UU Desa terbaru adalah...
+
+- **A.** Langsung membatalkan pemilihan selama 8 tahun penuh dan menunjuk Kepala Desa definitif tanpa musyawarah.
+- **B.** Menetapkan calon tunggal tersebut secara sepihak pada hari itu juga tanpa perpanjangan pendaftaran.
+- **C.** Memperpanjang masa pendaftaran 15 hari, lalu jika masih 1 calon memperpanjang kembali 10 hari, dan bila tetap 1 calon ditetapkan bersama BPD secara musyawarah untuk mufakat.
+- **D.** Memperpanjang masa pendaftaran selama 60 hari berturut-turut, lalu menyerahkan penunjukan penuh kepada Menteri Dalam Negeri.
+- **E.** Memilih pengganti secara acak dari daftar anggota BPD tanpa melibatkan panitia pemilihan desa.
+
+**6.** Sebuah dinas pelayanan perizinan ingin menjalin kerja sama tertentu dengan perusahaan swasta berbadan hukum Indonesia untuk menangani lonjakan antrean pembuatan kartu identitas sementara. Berdasarkan **UU No. 25 Tahun 2009 tentang Pelayanan Publik**, pembatasan waktu yang wajib dipatuhi atas kerja sama tertentu tersebut adalah...
+
+- **A.** Tidak boleh lebih dari 14 hari dan tidak boleh dilakukan pengulangan.
+- **B.** Boleh berlangsung hingga 1 tahun penuh dan diperpanjang otomatis tanpa pemberitahuan.
+- **C.** Wajib selesai paling lama 7 hari kerja, tetapi bebas diulang sepanjang anggaran tersedia.
+- **D.** Maksimal 60 hari kalender dengan syarat seluruh biaya tambahan dibebankan kepada masyarakat.
+- **E.** Tidak ada batas waktu sepanjang disetujui langsung oleh pengelola aplikasi pihak ketiga.
+
+**7.** Seorang peneliti mengajukan permohonan salinan laporan realisasi proyek infrastruktur ke sebuah Badan Publik Negara (kementerian) pada hari kerja Senin. Apabila informasi tersebut memerlukan waktu penelusuran tambahan dan permohonannya kemudian ditolak secara sepihak sehingga timbul sengketa informasi publik, ketentuan batas waktu respons awal (termasuk perpanjangan) dan jalur pengadilan lanjutan menurut **UU No. 14 Tahun 2008 (UU KIP)** adalah...
+
+- **A.** 7 hari kerja (+ perpanjangan 3 hari kerja); sengketa ke Pengadilan Niaga.
+- **B.** 14 hari kerja tanpa perpanjangan; sengketa ke Mahkamah Konstitusi.
+- **C.** 30 hari kalender (+ perpanjangan 15 hari); sengketa ke Pengadilan Negeri.
+- **D.** 10 hari kerja (+ perpanjangan 7 hari kerja); sengketa melawan Badan Publik Negara melalui PTUN.
+- **E.** 60 hari kerja tanpa pengecualian; sengketa wajib diputus langsung oleh DPR RI.
+
+**8.** Sebuah bendungan negara mengalami keretakan struktural serius akibat gempa sehingga berpotensi meluap dan mengancam keselamatan warga di sepanjang aliran sungai hilir. Kewajiban publikasi informasi oleh pengelola bendungan tersebut menurut **UU No. 14 Tahun 2008** termasuk dalam kategori...
+
+- **A.** Informasi yang wajib diumumkan secara berkala (Pasal 9).
+- **B.** Informasi yang wajib diumumkan secara serta-merta (Pasal 10).
+- **C.** Informasi yang dikecualikan secara permanen (Pasal 17).
+- **D.** Informasi internal rahasia negara yang tidak pernah boleh dibuka.
+- **E.** Informasi yang tersedia hanya jika pemohon mengajukan gugatan PTUN terlebih dahulu.
+
+**9.** Seorang warga negara asing ingin menjadi WNI melalui jalur pewarganegaraan (*naturalisasi*) biasa, dan di kasus lain terdapat anak hasil perkawinan campuran yang memiliki status kewarganegaraan ganda terbatas saat lahir. Ketentuan yang tepat menurut **UU No. 12 Tahun 2006 tentang Kewarganegaraan RI** adalah...
+
+- **A.** Syarat tinggal naturalisasi minimal 3 tahun berturut-turut, dan anak berkewarganegaraan ganda wajib memilih pada usia 25 tahun.
+- **B.** Syarat tinggal naturalisasi minimal 5 tahun tidak berturut-turut, dan anak berkewarganegaraan ganda bebas mempertahankan keduanya seumur hidup.
+- **C.** Syarat tinggal naturalisasi minimal 10 tahun berturut-turut, dan pemohon tetap boleh menyimpan paspor negara asalnya.
+- **D.** Pemohon naturalisasi cukup mampu berbahasa daerah tanpa harus mengakui UUD 1945 dan tanpa batas masa tinggal.
+- **E.** Syarat tinggal naturalisasi minimal 5 tahun berturut-turut atau 10 tahun tidak berturut-turut, serta anak berkewarganegaraan ganda wajib memilih paling lambat 3 tahun setelah berusia 18 tahun atau sudah kawin.
+
+**10.** Dalam perkara hukum internasional dan nasional, suatu tindakan kekerasan terorganisasi dilakukan dengan maksud **memusnahkan seluruh atau sebagian suatu kelompok etnis tertentu** melalui pemindahan paksa anak-anak kelompok tersebut ke kelompok lain. Ditinjau dari **UU No. 26 Tahun 2000 tentang Pengadilan HAM**, perbuatan tersebut dikualifikasikan sebagai...
+
+- **A.** Kejahatan terhadap keamanan lalu lintas sipil (diadili Pengadilan Lalu Lintas).
+- **B.** Tindak pidana ringan yang otomatis dapat diselesaikan melalui mediasi kelurahan.
+- **C.** Kejahatan genosida (Pasal 8 UU No. 26 Tahun 2000).
+- **D.** Kejahatan siber lintas negara berdasarkan Pasal 27A UU ITE.
+- **E.** Sengketa tata usaha negara yang menjadi wewenang eksklusif PTUN.
+
+**11.** Dalam rapat penyusunan RAPBN, pemerintah dan DPR memperdebatkan proyeksi selisih negatif antara pendapatan negara dan belanja negara serta akumulasi total pinjaman pemerintah terhadap nilai ekonomi nasional. Agar tetap mematuhi kaidah fiskal (*fiscal rule*) yang diatur dalam **UU No. 17 Tahun 2003 tentang Keuangan Negara**, batas maksimum defisit anggaran tahunan dan rasio utang pemerintah masing-masing adalah...
+
+- **A.** Defisit maksimal 5% dari PDB dan rasio utang maksimal 75% dari PDB.
+- **B.** Defisit maksimal 2% dari PDB dan rasio utang maksimal 40% dari PDB.
+- **C.** Defisit maksimal 10% dari PDB dan rasio utang maksimal 100% dari PDB.
+- **D.** Defisit maksimal 3% dari PDB dan rasio utang maksimal 60% dari PDB.
+- **E.** Tidak ada batas persentase numerik dalam UU Keuangan Negara karena bergantung pada kebijakan menteri semata.
+
+**12.** Setelah berlakunya **UU No. 1 Tahun 2023 (KUHP Nasional)** dan **UU No. 20 Tahun 2025 (KUHAP Baru)** per **2 Januari 2026**, seorang hakim memeriksa kasus pencurian bernilai sangat kecil oleh lansia miskin. Hakim menyimpulkan unsur tindak pidana **terbukti dan terdakwa bersalah**, namun dengan mempertimbangkan keadilan, ringannya perbuatan, serta keadaan pribadi pelaku, hakim memutuskan **tidak menjatuhkan pidana**. Jenis putusan baru yang digunakan hakim tersebut adalah...
+
+- **A.** Putusan bebas (*vrijspraak*) karena perbuatan dianggap tidak terbukti sama sekali.
+- **B.** Putusan pemaafan hakim (*rechterlijk pardon*) sesuai Pasal 54 KUHP Baru dan Pasal 246 KUHAP Baru.
+- **C.** Putusan lepas dari segala tuntutan hukum (*onslag*) karena pelaku belum berusia 18 tahun.
+- **D.** Putusan pidana bersyarat model lama sebagaimana diatur penuh dalam KUHP kolonial.
+- **E.** Putusan pencabutan hak politik melalui sidang Mahkamah Konstitusi.
+
+**13.** Seorang terdakwa dalam sidang pidana berdasarkan **KUHAP Baru (UU No. 20 Tahun 2025)** dijerat pasal dengan ancaman pidana penjara maksimal **6 tahun**. Secara sadar dan sukarela, terdakwa mengakui seluruh dakwaan penuntut umum sebelum sidang pembuktian penuh berlangsung. Mekanisme dan kompensasi pidana yang diatur dalam **Pasal 234 KUHAP Baru** untuk kondisi tersebut adalah...
+
+- **A.** Perkara otomatis dihentikan tanpa catatan hukum apa pun tanpa persetujuan hakim.
+- **B.** Terdakwa dipindahkan ke peradilan militer agar mendapat pengurangan masa tahanan setengahnya.
+- **C.** Perkara dapat dialihkan melalui pengakuan bersalah (*plea bargain*) ke acara pemeriksaan singkat dengan hukuman yang dijatuhkan tidak boleh melebihi 2/3 dari ancaman maksimum.
+- **D.** Hakim wajib menjatuhkan hukuman maksimal 100% ditambah denda ganda karena terdakwa mengakui perbuatannya.
+- **E.** Penuntut umum mencabut hak pendampingan advokat terdakwa selama sisa persidangan.
+
+**14.** Seorang pejabat pengelola barang dan jasa menerima parsel bernilai tinggi dari rekanan proyek tepat sehari setelah kontrak kerja ditandatangani. Merasa pemberian tersebut berhubungan dengan jabatan dan berpotensi melanggar ketentuan hukum, pejabat itu segera berinisiatif melaporkannya kepada KPK. Sesuai **Pasal 12C UU No. 20 Tahun 2001** (perubahan UU Tipikor), agar ancaman pidana gratifikasi tidak berlaku kepadanya, batas waktu paling lambat pelaporan tersebut adalah...
+
+- **A.** 30 hari kerja terhitung sejak tanggal diterimanya gratifikasi.
+- **B.** 60 hari kalender terhitung sejak proyek dinyatakan selesai 100%.
+- **C.** 7 hari kerja setelah pemeriksaan tahunan BPK selesai.
+- **D.** 14 hari kalender sejak rekanan menyerahkan kuitansi pembelian hadiah.
+- **E.** 1 tahun anggaran sejak laporan keuangan instansi disahkan DPR.
+
+**15.** Sebuah korporasi swasta terbukti secara sengaja dan melawan hukum mengumpulkan, memperjualbelikan, serta mengungkapkan data pribadi ratusan ribu pelanggannya untuk keuntungan komersial. Mengacu pada ketentuan sanksi **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (PDP)**, pemberatan ancaman pidana denda yang dapat dijatuhkan terhadap pelaku **korporasi** dibandingkan batas maksimum denda perseorangan adalah...
+
+- **A.** Hanya teguran tertulis tanpa ancaman pidana denda sama sekali.
+- **B.** Sama persis dengan denda perseorangan, yaitu maksimal Rp50 juta.
+- **C.** Paling tinggi 2 kali lipat dari batas maksimum denda perseorangan.
+- **D.** Paling tinggi 5 kali lipat dari batas maksimum denda perseorangan ditambah hukuman penjara bagi gedung kantor.
+- **E.** Dapat mencapai hingga 10 kali lipat dari batas maksimum denda pidana perseorangan.
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| **1** | **B** | **6** | **A** | **11** | **D** |
+| **2** | **D** | **7** | **D** | **12** | **B** |
+| **3** | **A** | **8** | **B** | **13** | **C** |
+| **4** | **E** | **9** | **E** | **14** | **A** |
+| **5** | **C** | **10** | **C** | **15** | **E** |
+
+**1. Jawaban: B**
+
+Berdasarkan **UU No. 48 Tahun 2009 tentang Kekuasaan Kehakiman**, pelaksanaan putusan pengadilan dalam **perkara pidana dilakukan oleh jaksa**, sedangkan pelaksanaan putusan **perkara perdata dilakukan oleh panitera dan juru sita dipimpin oleh ketua pengadilan**. KY hanya bertugas menjaga kehormatan serta mengawasi perilaku hakim secara eksternal (bukan eksekutor putusan).
+
+**2. Jawaban: D**
+
+Melalui **Putusan MK No. 62/PUU-XXII/2024** tanggal **2 Januari 2025**, MK menghapus ketentuan *presidential threshold* (ambang batas pencalonan presiden dan wakil presiden) dalam **Pasal 222 UU No. 7 Tahun 2017 tentang Pemilu** sehingga partai politik peserta pemilu memperoleh kesempatan yang adil dan setara dalam mengajukan pasangan calon.
+
+**3. Jawaban: A**
+
+Dalam **Putusan MK No. 251/PUU-XXIV/2026** (23 November 2026), MK menyatakan **UU No. 5 Tahun 2026** (Perubahan Ketiga UU Polri) **cacat formil** dan memberikan tenggat perbaikan **1 tahun** kepada pembentuk undang-undang. Apabila tidak diperbaiki dalam batas waktu tersebut, UU itu dinyatakan **inkonstitusional permanen** dan ketentuan UU sebelumnya kembali berlaku.
+
+**4. Jawaban: E**
+
+Sejak **UU No. 20 Tahun 2023 tentang ASN** berlaku (31 Oktober 2023, mencabut UU No. 5/2014), tidak ada lagi pembedaan istilah PNS Pusat dan PNS Daerah—semuanya disebut **Pegawai ASN** (mencakup **PNS dan PPPK**). Pengaturan hak dan kewajiban tidak dibedakan antara PNS dan PPPK, termasuk akses terhadap jaminan pensiun dan hari tua.
+
+**5. Jawaban: C**
+
+Menurut perubahan dalam **UU No. 3 Tahun 2024** tentang Desa, jumlah calon Kepala Desa minimal 2 orang. Jika hanya 1 calon terdaftar, panitia memperpanjang masa pendaftaran selama **15 hari**, lalu bila tetap 1 calon diperpanjang lagi **10 hari**, dan bila tidak bertambah juga maka panitia bersama BPD menetapkan calon terdaftar secara **musyawarah untuk mufakat**.
+
+**6. Jawaban: A**
+
+Berdasarkan **UU No. 25 Tahun 2009 tentang Pelayanan Publik**, kerja sama tertentu penyelenggara pelayanan publik dengan pihak lain (badan hukum Indonesia) dibatasi **tidak boleh lebih dari 14 hari dan tidak boleh dilakukan pengulangan**, serta tidak menambah beban bagi masyarakat. Angka 60 hari (opsi D) merupakan batas waktu penyelenggara memutus hasil pemeriksaan pengaduan sejak berkas lengkap.
+
+**7. Jawaban: D**
+
+Sesuai **Pasal 22 ayat (7) UU No. 14 Tahun 2008**, Badan Publik wajib menyampaikan pemberitahuan tertulis paling lambat **10 hari kerja** sejak diterimanya permintaan, dan dapat diperpanjang paling lambat **7 hari kerja**. Jika berlanjut menjadi sengketa informasi di pengadilan, **Pasal 47 UU KIP** menetapkan gugatan terhadap Badan Publik **Negara** diajukan ke **PTUN**, sedangkan Badan Publik Non-Negara ke Peradilan Umum.
+
+**8. Jawaban: B**
+
+**Pasal 10 ayat (1) UU No. 14 Tahun 2008** mewajibkan Badan Publik mengumumkan secara **serta-merta** suatu informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum. Keretakan bendungan yang mengancam keselamatan warga hilir adalah contoh klasik informasi serta-merta, bukan berkala (Pasal 9) apalagi dikecualikan (Pasal 17).
+
+**9. Jawaban: E**
+
+Menurut **Pasal 9 UU No. 12 Tahun 2006**, syarat tinggal pemohon pewarganegaraan (naturalisasi) di wilayah RI paling singkat **5 tahun berturut-turut** atau **10 tahun tidak berturut-turut**. Sementara menurut **Pasal 6 ayat (3)**, anak berkewarganegaraan ganda terbatas harus menyatakan memilih salah satu kewarganegaraan paling lambat **3 tahun** setelah berusia **18 tahun** atau sudah kawin.
+
+**10. Jawaban: C**
+
+**Pasal 8 UU No. 26 Tahun 2000 tentang Pengadilan HAM** mendefinisikan **kejahatan genosida** sebagai perbuatan yang dimaksudkan untuk menghancurkan atau memusnahkan seluruh atau sebagian kelompok bangsa, ras, etnis, atau agama—salah satu bentuk caranya adalah *memindahkan secara paksa anak-anak dari kelompok tertentu ke kelompok lain*. (Bandingkan dengan kejahatan terhadap kemanusiaan di Pasal 9 yang berwujud serangan meluas atau sistematik terhadap penduduk sipil.)
+
+**11. Jawaban: D**
+
+Kaidah fiskal yang diadopsi dalam **UU No. 17 Tahun 2003 tentang Keuangan Negara** menetapkan batas maksimum **defisit anggaran sebesar 3% terhadap PDB** dan **rasio utang pemerintah maksimal 60% terhadap PDB**.
+
+**12. Jawaban: B**
+
+Berlakunya **UU No. 1 Tahun 2023 (KUHP Baru)** dan **UU No. 20 Tahun 2025 (KUHAP Baru)** memperkenalkan **putusan pemaafan hakim (*rechterlijk pardon*)** dalam **Pasal 54 KUHP Baru dan Pasal 246 KUHAP Baru**, yaitu putusan yang menyatakan terdakwa **bersalah** namun **tidak dijatuhi pidana** dengan mempertimbangkan rasa keadilan dan kemanusiaan. Berbeda dengan putusan bebas (*vrijspraak*, tidak terbukti) dan lepas (*onslag*, terbukti tapi bukan tindak pidana).
+
+**13. Jawaban: C**
+
+**Pasal 234 KUHAP Baru (UU No. 20 Tahun 2025)** mengatur mekanisme **pengakuan bersalah (*plea bargain*)**: apabila terdakwa diancam pidana penjara **tidak melebihi 7 tahun** (sehingga ancaman 6 tahun memenuhi syarat) dan mengakui seluruh dakwaan secara sadar serta sukarela, penuntut umum dapat melimpahkan perkara ke acara pemeriksaan singkat. Atas pengakuan tersebut, hukuman yang dijatuhkan **tidak boleh melebihi 2/3 dari ancaman maksimum**.
+
+**14. Jawaban: A**
+
+Sesuai **Pasal 12C ayat (2) UU No. 20 Tahun 2001** (perubahan atas UU No. 31 Tahun 1999 tentang Tipikor), ancaman pidana gratifikasi tidak berlaku jika penerima melaporkannya kepada KPK paling lambat **30 hari kerja** sejak tanggal gratifikasi tersebut diterima.
+
+**15. Jawaban: E**
+
+Dalam **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (PDP)**, pelanggaran privasi data secara melawan hukum diancam pidana (misalnya Pasal 67 bagi perseorangan hingga 5 tahun penjara atau denda maksimal Rp5 miliar). Untuk pelaku berstatus **korporasi**, sanksi pidana terbatas pada pidana denda yang nilainya dapat dijatuhkan mencapai **hingga 10 kali** dari batas maksimum denda pidana perseorangan.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

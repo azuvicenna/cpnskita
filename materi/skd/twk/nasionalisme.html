@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nasionalisme — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Nasionalisme</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Nasionalisme
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Nasionalisme
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Pengertian dan teori asal-usul bangsa, bentuk-bentuk nasionalisme, pembeda konsep serumpun, sejarah pergerakan nasional, hingga 15 soal latihan HOTS beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK Nasionalisme
+
+### 1. Pengertian dan Teori Asal-Usul Bangsa
+
+Secara etimologis, istilah *nasionalisme* berasal dari bahasa Latin ***natio*** (*bangsa* atau *tempat kelahiran*). Secara substansial, nasionalisme adalah kesadaran dan paham kebangsaan yang menempatkan kesetiaan tertinggi masyarakat pada kedaulatan dan persatuan bangsa—menempatkan kepentingan bangsa di atas kepentingan pribadi atau golongan, **tanpa merendahkan martabat bangsa lain**.
+
+Lima teori kebangsaan yang paling sering diujikan di soal TWK:
+
+| **Tokoh / Teori** | **Inti Pemikiran** | **Kata Kunci Cepat** |
+| --- | --- | --- |
+| **Ernest Renan** (Prancis) | Bangsa lahir dari **kehendak batin untuk bersatu** (*le désir d'être ensemble*) karena kesamaan sejarah penderitaan dan cita-cita, bukan semata ras, bahasa, atau agama | *Kehendak bersatu / plebisit sehari-hari* (paling relevan bagi Indonesia) |
+| **Otto Bauer** (Austria) | Bangsa adalah kelompok manusia yang memiliki **persamaan karakter/perangai** akibat **persamaan nasib** (*Schicksalsgemeinschaft*) | *Persamaan nasib & karakter* |
+| **Friedrich Ratzel** (Jerman) | Bangsa terbentuk oleh dorongan persatuan akibat keterikatan dengan **tempat tinggal/geografis** | *Geopolitik & ruang hidup* |
+| **Hans Kohn** (Ceko-Amerika) | Nasionalisme menempatkan kesetiaan tertinggi individu kepada **negara kebangsaan** (*nation-state*); membedakan nasionalisme Barat (kewarganegaraan/rasional) dan Timur (etnis/kultural) | *Loyalitas tertinggi pada nation-state* |
+| **Benedict Anderson** | Bangsa merupakan **komunitas terbayang** (*imagined communities*): anggotanya tidak saling mengenal satu sama lain, tetapi membayangkan diri sebagai satu kesatuan (diperkuat media cetak/*print capitalism*) | *Komunitas terbayang* |
+
+### 2. Bentuk-Bentuk Nasionalisme
+
+- **Nasionalisme Kewarganegaraan (*Civic Nationalism*):** Keanggotaan dan legitimasi bangsa bertumpu pada kesetaraan status warga negara dan partisipasi politik dalam naungan konstitusi, tidak memandang ras, suku, atau agama. **Indonesia menganut model ini.**
+- **Nasionalisme Etnis (*Ethnic Nationalism*):** Identitas bangsa didasarkan pada ikatan darah, keturunan, bahasa ibu, atau asal-usul etnis yang sama.
+- **Nasionalisme Romantik / Organik / Identitas:** Menekankan ekspresi tradisi, mitologi, sastra, dan kekhasan historis suatu rakyat sebagai identitas nasional (kerap menjadi kelanjutan dari nasionalisme etnis).
+- **Nasionalisme Budaya (*Cultural Nationalism*):** Negara memperoleh kebenaran dari budaya bersama, bukan semata darah keturunan maupun sekadar status kewarganegaraan administratif.
+- **Nasionalisme Kenegaraan (*State Nationalism*):** Menempatkan pengabdian kolektif warga sebagai penopang kekuatan dan kedaulatan negara.
+- **Nasionalisme Agama (*Religious Nationalism*):** Identitas nasional ditopang oleh kesamaan keyakinan/agama bersama.
+
+### 3. Pembeda Nasionalisme dari Konsep Serumpun (Anti-Jebakan TWK)
+
+Banyak peserta terkecoh ketika soal menyajikan cerita pengorbanan atau kebanggaan lalu meminta membedakan istilah yang tepat:
+
+| **Konsep** | **Fokus / Ciri Utama** | **Contoh Kasus di Soal** |
+| --- | --- | --- |
+| **Nasionalisme** | Kesadaran satu bangsa, menjaga persatuan, kedaulatan, dan martabat negara | Membangun dialog lintas suku dan mendahulukan kepentingan nasional dalam kebijakan publik |
+| **Patriotisme** | Sikap **rela berkorban** nyata (tenaga, harta, jiwa) demi mempertahankan bangsa | Relawan medis/prajurit terjun langsung menyelamatkan warga di zona konflik atau bencana |
+| **Cinta Tanah Air** | Rasa bangga, memiliki, merawat, dan melestarikan kekayaan serta produk negeri | Merawat kelestarian lingkungan lokal dan bangga memakai karya UMKM Nusantara |
+| **Bela Negara** | Sikap dan tindakan terpadu menghadapi **ancaman** terhadap kedaulatan negara (fisik maupun nonfisik) | Mengikuti program Komcad atau menangkal serangan siber/disinformasi pemecah belah |
+| **Chauvinisme** | Mengagungkan bangsa sendiri secara ekstrem sembari merendahkan bangsa lain | Menganggap bangsa Indonesia ras paling unggul dan menghina negara tetangga |
+| **Primordialisme / Sukuisme** | Loyalitas sempit pada suku/daerah asal yang merugikan persatuan nasional | Memprioritaskan pelamar satu daerah asal dalam seleksi layanan publik |
+| **Kosmopolitanisme** *(ekstrem)* | Memandang semua manusia sebagai warga satu komunitas dunia dan meniadakan sekat kedaulatan bangsa | Menyerukan penghapusan identitas serta batas negara-bangsa |
+
+> **Prinsip Emas Nasionalisme Indonesia (Ir. Soekarno, 1 Juni 1945):** Nasionalisme Indonesia bukanlah nasionalisme sempit (*chauvinisme*), melainkan **sosio-nasionalisme** yang berakar pada kemanusiaan universal (*internasionalisme*). Seperti dikutip Soekarno: *"Internasionalisme tidak dapat hidup subur kalau tidak berakar di dalam buminya nasionalisme. Nasionalisme tidak dapat hidup subur kalau tidak hidup di dalam taman sarinya internasionalisme."*
+
+### 4. Faktor Pendorong Lahirnya Nasionalisme Indonesia
+
+- **Faktor Internal (dari dalam negeri):**
+    1. Kenangan kejayaan masa lalu (Kerajaan Sriwijaya dan Majapahit).
+    2. Penderitaan rakyat akibat kolonialisme berkepanjangan (tanam paksa, kerja rodi, dan diskriminasi hukum).
+    3. Lahirnya golongan terpelajar akibat kebijakan **Politik Etis** (*Trilogi van Deventer*: Irigasi, Edukasi, Emigrasi/Transmigrasi).
+    4. Kemajuan transportasi, telekomunikasi, **pers bumiputera** (seperti *Medan Prijaji* oleh Tirto Adhi Soerjo), serta bahasa Melayu sebagai *lingua franca*.
+- **Faktor Eksternal (dari luar negeri):**
+    1. Kemenangan **Jepang atas Rusia (1905)** yang meruntuhkan mitos keunggulan bangsa Barat atas bangsa Asia.
+    2. Masuknya paham-paham baru dari Barat (demokrasi, liberalisme, nasionalisme, sosialisme, hak asasi manusia).
+    3. Gelombang pergerakan nasional di negara Asia-Afrika: Revolusi Tiongkok 1911 (Sun Yat-sen), Kongres Nasional India (Mahatma Gandhi), Turki Muda (Mustafa Kemal Atatürk), dan pergerakan Filipina (José Rizal).
+    4. Gaung hak menentukan nasib sendiri (*self-determination*) pasca-Perang Dunia I.
+
+### 5. Sejarah Pergerakan Nasional Indonesia
+
+Budi Utomo — Kebangkitan Nasional
+
+20 Mei 1908
+
+Digagas dr. Wahidin Soedirohoesodo dan didirikan mahasiswa STOVIA (diketuai dr. Soetomo). Berfokus pada pendidikan dan kebudayaan (awal berdirinya bersifat Jawa-sentris). Tanggal ini ditetapkan sebagai **Hari Kebangkitan Nasional** melalui Keppres No. 316 Tahun 1959.
+
+Sarekat Dagang Islam hingga Sarekat Islam
+
+1911 – 1912
+
+Berawal dari **Sarekat Dagang Islam (SDI)** (cikal bakal 1905, diresmikan 1911 oleh K.H. Samanhudi di Solo untuk melindungi pedagang pribumi), lalu berkembang menjadi **Sarekat Islam (SI)** pada 1912 di bawah H.O.S. Tjokroaminoto sebagai organisasi massa berjangkauan lintas daerah pertama.
+
+Indische Partij — Organisasi Politik Pertama
+
+25 Desember 1912
+
+Didirikan **Tiga Serangkai** (Ernest Douwes Dekker, dr. Tjipto Mangunkusumo, dan Soewardi Soerjaningrat / Ki Hadjar Dewantara). Secara terbuka menuntut kemerdekaan penuh (*Indie los van Holland*) tanpa memandang etnis maupun agama. Pada 1913, Soewardi menulis kritik satir terkenal *Als ik eens Nederlander was* (*Seandainya Aku Seorang Belanda*).
+
+Taman Siswa — Jalur Pendidikan Nasional
+
+3 Juli 1922
+
+Didirikan Ki Hadjar Dewantara di Yogyakarta sebagai perlawanan kultural terhadap pendidikan diskriminatif kolonial, mengusung semboyan *Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani*.
+
+Perhimpunan Indonesia & Asas Nonkooperasi
+
+1925
+
+Evolusi dari *Indische Vereeniging* (1908) di Belanda menjadi **Perhimpunan Indonesia (PI)**. Dipelopori Moh. Hatta cs., PI memelopori penggunaan nama **"Indonesia"**, asas kemandirian (*self-help*), sikap nonkooperasi, serta diplomasi internasional lewat majalah *Indonesia Merdeka*.
+
+Kongres Pemuda I & II (Sumpah Pemuda)
+
+1926 – 1928
+
+**Kongres Pemuda I** (30 April – 2 Mei 1926, diketuai M. Tabrani) merintis gagasan nama *Bahasa Indonesia*. Puncaknya, **Kongres Pemuda II** (27–28 Oktober 1928, diketuai Soegondo Djojopoespito, sekretaris Moh. Yamin) melahirkan ikrar **Sumpah Pemuda** dan memperdengarkan lagu *Indonesia Raya* karya W.R. Supratman untuk pertama kalinya (dengan gesekan biola).
+
+Era Radikal (PNI) hingga Moderat (GAPI)
+
+1927 – 1939
+
+**PNI** (4 Juli 1927, Ir. Soekarno cs.) mengusung jalur nonkooperasi sebelum represi kolonial mendorong pergeseran ke strategi **kooperatif/moderat** lewat *Volksraad* pada 1930-an (**Parindra**, **Gerindo**). Pada 1939, **GAPI** (dipimpin M.H. Thamrin) menyuarakan tuntutan *"Indonesia Berparlemen"*.
+
+Konferensi Asia-Afrika (KAA) di Bandung
+
+18–24 April 1955
+
+Menandai wajah nasionalisme Indonesia yang berwawasan solidaritas dunia. Diprakarsai 5 negara (Indonesia, India, Pakistan, Burma, Ceylon) dan dihadiri 29 negara Asia-Afrika, melahirkan **Dasasila Bandung** sebagai tonggak perjuangan antikolonialisme dan politik luar negeri bebas aktif.
+
+### 6. Titik Balik Ikrar Persatuan: Membedah Teks Sumpah Pemuda 1928
+
+Perhatikan dengan cermat plakat reproduksi naskah **Poetoesan Congres Pemoeda-Pemoeda Indonesia** (27–28 Oktober 1928) berikut ini. Ada dua detail penting yang kerap menjadi jebakan TWK: pertama, pada butir **Ketiga**, teks tertulis ***"mendjoendjoeng bahasa persatoean, bahasa Indonesia"***—**bukan** *"berbahasa yang satu"* (artinya bahasa daerah tidak dihapus, melainkan tetap dihormati). Kedua, di bagian bawah tercantum **lima dasar persatuan** bangsa yang memperkokoh ikrar tersebut: ***Kemaoean, Sedjarah, Bahasa, Hoekoem Adat, dan Pendidikan dan Kepandoean***.
+
+### 7. Pengamalan Nasionalisme di Era Modern & Digital
+
+- **Politik & Pemerintahan:** Netralitas ASN, mengutamakan kepentingan nasional atas sentimen partai/kelompok, menolak politik identitas pemecah belah.
+- **Ekonomi:** Mendukung dan membina UMKM serta produk dalam negeri secara sehat berdasarkan daya saing dan kualitas (bukan boikot irasional yang bersumber dari kebencian terhadap negara asing).
+- **Ruang Digital:** Menyaring disinformasi dan ujaran kebencian bernuansa SARA, melindungi data nasional, serta memperkenalkan budaya Indonesia secara bermartabat di platform global.
+
+## II. 15 Soal Latihan HOTS TWK Nasionalisme
+
+**1.** Bangsa Indonesia terdiri atas ratusan suku, bahasa daerah, dan beragam agama yang hidup di ribuan pulau, namun tetap bersatu dalam satu negara kebangsaan. Fenomena ini paling tepat dijelaskan melalui teori kebangsaan **Ernest Renan**, karena...
+
+- A. Sebuah bangsa hanya dapat berdiri apabila seluruh penduduknya memiliki kesamaan keturunan darah dan ras tunggal
+- B. Ikatan kebangsaan lahir dari kehendak batin untuk bersatu akibat kesamaan sejarah penderitaan dan masa depan bersama
+- C. Persatuan nasional mustahil terwujud tanpa keseragaman bahasa ibu di setiap daerah sejak lahir
+- D. Keberadaan bangsa semata-mata ditentukan oleh luas batas geografis daratan yang tidak terputus lautan
+- E. Negara hanya sah diakui sebagai bangsa apabila penduduknya menganut satu sistem kepercayaan resmi
+
+**2.** Di antara faktor-faktor pendorong kebangkitan nasional Indonesia pada awal abad ke-20, peristiwa **eksternal** yang paling berperan mematahkan mitos superioritas bangsa Barat dan menumbuhkan rasa percaya diri bangsa-bangsa Asia adalah...
+
+- A. Berdirinya organisasi Budi Utomo di sekolah kedokteran STOVIA Batavia tahun 1908
+- B. Penerapan sistem tanam paksa oleh pemerintah kolonial Hindia Belanda di Pulau Jawa
+- C. Terbitnya surat kabar *Medan Prijaji* yang dikelola Tirto Adhi Soerjo di Bandung
+- D. Kemenangan Jepang atas Rusia dalam perang tahun 1905
+- E. Pelaksanaan Politik Etis akibat usulan balas budi dari golongan liberal Belanda
+
+**3.** Dibandingkan dengan Budi Utomo (1908) yang awalnya berfokus pada penguatan pendidikan dan budaya masyarakat Jawa, serta Sarekat Islam (1912) yang bermula dari penguatan ekonomi pedagang pribumi, keistimewaan utama **Indische Partij** (1912) dalam sejarah nasionalisme Indonesia adalah...
+
+- A. Menjadi organisasi politik pertama yang secara tegas menuntut kemerdekaan penuh (*Indie los van Holland*) tanpa memandang etnis maupun agama
+- B. Menjadi lembaga pendidikan swasta pertama yang didirikan khusus untuk kaum bangsawan pribumi di Yogyakarta
+- C. Mengusung strategi diplomasi parlementer secara damai melalui perwakilan resmi di Parlemen Belanda sejak awal berdirinya
+- D. Menolak keanggotaan golongan Indo-Eropa dan membatasi anggotanya hanya dari keturunan suku tertentu
+- E. Menjalankan program transmigrasi massal guna mendukung kebijakan kolonial Belanda di luar Jawa
+
+**4.** Pada tahun 1913, Soewardi Soerjaningrat (Ki Hadjar Dewantara) menulis artikel satir berjudul *Als ik eens Nederlander was* (*Seandainya Aku Seorang Belanda*) yang berujung pada pengasingannya. Nilai nasionalisme utama yang terkandung dalam tulisan tersebut adalah...
+
+- A. Ajakan agar bangsa Indonesia meninggalkan bahasa Melayu dan sepenuhnya beralih menggunakan bahasa Belanda
+- B. Dukungan terhadap perayaan 100 tahun kemerdekaan Belanda dari penjajahan Prancis menggunakan uang pajak rakyat Hindia Belanda
+- C. Desakan agar organisasi pergerakan lokal dibubarkan demi menjaga stabilitas keamanan pemerintah kolonial
+- D. Usulan penerapan sistem pemerintahan monarki absolut di wilayah Nusantara di bawah gubernur jenderal
+- E. Keberanian moral mengkritik ketidakadilan penjajahan dan menyuarakan kesetaraan hak untuk merdeka bagi bangsa sendiri
+
+**5.** Memasuki dekade 1930-an, sejumlah organisasi pergerakan seperti Parindra dan Gerindo menempuh jalur **kooperatif** dengan duduk di *Volksraad* dan membentuk **GAPI** yang menuntut *"Indonesia Berparlemen"*. Perubahan taktik dari era radikal 1920-an ini paling tepat dipahami sebagai...
+
+- A. Bukti bahwa para tokoh pergerakan era 1930-an telah melepaskan cita-cita Indonesia merdeka secara permanen
+- B. Penolakan total terhadap penggunaan bahasa Indonesia dalam rapat-rapat politik nasional
+- C. Penyesuaian strategi perjuangan agar gerakan kebangsaan tetap bertahan dan memiliki ruang di tengah represi keras pemerintah kolonial
+- D. Persetujuan resmi untuk menjadikan Hindia Belanda sebagai negara bagian tetap di bawah Kerajaan Belanda
+- E. Upaya menggantikan peran Perhimpunan Indonesia sebagai perwakilan militer di Eropa
+
+**6.** Dalam sebuah lomba orasi kebangsaan, seorang pembicara menyatakan bahwa sesuai bunyi ikrar ketiga Sumpah Pemuda 1928, seluruh bahasa daerah harus dilarang agar rakyat Indonesia hanya *berbahasa yang satu*, yakni bahasa Indonesia. Pelurusan historis dan konseptual yang paling tepat terhadap pernyataan tersebut adalah...
+
+- A. Pernyataan benar karena Sumpah Pemuda mewajibkan penghapusan bahasa daerah sejak 28 Oktober 1928
+- B. Bahasa Indonesia baru diusulkan pertama kali setelah kemerdekaan pada tahun 1950
+- C. Ikrar ketiga Sumpah Pemuda justru tidak pernah menyebut nama bahasa Indonesia
+- D. Redaksi asli ikrar ketiga berbunyi *menjunjung bahasa persatuan, bahasa Indonesia*, sehingga bahasa daerah tetap dihormati sebagai kekayaan budaya
+- E. Keputusan Kongres Pemuda II hanya berlaku bagi organisasi kepemudaan di Pulau Jawa dan Sumatra
+
+**7.** Di Indonesia, seorang warga keturunan Tionghoa, Papua, Sunda, maupun Arab sama-sama memiliki hak politik penuh untuk memilih, dipilih menjadi pejabat publik, serta dilindungi konstitusi secara setara. Hal tersebut membuktikan bahwa nasionalisme Indonesia dibangun di atas paradigma...
+
+- A. Nasionalisme kewarganegaraan (*civic nationalism*) yang bertumpu pada kesetaraan hak dan komitmen konstitusional
+- B. Nasionalisme etnis (*ethnic nationalism*) yang membatasi keanggotaan bangsa berdasarkan satu garis keturunan darah
+- C. Nasionalisme agama yang mewajibkan satu keyakinan resmi sebagai syarat memperoleh status warga negara
+- D. Chauvinisme budaya yang menempatkan satu tradisi daerah sebagai standar tertinggi bagi warga lain
+- E. Kosmopolitanisme ekstrem yang menghapuskan status kewarganegaraan nasional
+
+**8.** Pada sebuah pertandingan olahraga internasional, kelompok suporter Indonesia membentangkan spanduk dukungan bagi atlet nasional, berdiri tertib saat lagu kebangsaan negara lawan diputar, serta memberikan tepuk tangan atas sportivitas lawan meski tim Indonesia kalah. Sebaliknya, akun media sosial anonim melontarkan cemoohan bernada rasis kepada negara lawan. Perbandingan kedua sikap tersebut menunjukkan bahwa...
+
+- A. Sikap akun anonim lebih mencerminkan nasionalisme sejati karena membela harga diri bangsa tanpa kompromi
+- B. Sikap suporter mencerminkan nasionalisme sehat yang menjunjung kehormatan bangsa sekaligus menghormati martabat bangsa lain, sedangkan akun anonim terjebak dalam chauvinisme
+- C. Menghormati lagu kebangsaan negara lawan melanggar prinsip cinta tanah air dan kedaulatan nasional
+- D. Nasionalisme hanya boleh diwujudkan apabila tim nasional berhasil meraih medali emas
+- E. Sportivitas antarnegara merupakan bentuk pelemahan rasa kebangsaan di era globalisasi
+
+**9.** Cermati lima contoh perilaku berikut dalam lingkungan kerja pemerintahan:
+
+(1) Pegawai menolak pemberian parsel mewah dari vendor proyek agar penilaian tender tetap objektif.
+
+(2) Pejabat daerah mendahulukan pengangkatan kerabat sekampung dalam seleksi terbuka staf ahli.
+
+(3) Warga membuat konten yang merendahkan standar hidup dan budaya negara tetangga demi menaikkan sentimen kebangsaan.
+
+(4) Aktivis mendorong penghapusan seluruh batas teritorial negara Indonesia agar masyarakat cukup menjadi warga dunia tunggal.
+
+(5) Seorang aparatur menginisiasi kolaborasi pegawai lintas suku dan daerah untuk menyatukan pelayanan publik serta mendahulukan kepentingan persatuan bangsa di atas kepentingan kelompok.
+
+Perilaku yang paling murni mencerminkan nilai **nasionalisme** (bukan semata integritas, primordialisme, chauvinisme, atau kosmopolitanisme) adalah nomor...
+
+- A. (1)
+- B. (2)
+- C. (3)
+- D. (4)
+- E. (5)
+
+**10.** Seorang pengusaha muda memilih bermitra dengan pengrajin tenun lokal di Nusa Tenggara untuk memasok kebutuhan seragam kantornya, sembari tetap mengimpor mesin jahit berteknologi tinggi yang belum dapat diproduksi di dalam negeri agar usahanya berdaya saing global. Sikap ini mencerminkan wujud nasionalisme ekonomi yang tepat karena...
+
+- A. Menolak secara total seluruh bentuk perdagangan dan alih teknologi dari luar negeri
+- B. Bergantung sepenuhnya pada produk jadi impor untuk menekan biaya operasional
+- C. Memprioritaskan penguatan dan keberdayaan produsen dalam negeri secara rasional tanpa bersikap anti-asing
+- D. Menggunakan sentimen kedaerahan untuk melarang pengrajin dari provinsi lain ikut berdagang
+- E. Mengabaikan standar mutu produk lokal demi menonjolkan simbolisme semata
+
+**11.** Ketika terjadi bencana gempa besar di suatu provinsi di timur Indonesia, jutaan warga di Sumatra dan Kalimantan yang tidak memiliki hubungan keluarga dan belum pernah mengenal korban secara pribadi turut merasakan duka mendalam serta segera menggalang bantuan melalui berita yang mereka ikuti bersama. Realitas ikatan batin ini selaras dengan konsep kebangsaan...
+
+- A. Nasionalisme biologis berbasis kesamaan genetik semata
+- B. *Imagined communities* (komunitas terbayang) menurut Benedict Anderson
+- C. Geopolitik *Lebensraum* yang menuntut perluasan wilayah negara
+- D. Integrasi koersif yang digerakkan oleh ancaman hukuman penguasa
+- E. Primordialisme tertutup berbasis ikatan kesukuan lokal
+
+**12.** Di tengah arus globalisasi digital, seorang pemengaruh muda mengajak pengikutnya melupakan sejarah perjuangan bangsa dan menganggap identitas sebagai warga Indonesia sudah usang karena setiap orang seharusnya cukup tunduk pada aturan komunitas global tunggal tanpa batas negara. Pandangan tersebut keliru secara kebangsaan karena bergeser ke arah...
+
+- A. Nasionalisme kewarganegaraan
+- B. Patriotisme konstruktif
+- C. Cinta tanah air rasional
+- D. Integrasi normatif
+- E. Kosmopolitanisme ekstrem yang menegasikan kedaulatan dan identitas nasional
+
+**13.** Penyelenggaraan Konferensi Asia-Afrika (KAA) di Bandung tahun 1955 yang diprakarsai Indonesia dan melahirkan Dasasila Bandung menjadi bukti nyata penerapan visi kebangsaan Indonesia, yakni...
+
+- A. Ambisi ekspansionis Indonesia untuk menguasai negara-negara bekas jajahan di kawasan Asia-Afrika
+- B. Upaya membentuk pakta pertahanan militer baru yang berpihak secara eksklusif kepada salah satu blok Perang Dingin
+- C. Pengabaian terhadap masalah dalam negeri demi mengejar pengakuan simbolis di tingkat dunia
+- D. Keterpaduan antara nasionalisme dan internasionalisme yang memperjuangkan kemerdekaan serta perdamaian dunia
+- E. Penolakan Indonesia untuk menjalin kerja sama diplomatik dengan seluruh negara di luar Asia
+
+**14.** **Perhimpunan Indonesia (PI)** di Belanda pada tahun 1925 memegang peranan penting dalam memodernisasi gerakan kebangsaan Nusantara sebelum puncak Sumpah Pemuda. Salah satu kontribusi strategis utama PI adalah...
+
+- A. Memopulerkan identitas politik "Indonesia", prinsip *self-help*/nonkooperasi, serta menggalang opini internasional melalui majalah *Indonesia Merdeka*
+- B. Memimpin perlawanan bersenjata terbuka menggunakan senjata api melawan pemerintah kerajaan di Amsterdam
+- C. Mengusulkan penggabungan seluruh organisasi pemuda Indonesia ke dalam partai politik resmi pemerintah Belanda
+- D. Memperjuangkan kembalinya sistem kesultanan terpisah di setiap pulau tanpa pemerintahan pusat
+- E. Mengubah nama Batavia menjadi Jakarta melalui sidang parlemen kolonial tahun 1925
+
+**15.** Menjelang pemilihan umum, seorang pegawai ASN membagikan ulang sebuah artikel provokatif bernada kebencian antaretnis di akun media sosial pribadinya dengan alasan tindakan itu dilakukan di luar jam kerja sebagai hak kebebasan berekspresi. Berdasarkan nilai dasar nasionalisme dan etika kebangsaan, evaluasi paling tepat terhadap tindakan tersebut adalah...
+
+- A. Dapat dibenarkan sepenuhnya karena unggahan dilakukan menggunakan perangkat pribadi di luar jam dinas
+- B. Wajar dilakukan selama narasi tersebut mendapatkan dukungan mayoritas pengikut media sosialnya
+- C. Tidak tepat, karena kebebasan berekspresi harus diimbangi tanggung jawab menjaga persatuan bangsa dan netralitas terhadap sentimen pemecah belah
+- D. Baru melanggar nilai nasionalisme apabila unggahan tersebut menyebabkan kerusuhan fisik berskala nasional
+- E. Sesuai dengan semangat demokrasi karena memicu persaingan terbuka antargolongan etnis
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **B** | 6 | **D** | 11 | **B** |
+| 2 | **D** | 7 | **A** | 12 | **E** |
+| 3 | **A** | 8 | **B** | 13 | **D** |
+| 4 | **E** | 9 | **E** | 14 | **A** |
+| 5 | **C** | 10 | **C** | 15 | **C** |
+
+1. **Jawaban: B.** **Ernest Renan** menekankan bahwa bangsa terbentuk karena *kehendak bersama untuk bersatu* (*le désir d'être ensemble*) yang lahir dari kesamaan sejarah dan cita-cita masa depan, bukan semata faktor darah, bahasa, agama, ataupun geografi (opsi A, C, D, dan E).
+2. **Jawaban: D.** **Kemenangan Jepang atas Rusia (1905)** merupakan faktor **eksternal** kunci yang meruntuhkan anggapan bahwa bangsa Barat tak terkalahkan. Opsi A, B, C, dan E tergolong faktor **internal** dari dalam Hindia Belanda.
+3. **Jawaban: A.** **Indische Partij** (Tiga Serangkai) tercatat sebagai **organisasi politik pertama** yang secara terbuka menuntut kemerdekaan penuh (*Indie los van Holland*) bagi seluruh penghuni Hindia tanpa sekat suku maupun agama. Budi Utomo (B) awalnya Jawa-sentris dan bergerak di pendidikan/budaya.
+4. **Jawaban: E.** Artikel satir *Als ik eens Nederlander was* menyindir keras paradoks Belanda yang hendak merayakan kebebasan dari Prancis sementara menjajah rakyat Hindia Belanda—cermin keberanian moral menentang penindasan dan menuntut kesetaraan hak berbangsa.
+5. **Jawaban: C.** Pergeseran ke jalur kooperatif (Parindra, Gerindo, GAPI dengan tuntutan *"Indonesia Berparlemen"*) bukanlah menyerah pada penjajah, melainkan **strategi adaptif** menjaga kesinambungan gerakan kebangsaan di tengah penangkapan dan pembuangan tokoh-tokoh nonkooperatif.
+6. **Jawaban: D.** Ini jebakan klasik teks **Sumpah Pemuda**. Bunyi asli butir ketiga *Poetoesan Congres Pemoeda-Pemoeda Indonesia* adalah ***"mendjoendjoeng bahasa persatoean, bahasa Indonesia"***—bukan menyeragamkan atau menghapus bahasa daerah.
+7. **Jawaban: A.** Kesetaraan hak politik dan perlindungan hukum bagi setiap warga negara tanpa memandang asal-usul etnis atau keturunan merupakan ciri khas **nasionalisme kewarganegaraan (*civic nationalism*)**.
+8. **Jawaban: B.** Nasionalisme yang sehat menjaga harga diri bangsa sendiri sambil tetap menghormati martabat bangsa lain. Sebaliknya, merendahkan dan menghina negara lain telah bergeser menjadi **chauvinisme**.
+9. **Jawaban: E.** Cermati pemisahannya: (1) adalah **integritas** (antikorupsi/objektivitas), (2) adalah **primordialisme negatif/nepotisme**, (3) adalah **chauvinisme**, (4) adalah **kosmopolitanisme ekstrem**. Maka perilaku yang murni memancarkan **nasionalisme** adalah nomor **(5)**.
+10. **Jawaban: C.** Nasionalisme ekonomi bukan berarti mengisolasi diri secara irasional (*xenofobia*), melainkan mengutamakan penguatan UMKM dan produksi lokal secara berdaya saing sambil tetap memanfaatkan teknologi/kerja sama global yang dibutuhkan.
+11. **Jawaban: B.** **Benedict Anderson** menjelaskan bangsa sebagai ***imagined communities***: para anggotanya mustahil mengenal seluruh sesama warga secara langsung, namun media dan kesadaran bersama membangun ikatan solidaritas seolah satu komunitas senasib.
+12. **Jawaban: E.** **Kosmopolitanisme ekstrem** mendorong peleburan batas negara-bangsa demi identitas global tunggal hingga menggerus rasa memiliki serta kedaulatan tanah air sendiri.
+13. **Jawaban: D.** **KAA Bandung 1955** dan **Dasasila Bandung** menerjemahkan visi *sosio-nasionalisme* Indonesia: membela kemerdekaan bangsa-bangsa terjajah sekaligus memperjuangkan perdamaian dunia secara bebas aktif—bukan membentuk blok militer atau bersikap ekspansionis.
+14. **Jawaban: A.** Melalui **Perhimpunan Indonesia** dan majalah *Indonesia Merdeka*, kaum terpelajar di Belanda (seperti Moh. Hatta cs.) menggaungkan identitas politik *"Indonesia"*, prinsip *self-help*/nonkooperasi, dan diplomasi ke forum internasional.
+15. **Jawaban: C.** Kebebasan berekspresi tidak bersifat mutlak hingga merusak persatuan bangsa. Terlebih bagi seorang ASN, tindakan menyebar ujaran kebencian bernuansa etnis bertentangan dengan nilai nasionalisme, etika ruang digital, serta mandat perekat bangsa (terlepas dari dilakukan di luar jam dinas atau belum menimbulkan kerusuhan).
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NKRI — TWK · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#twk"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TWK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#twk" class="hover:text-[#0F1E25] hover:underline">TWK</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">NKRI</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TWK · Materi
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Pilar Negara
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        NKRI
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Hakikat dan unsur negara, landasan hukum NKRI, evolusi bentuk negara, batas wilayah dan zonasi laut UNCLOS, hubungan pusat–daerah, Wawasan Nusantara, serta 15 soal latihan HOTS beserta pembahasan.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#twk"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TWK</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## I. Materi Lengkap TWK NKRI
+
+### 1. Hakikat, Unsur Negara, dan Bentuk Ketatanegaraan
+
+Menurut **Konvensi Montevideo 1933**, terbentuknya suatu negara memerlukan dua kelompok unsur:
+
+- **Unsur Konstitutif (wajib, penentu berdirinya negara):** (1) Rakyat/penduduk tetap, (2) Wilayah tertentu (darat, laut, udara), dan (3) Pemerintah yang berdaulat.
+- **Unsur Deklaratif (pendukung, hubungan internasional):** Pengakuan dari negara lain—terbagi atas ***de facto*** (berdasarkan kenyataan fisik berdirinya negara) dan ***de jure*** (pengakuan resmi menurut hukum internasional, yang membuka hubungan diplomatik penuh). *(Catatan sejarah: Mesir menjadi negara pertama yang mengakui kemerdekaan RI secara de facto pada 1946 dan secara de jure melalui perjanjian persahabatan pada 10 Juni 1947).*
+
+**Jangan sampai tertukar antara bentuk negara, bentuk pemerintahan, dan sistem pemerintahan:**
+
+| **Aspek** | **Ketentuan di Indonesia** | **Penjelasan & Pembeda Utama** |
+| --- | --- | --- |
+| **Bentuk Negara** | **Negara Kesatuan** (*Unitary State*) | Hanya ada satu pemerintahan pusat berdaulat, satu konstitusi, dan satu parlemen nasional; daerah otonom memperoleh wewenang dari pusat—**bukan** negara bagian seperti negara federal/serikat |
+| **Bentuk Pemerintahan** | **Republik** | Kepala negara dipilih melalui mekanisme demokratis dengan masa jabatan terbatas (bukan pewarisan tahta seperti monarki) |
+| **Sistem Pemerintahan** | **Presidensial** | Presiden menjabat sebagai kepala negara sekaligus kepala pemerintahan, tidak bertanggung jawab kepada DPR, dan kabinet bertanggung jawab kepada presiden |
+| **Sifat Konstitusi** | **Konstitusional & Negara Hukum** | Berdasarkan Pasal 1 ayat (2) dan (3) UUD 1945: kedaulatan di tangan rakyat menurut UUD, serta Indonesia adalah negara hukum |
+
+### 2. Landasan Hukum dan Tujuan NKRI
+
+- **Pembukaan UUD 1945 Alinea ke-4** menetapkan **empat tujuan NKRI**: (1) melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia, (2) memajukan kesejahteraan umum, (3) mencerdaskan kehidupan bangsa, dan (4) ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.
+- **Pasal 1 ayat (1) UUD 1945:** *"Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik."*
+- **Pasal 37 ayat (5) UUD 1945:** *"Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan."* (Klausul pengunci hasil amandemen keempat—bentuk kesatuan tidak dapat diubah menjadi serikat walaupun lewat mekanisme amandemen MPR).
+- **Pasal 18, 18A, dan 18B UUD 1945:** Mengatur pemerintahan daerah (provinsi, kabupaten, kota), asas otonomi dan tugas pembantuan, hubungan wewenang dan keuangan pusat–daerah, serta pengakuan daerah **khusus/istimewa** (misalnya Aceh melalui UU No. 11 Tahun 2006, DIY melalui UU No. 13 Tahun 2012, status khusus Jakarta, dan otonomi khusus di Tanah Papua) serta masyarakat hukum adat.
+- **Pasal 25A UUD 1945 (Amandemen IV):** *"Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang."*
+- **Pasal 30 UUD 1945:** Mengatur pertahanan dan keamanan negara dengan sistem pertahanan dan keamanan rakyat semesta (**Sishankamrata**): TNI sebagai alat negara di bidang pertahanan, Polri di bidang keamanan dan ketertiban masyarakat, serta rakyat sebagai kekuatan pendukung.
+- **Regulasi Turunan Kunci:** **UU No. 43 Tahun 2008** (Wilayah Negara), **UU No. 23 Tahun 2014** (Pemerintahan Daerah), **UU No. 17 Tahun 1985** (ratifikasi UNCLOS 1982), **UU No. 6 Tahun 1996** (Perairan Indonesia), dan **UU No. 23 Tahun 2019** (Pengelolaan Sumber Daya Nasional/PSDN).
+
+### 3. Sejarah Evolusi Bentuk Negara dan Wilayah NKRI
+
+Berdirinya NKRI dan 8 Provinsi Awal
+
+17–18 Agustus 1945
+
+Proklamasi kemerdekaan diikuti pengesahan UUD 1945 oleh PPKI pada 18 Agustus 1945. Wilayah Indonesia pertama kali dibagi menjadi **8 provinsi** (Sumatera, Jawa Barat, Jawa Tengah, Jawa Timur, Sunda Kecil, Maluku, Sulawesi, dan Borneo).
+
+Perubahan Sementara Menjadi RIS (Federal)
+
+27 Desember 1949
+
+Berdasarkan hasil Konferensi Meja Bundar (KMB), bentuk negara Indonesia berubah sementara menjadi **Republik Indonesia Serikat (RIS)** yang berbentuk negara federal/serikat di bawah Konstitusi RIS 1949.
+
+Kembali ke Bentuk NKRI
+
+17 Agustus 1950
+
+Atas tuntutan rakyat dan mosi negara-negara bagian yang membubarkan diri, RIS resmi dibubarkan dan Indonesia kembali menjadi **Negara Kesatuan Republik Indonesia** menggunakan UUDS 1950 (dengan sistem pemerintahan parlementer).
+
+Deklarasi Djuanda
+
+13 Desember 1957
+
+Perdana Menteri Ir. Djuanda Kartawidjaja mencabut aturan kolonial *TZMKO 1939* (yang hanya memberi laut teritorial 3 mil dari tiap pulau sehingga membelah perairan antar pulau menjadi laut bebas). Deklarasi ini menetapkan garis pangkal lurus dari pulau terluar dengan batas **12 mil laut**—menyatukan daratan dan lautan Nusantara. Dikukuhkan melalui UU No. 4 Prp Tahun 1960.
+
+Dekrit Presiden Kembali ke UUD 1945
+
+5 Juli 1959
+
+Membubarkan Konstituante, menyatakan UUDS 1950 tidak berlaku, serta memberlakukan kembali **UUD 1945** (mengakhiri era parlementer dan masuk ke era presidensial/Demokrasi Terpimpin). *Perlu dicatat: Dekrit 1959 mengubah konstitusi dan sistem pemerintahan, bukan mengubah bentuk negara—Indonesia sudah kembali ke NKRI sejak 1950.*
+
+Pengakuan Internasional UNCLOS 1982
+
+1982 – 1985
+
+Konvensi Hukum Laut PBB (**UNCLOS 1982**) di Montego Bay secara resmi mengakui konsep **Negara Kepulauan** (*Archipelagic State*). Indonesia meratifikasinya melalui **UU No. 17 Tahun 1985**.
+
+Pengukuhan Pasal 25A & Perkembangan 38 Provinsi
+
+2002 – 2022
+
+Amandemen IV UUD 1945 (2002) memasukkan Pasal 25A tentang negara kepulauan. Tahun 2022, pemekaran 4 provinsi baru di Tanah Papua—Papua Selatan (UU No. 14/2022), Papua Tengah (UU No. 15/2022), Papua Pegunungan (UU No. 16/2022), dan Papua Barat Daya (UU No. 29/2022)—menjadikan Indonesia terdiri atas **38 provinsi**.
+
+### 4. Geografi, Batas Wilayah, dan Zonasi Laut UNCLOS
+
+- **Letak Astronomis:** **6° LU – 11° LS** dan **95° BT – 141° BT**.
+- **Titik Ekstrem 4 Penjuru:**
+    - **Paling Utara:** Pulau Rondo (Aceh).
+    - **Paling Selatan:** Pulau Ndana (sebelah selatan Pulau Rote, NTT).
+    - **Paling Barat:** Pulau Benggala (Aceh; monumen Kilometer Nol berada di Kota Sabang, Pulau Weh).
+    - **Paling Timur:** Merauke / perbatasan dengan Papua Nugini pada meridian **141° BT** (Papua Selatan).
+- **Batas Darat Langsung (3 negara):** **Malaysia** (Kalimantan), **Papua Nugini** (Papua), dan **Timor Leste** (NTT).
+- **Batas Laut / Maritim (10 negara):** India, Thailand, Malaysia, Singapura, Vietnam, Filipina, Palau, Papua Nugini, Australia, dan Timor Leste.
+
+Untuk memahami pembagian zona maritim secara cepat, perhatikan posisi **garis pangkal** berwarna merah pada diagram berikut: dari garis itulah batas 12, 24, dan 200 mil laut diukur ke arah luar. Perhatikan pula batas **wilayah udara nasional** yang berhenti tepat di atas tepi **laut teritorial**, sedangkan di atas **zona tambahan** dan **zona ekonomi eksklusif** sudah berstatus **wilayah udara internasional**.
+
+| **Zona Maritim** | **Batas Jarak (dari Garis Pangkal)** | **Status Hak & Wewenang Negara (Jebakan HOTS)** |
+| --- | --- | --- |
+| **Perairan pedalaman & kepulauan** | Sisi dalam garis pangkal | **Kedaulatan penuh** atas air, dasar laut, tanah di bawahnya, dan ruang udara *(pada perairan kepulauan berlaku hak lintas alur laut kepulauan/ALKI)* |
+| **Laut teritorial** | Maksimal **12 mil laut** | **Kedaulatan penuh** (termasuk ruang udara nasional di atasnya); kapal asing hanya memiliki hak lintas damai |
+| **Zona tambahan** | Maksimal **24 mil laut** *(12 mil di luar laut teritorial)* | Hak pengawasan/penegakan hukum terkait **bea cukai, fiskal, imigrasi, dan sanitasi**; ruang udara di atasnya bersifat internasional |
+| **Zona Ekonomi Eksklusif (ZEE)** | Maksimal **200 mil laut** | **Hak berdaulat** (*sovereign rights*, bukan kedaulatan penuh) untuk mengeksplorasi dan mengelola sumber daya alam hayati maupun nonhayati; negara lain tetap bebas berlayar, terbang lintas, serta memasang kabel/pipa bawah laut |
+| **Landas kontinen** | Dasar laut/tanah di bawahnya hingga 200 mil laut *(dapat diperluas hingga 350 mil laut sesuai batas tepian kontinen)* | Hak berdaulat eksplorasi/eksploitasi kekayaan alam dasar laut dan tanah di bawahnya (minyak, gas, mineral) |
+| **Laut internasional** (*High Seas*) | Di luar 200 mil laut (ZEE) | Terbuka bagi seluruh negara secara damai |
+
+### 5. Hubungan Pusat–Daerah & Otonomi Daerah (UU No. 23/2014)
+
+**Tiga Asas Penyelenggaraan Pemerintahan di Daerah:**
+
+- **Desentralisasi:** Penyerahan urusan pemerintahan oleh pemerintah pusat kepada daerah otonom untuk dikelola mandiri (biaya dari **APBD**).
+- **Dekonsentrasi:** Pelimpahan sebagian urusan pemerintah pusat kepada **gubernur sebagai wakil pemerintah pusat** atau instansi vertikal di daerah (biaya dari **APBN**).
+- **Tugas Pembantuan (*Medebewind*):** Penugasan dari pemerintah pusat kepada **daerah otonom** (provinsi/kabupaten/kota atau desa) untuk melaksanakan sebagian urusan pemerintahan pusat dengan dukungan anggaran pusat (**APBN**).
+
+**Klasifikasi Urusan Pemerintahan:**
+
+- **6 Urusan Pemerintahan Absolut (Pasal 10 — mutlak kewenangan pusat):**
+    1. Politik luar negeri
+    2. Pertahanan
+    3. Keamanan
+    4. Yustisi (peradilan)
+    5. Moneter dan fiskal nasional
+    6. Agama
+    *(Jembatan keledai: **Pol-Han-Kam-Yus-Mon-Ag**).*
+- **Urusan Konkuren:** Dibagi antara pusat, provinsi, dan kabupaten/kota—terdiri atas urusan wajib pelayanan dasar (seperti pendidikan dan kesehatan), wajib non-pelayanan dasar, dan urusan pilihan.
+- **Urusan Pemerintahan Umum:** Kewenangan presiden yang dilaksanakan gubernur/bupati/wali kota di wilayah masing-masing (misalnya pembinaan wawasan kebangsaan dan kerukunan umat).
+
+### 6. Wawasan Nusantara dan Ketahanan Nasional (Astagatra)
+
+- **Wawasan Nusantara** adalah cara pandang dan sikap bangsa Indonesia tentang diri dan lingkungannya yang beragam serta bernilai strategis dengan mengutamakan persatuan bangsa dan kesatuan wilayah sebagai **satu kesatuan**:
+    - **Politik:** Satu wilayah hukum, satu ideologi, satu sistem nasional.
+    - **Ekonomi:** Kekayaan wilayah adalah modal bersama; tingkat perkembangan ekonomi serasi dan seimbang antardaerah.
+    - **Sosial Budaya:** Masyarakat Indonesia satu; budaya beragam adalah kekayaan nasional.
+    - **Pertahanan dan Keamanan:** Ancaman terhadap satu pulau/daerah adalah ancaman terhadap seluruh bangsa dan negara.
+- **Astagatra (8 Aspek Ketahanan Nasional):**
+    - **Trigatra (aspek alamiah, relatif tetap):** (1) Letak dan bentuk geografis, (2) Keadaan dan kekayaan alam, (3) Keadaan dan kemampuan penduduk (**demografi**).
+    - **Pancagatra (aspek sosial, dinamis):** (4) Ideologi, (5) Politik, (6) Ekonomi, (7) Sosial budaya, (8) Pertahanan dan keamanan.
+
+### 7. Sengketa Wilayah, Ancaman NKRI, dan Sishankamrata
+
+- **Pelajaran dari Sengketa Wilayah:**
+    - **Lepasnya Timor Timur** (jajak pendapat 1999, merdeka 2002).
+    - **Pulau Sipadan dan Ligitan:** Diputuskan Mahkamah Internasional (ICJ) pada **2002** menjadi milik Malaysia berdasarkan prinsip ***effectivités***—yakni bukti penguasaan dan pengelolaan administratif efektif yang lebih berkesinambungan dibanding sekadar klaim historis.
+    - **Blok Ambalat** (Laut Sulawesi) dan **Laut Natuna Utara** (bagian ZEE Indonesia yang beririsan dengan klaim sepihak *Nine-Dash Line* yang tidak diakui oleh UNCLOS/putusan arbitrase 2016) menuntut kehadiran patroli, diplomasi, serta pembangunan nyata di pulau terluar.
+- **Spektrum Ancaman NKRI:**
+    - **Militer:** Agresi, spionase, sabotase, teror bersenjata, pemberontakan bersenjata.
+    - **Nonmiliter / Nirmiliter:** Berdimensi ideologi, politik, ekonomi, sosial budaya, teknologi informasi/siber, dan keselamatan umum.
+    - **Hibrida:** Paduan taktik militer dan nonmiliter secara serentak (misalnya serangan siber dan disinformasi massal bersamaan dengan sabotase infrastruktur atau intimidasi militer).
+- **Tiga Komponen Sishankamrata (UU No. 23/2019 tentang PSDN):**
+    - **Komponen Utama:** TNI (siap digunakan langsung untuk tugas pertahanan).
+    - **Komponen Cadangan (Komcad):** Warga negara, SDA, sumber daya buatan, dan sarana prasarana yang disiapkan melalui pelatihan/mobilisasi untuk memperkuat Komponen Utama.
+    - **Komponen Pendukung:** Sumber daya nasional yang secara langsung/tidak langsung meningkatkan kekuatan dan kemampuan Komponen Utama dan Cadangan.
+
+## II. 15 Soal Latihan HOTS TWK NKRI
+
+**1.** Dalam sidang tahunan parlemen, sekelompok anggota mengusulkan perubahan Pasal 1 ayat (1) UUD 1945 agar bentuk Negara Kesatuan Republik Indonesia diubah menjadi negara serikat guna mempercepat pembangunan daerah. Berdasarkan ketentuan UUD 1945, penilaian konstitusional paling tepat terhadap usulan tersebut adalah...
+
+- A. Sah dilakukan apabila disetujui oleh lebih dari separuh jumlah gubernur di seluruh Indonesia
+- B. Tidak dapat dilakukan karena Pasal 37 ayat (5) UUD 1945 secara tegas melarang perubahan bentuk NKRI
+- C. Dapat diajukan oleh sekurang-kurangnya satu pertiga anggota MPR dan diputuskan melalui referendum daerah
+- D. Diperbolehkan selama tetap mempertahankan bentuk pemerintahan republik dan sistem presidensial
+- E. Hanya dapat ditunda hingga pemerintah pusat meresmikan pemekaran seluruh provinsi di wilayah timur
+
+**2.** Sebelum tanggal 13 Desember 1957, kapal-kapal asing bebas melintasi Laut Jawa dan Laut Banda tanpa melanggar kedaulatan laut Indonesia karena wilayah laut teritorial hanya diukur sejauh 3 mil dari garis pantai tiap pulau. Kondisi terbelahnya wilayah laut Indonesia tersebut berakhir setelah keluarnya...
+
+- A. Konstitusi RIS 1949 hasil Konferensi Meja Bundar
+- B. Dekrit Presiden 5 Juli 1959 tentang kembali ke UUD 1945
+- C. UU No. 23 Tahun 2014 tentang Pemerintahan Daerah
+- D. Deklarasi Djuanda 1957 yang menetapkan penarikan garis pangkal lurus dari pulau terluar sejauh 12 mil laut
+- E. Ketentuan *Territoriale Zee en Maritieme Kringen Ordonantie* (TZMKO) 1939
+
+**3.** Sebuah kapal penangkap ikan berbendera asing kedapatan menjaring ikan secara ilegal pada jarak 150 mil laut dari garis pangkal kepulauan Indonesia tanpa mengantongi izin pemerintah Indonesia. Berdasarkan ketentuan UNCLOS 1982, tindakan kapal tersebut melanggar...
+
+- A. Hak berdaulat Indonesia atas pengelolaan sumber daya alam di Zona Ekonomi Eksklusif (ZEE)
+- B. Kedaulatan penuh Indonesia atas perairan pedalaman di dalam garis pangkal
+- C. Kewenangan khusus pengawasan imigrasi pada zona tambahan sejauh 24 mil laut
+- D. Kedaulatan penuh wilayah udara nasional Indonesia di atas perairan internasional
+- E. Larangan mutlak pelayaran lintas damai bagi seluruh kapal komersial di laut lepas
+
+**4.** Patroli petugas keamanan laut Indonesia mendeteksi sebuah kapal kargo asing pada jarak 20 mil laut dari garis pangkal kepulauan yang diduga menyelundupkan barang bebas bea serta membawa penumpang ilegal tanpa dokumen keimigrasian. Kewenangan Indonesia untuk memeriksa dan menindak kapal tersebut didasarkan pada status zona...
+
+- A. Perairan pedalaman dengan hak kedaulatan mutlak atas ruang udara
+- B. Laut internasional karena telah melewati batas 12 mil laut
+- C. Landas kontinen khusus untuk penggalian minyak dan gas dasar laut
+- D. Zona Ekonomi Eksklusif yang hanya mengatur konservasi perikanan
+- E. Zona tambahan (maksimal 24 mil laut) terkait pengawasan bea cukai, fiskal, imigrasi, dan sanitasi
+
+**5.** Sebuah pesawat pengintai asing tanpa izin melintas di ketinggian di atas jarak 10 mil laut dari garis pangkal kepulauan Indonesia, sementara sebuah pesawat kargo komersial asing lain terbang melintasi rute di atas jarak 30 mil laut dari garis pangkal. Mengacu pada batas wilayah udara dalam hukum kelautan UNCLOS, status hukum kedua lintasan tersebut adalah...
+
+- A. Kedua pesawat sama-sama melanggar kedaulatan wilayah udara nasional Indonesia
+- B. Kedua pesawat berada di wilayah udara internasional sehingga bebas dari aturan apa pun
+- C. Pesawat pertama melanggar wilayah udara nasional (di atas laut teritorial), sedangkan pesawat kedua berada di wilayah udara internasional
+- D. Pesawat pertama berada di ruang udara internasional, sedangkan pesawat kedua melanggar wilayah udara nasional di atas ZEE
+- E. Batas wilayah udara nasional Indonesia membentang penuh hingga tepat 200 mil laut dari garis pangkal
+
+**6.** Suatu wilayah yang baru melepaskan diri dari kolonialisme telah memiliki penduduk tetap, wilayah dengan batas jelas, serta pemerintahan efektif yang mampu menjaga ketertiban internal. Namun, hingga bulan ketiga sejak proklamasi, baru dua negara asing yang membuka kedutaan besar secara resmi. Dalam teori ketatanegaraan (Konvensi Montevideo 1933), status wilayah tersebut adalah...
+
+- A. Belum dapat disebut negara karena seluruh anggota PBB wajib mengakuinya terlebih dahulu
+- B. Telah memenuhi unsur konstitutif berdirinya negara, sementara pengakuan negara lain bersifat deklaratif untuk kelancaran hubungan internasional
+- C. Baru sah sebagai negara apabila telah memiliki perjanjian perdagangan bebas dengan negara tetangga
+- D. Kehilangan kedaulatan internal karena belum menerima pengakuan *de jure* dari mayoritas negara dunia
+- E. Hanya berstatus sebagai daerah otonom khusus milik negara bekas penjajahnya
+
+**7.** Kementerian Pertanian menugaskan sebuah pemerintah kabupaten untuk melaksanakan program nasional cetak sawah baru dengan anggaran penuh dari APBN, petunjuk teknis dari kementerian, dan kewajiban melaporkan pertanggungjawaban kembali ke pusat. Dalam asas penyelenggaraan pemerintahan daerah menurut UU No. 23 Tahun 2014, mekanisme tersebut merupakan contoh dari...
+
+- A. Desentralisasi murni berbasis pendapatan asli daerah
+- B. Dekonsentrasi penuh karena seluruh eksekusi dijalankan oleh instansi vertikal di pusat
+- C. Federalisme fiskal karena daerah memiliki konstitusi keuangan sendiri
+- D. Tugas pembantuan (*medebewind*) dari pemerintah pusat kepada daerah otonom
+- E. Urusan absolut pemerintah daerah di bidang pertanian nasional
+
+**8.** Seorang kepala daerah di wilayah perbatasan mengusulkan peraturan daerah untuk mencetak mata uang lokal resmi pengganti rupiah serta membuka kantor perwakilan diplomatik setingkat kedutaan besar di negara tetangga demi mempercepat perdagangan. Usulan tersebut wajib dibatalkan karena melanggar kewenangan pemerintah pusat dalam urusan pemerintahan absolut, yaitu...
+
+- A. Moneter/fiskal nasional dan politik luar negeri
+- B. Pendidikan dasar dan ketenagakerjaan daerah
+- C. Yustisi dan pelestarian lingkungan hidup
+- D. Agama dan pariwisata budaya lokal
+- E. Pertahanan dan penyediaan sanitasi permukiman
+
+**9.** Sering terjadi kekeliruan dalam soal sejarah ketatanegaraan yang menganggap Dekrit Presiden 5 Juli 1959 sebagai momentum kembalinya Indonesia dari negara serikat ke negara kesatuan. Fakta historis yang benar mengenai waktu kembalinya Indonesia dari bentuk serikat (RIS) ke NKRI adalah...
+
+- A. 18 Agustus 1945 melalui pengesahan UUD 1945 oleh PPKI
+- B. 27 Desember 1949 melalui penandatanganan naskah KMB
+- C. 13 Desember 1957 melalui pembacaan Deklarasi Djuanda
+- D. 10 Desember 1982 melalui penandatanganan UNCLOS di Montego Bay
+- E. 17 Agustus 1950 melalui pembubaran RIS dan pemberlakuan UUDS 1950
+
+**10.** Pemerintah memperkuat jaringan tol laut dan memberikan subsidi angkutan logistik antarpulau untuk memangkas kesenjangan harga semen, bahan pangan, dan kebutuhan pokok antara Pulau Jawa dan wilayah Indonesia bagian timur. Kebijakan tersebut paling tepat mencerminkan perwujudan Wawasan Nusantara sebagai...
+
+- A. Satu kesatuan politik yang menyeragamkan struktur DPRD
+- B. Satu kesatuan sosial budaya melalui pemindahan adat istiadat antarpulau
+- C. Satu kesatuan ekonomi agar perkembangan perekonomian serasi dan seimbang di seluruh wilayah Nusantara
+- D. Satu kesatuan pertahanan dan keamanan terhadap agresi militer asing
+- E. Satu kesatuan hukum peradilan pidana internasional
+
+**11.** Dalam menyusun analisis ketahanan nasional jangka panjang di suatu provinsi kepulauan, tim perencana memetakan tiga indikator utama: posisi strategis wilayah pada jalur pelayaran dunia, cadangan sumber daya tambang nikel, serta jumlah dan kualitas penduduk usia produktif. Dalam konsep **Astagatra**, ketiga indikator tersebut tergolong ke dalam kelompok...
+
+- A. Pancagatra karena seluruhnya mudah diubah melalui kebijakan jangka pendek
+- B. Trigatra karena mencakup aspek alamiah (geografi, kekayaan alam, dan demografi)
+- C. Urusan pemerintahan absolut yang tidak boleh dipetakan daerah
+- D. Integrasi koersif berbasis tekanan aparat penegak hukum
+- E. Unsur deklaratif berdirinya negara menurut Konvensi Montevideo
+
+**12.** Pada tahun 2002, Mahkamah Internasional (ICJ) memutuskan kepemilikan Pulau Sipadan dan Ligitan jatuh ke tangan Malaysia berdasarkan prinsip *effectivités*. Pelajaran kebijakan paling krusial bagi pemerintah Indonesia dalam menjaga pulau-pulau kecil terluar agar kasus serupa tidak terulang adalah...
+
+- A. Memperbanyak klaim berdasarkan naskah sejarah kuno tanpa perlu membangun kehadiran negara
+- B. Mengubah seluruh pulau perbatasan menjadi zona bebas hukum nasional
+- C. Menyerahkan pengelolaan keamanan pulau terluar sepenuhnya kepada investor asing
+- D. Memastikan kehadiran, pelayanan administrasi, infrastruktur, dan penguasaan efektif negara secara berkesinambungan di wilayah perbatasan
+- E. Memindahkan seluruh penduduk pulau terluar ke ibu kota provinsi agar pengawasan lebih terpusat
+
+**13.** Perhatikan daftar negara berikut: (1) Malaysia, (2) Singapura, (3) Papua Nugini, (4) Australia, (5) Timor Leste, dan (6) Filipina. Pasangan negara yang memiliki **perbatasan darat langsung** dengan wilayah kedaulatan NKRI ditunjukkan oleh nomor...
+
+- A. (1), (3), dan (5)
+- B. (1), (2), dan (4)
+- C. (2), (4), dan (6)
+- D. (1), (4), dan (5)
+- E. (3), (5), dan (6)
+
+**14.** Pada sebuah ketegangan kawasan, terjadi serangan siber serentak yang melumpuhkan sistem perbankan dan layanan kesehatan publik, disertai penyebaran disinformasi masif untuk memecah persatuan warga serta sabotase fisik terhadap menara telekomunikasi di perbatasan. Pola gangguan tersebut dikategorikan sebagai...
+
+- A. Konflik horizontal biasa antarkelompok masyarakat lokal
+- B. Pelanggaran ringan pada ranah urusan konkuren daerah
+- C. Ancaman alamiah yang seluruhnya bersumber dari faktor geografis
+- D. Sengketa administratif akibat tumpang tindih batas kabupaten
+- E. Ancaman hibrida yang memadukan unsur nonmiliter (siber/informasi) dan tindakan sabotase/militer
+
+**15.** Provinsi Aceh dan Daerah Istimewa Yogyakarta diberikan kewenangan pemerintahan khusus/istimewa yang berbeda dari provinsi lain di Indonesia. Walaupun memiliki kekhususan tersebut, Indonesia tetap berstatus sebagai **negara kesatuan** (bukan negara serikat/federal) karena...
+
+- A. Kedua daerah tersebut memiliki kewenangan membentuk tentara dan politik luar negeri terpisah
+- B. Konstitusi nasional Indonesia tidak berlaku lagi di kedua wilayah tersebut
+- C. Kekhususan tersebut bersumber dari pemberian/pengakuan undang-undang negara kesatuan dan tetap berada di bawah kedaulatan NKRI
+- D. Kepala daerah di kedua provinsi tersebut memiliki hak veto untuk membatalkan undang-undang DPR RI
+- E. Hanya negara federal yang mengenal adanya pemerintah kabupaten dan kota di tingkat lokal
+
+## III. Kunci Jawaban dan Pembahasan Lengkap
+
+| **No** | **Kunci** | **No** | **Kunci** | **No** | **Kunci** |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **B** | 6 | **B** | 11 | **B** |
+| 2 | **D** | 7 | **D** | 12 | **D** |
+| 3 | **A** | 8 | **A** | 13 | **A** |
+| 4 | **E** | 9 | **E** | 14 | **E** |
+| 5 | **C** | 10 | **C** | 15 | **C** |
+
+1. **Jawaban: B.** **Pasal 37 ayat (5) UUD 1945** merupakan klausul pengunci hasil amandemen keempat yang secara eksplisit menyatakan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia **tidak dapat dilakukan perubahan**, meskipun melalui prosedur amandemen di MPR.
+2. **Jawaban: D.** **Deklarasi Djuanda (13 Desember 1957)** menggantikan aturan kolonial *TZMKO 1939* (3 mil tiap pulau) dan menyatukan seluruh perairan di antara pulau-pulau Indonesia melalui penarikan garis pangkal lurus sejauh 12 mil laut. Dekrit Presiden 1959 (B) berkaitan dengan konstitusi, bukan batas laut.
+3. **Jawaban: A.** Pada jarak 150 mil laut dari garis pangkal, kapal berada di **Zona Ekonomi Eksklusif (ZEE)** (hingga 200 mil laut). Di zona ini, Indonesia memiliki **hak berdaulat** (*sovereign rights*) untuk mengeksplorasi, mengeksploitasi, dan mengelola sumber daya ikan—bukan kedaulatan penuh atas air/ruang udara seperti di laut teritorial.
+4. **Jawaban: E.** Jarak 20 mil laut berada di **zona tambahan** (rentang 12 hingga 24 mil laut dari garis pangkal). Di zona ini, negara pantai memiliki kewenangan pengawasan dan penindakan pelanggaran terkait **bea cukai, fiskal, imigrasi, dan sanitasi**.
+5. **Jawaban: C.** Sesuai diagram hukum laut UNCLOS, **wilayah udara nasional** mencakup area di atas perairan pedalaman dan laut teritorial (hingga **12 mil laut** dari garis pangkal). Oleh karena itu, lintasan di atas jarak 10 mil melanggar wilayah udara nasional, sedangkan di atas jarak 30 mil berada di **wilayah udara internasional** (yang mengizinkan kebebasan terbang lintas).
+6. **Jawaban: B.** Berdasarkan Konvensi Montevideo 1933, penduduk tetap, wilayah tertentu, dan pemerintahan yang berdaulat adalah **unsur konstitutif** (negara sudah sah berdiri). Pengakuan negara lain (*de facto*/*de jure*) merupakan **unsur deklaratif** yang diperlukan untuk menjalin hubungan hukum dan diplomatik internasional.
+7. **Jawaban: D.** Program pusat yang **ditugaskan kepada daerah otonom** (pemerintah kabupaten) dengan anggaran pusat dan wajib dilaporkan kembali ke pusat merupakan ciri khas **tugas pembantuan (*medebewind*)**. Sebaliknya, *dekonsentrasi* (B) dilimpahkan kepada gubernur sebagai wakil pemerintah pusat atau instansi vertikal, dan *desentralisasi* (A) diserahkan penuh menjadi urusan daerah otonom dengan APBD.
+8. **Jawaban: A.** Berdasarkan Pasal 10 **UU No. 23 Tahun 2014**, terdapat 6 urusan pemerintahan absolut pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama. Mencetak mata uang (**moneter/fiskal**) dan membuka perwakilan diplomatik (**politik luar negeri**) melanggar mutlak kewenangan pusat.
+9. **Jawaban: E.** Indonesia kembali ke bentuk Negara Kesatuan Republik Indonesia pada **17 Agustus 1950** saat RIS dibubarkan dan diganti UUDS 1950. Sementara **Dekrit Presiden 5 Juli 1959** adalah kembalinya konstitusi ke **UUD 1945** (mengakhiri UUDS 1950 dan sistem parlementer).
+10. **Jawaban: C.** Memangkas ketimpangan harga dan menghubungkan pusat produksi–konsumsi antarpulau demi kesejahteraan merata adalah perwujudan Wawasan Nusantara sebagai **satu kesatuan ekonomi**.
+11. **Jawaban: B.** Dalam konsep **Astagatra**, aspek alamiah yang relatif tetap—yaitu geografi, kekayaan alam, dan kemampuan penduduk (demografi)—disebut **Trigatra**. Sedangkan lima aspek sosial dinamis (Ideologi, Politik, Ekonomi, Sosial Budaya, dan Hankam) disebut **Pancagatra**.
+12. **Jawaban: D.** Prinsip *effectivités* menekankan bukti nyata penyelenggaraan administrasi, perlindungan, pembangunan, dan penguasaan efektif secara berkelanjutan di suatu wilayah. Klaim di atas kertas tanpa kehadiran fisik negara sangat rentan kalah dalam sengketa internasional.
+13. **Jawaban: A.** NKRI hanya berbatasan **darat** langsung dengan **3 negara**: Malaysia (1) di Pulau Kalimantan, Papua Nugini (3) di Pulau Papua, dan Timor Leste (5) di Pulau Timor/NTT. Sementara Singapura (2), Australia (4), dan Filipina (6) termasuk ke dalam daftar 10 negara perbatasan **laut/maritim**.
+14. **Jawaban: E.** Penggabungan serangan nonmiliter berdimensi siber serta disinformasi dengan aksi sabotase fisik terhadap infrastruktur strategis merupakan ciri khas **ancaman hibrida**, yang menguji kesiapan terpadu pertahanan militer dan ketahanan nonmiliter (Sishankamrata).
+15. **Jawaban: C.** Perbedaan utama negara kesatuan dengan negara serikat terletak pada **sumber kedaulatan**. Dalam negara kesatuan, kekhususan daerah seperti Aceh dan DIY berasal dari pemberian/pengakuan **undang-undang nasional** di bawah kedaulatan tunggal NKRI—bukan kedaulatan asli negara bagian terpisah seperti pada sistem federal.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

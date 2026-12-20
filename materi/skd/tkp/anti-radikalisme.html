@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-Radikalisme — TKP · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tkp"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TKP</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tkp" class="hover:text-[#0F1E25] hover:underline">TKP</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Anti-Radikalisme</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TKP · Anti-Radikalisme
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Tes Karakteristik Pribadi
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Anti-Radikalisme
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Definisi, landasan hukum, indikator sikap, ciri paham radikal, peta skor 1–5, 6 jebakan klasik, serta 15 latihan soal TKP beserta pembahasan lengkap.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tkp"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TKP</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Definisi, Tujuan, dan Landasan Hukum
+
+Radikalisme dalam konteks kebangsaan bukan sekadar "berpikiran kritis", melainkan paham atau aliran yang menginginkan perubahan sosial-politik secara drastis atau ekstrem dengan mengabaikan konsensus dasar negara (**Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika**), sering kali disertai sikap intoleran dan pembenaran kekerasan.
+
+| **Landasan Hukum / Konsep** | **Poin Kunci yang Sering Muncul di Soal TKP** |
+| --- | --- |
+| **KepmenPANRB No. 674 Tahun 2026** | Acuan kisi-kisi TKP SKD CPNS 2026, termasuk aspek **Anti-Radikalisme** untuk mendeteksi kecenderungan sikap terhadap ideologi ekstrem dan intoleransi. |
+| **UU No. 20 Tahun 2023** tentang ASN (**Pasal 3, 4, & 10**) | Kewajiban setia dan taat pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah; fungsi ASN sebagai **perekat dan pemersatu bangsa**; serta nilai **Loyal** dan **Harmonis**. |
+| **UU No. 5 Tahun 2018** tentang Pemberantasan Tindak Pidana Terorisme | Penguatan peran pencegahan (kontra-radikalisasi dan deradikalisasi) serta kewenangan negara dalam menangani ancaman terorisme dan jaringan ekstremis. |
+| **Perpres No. 7 Tahun 2021** tentang RAN PE | Rencana Aksi Nasional Pencegahan dan Penanggulangan Ekstremisme Berbasis Kekerasan yang Mengarah pada Terorisme. |
+| **SKB 11 Menteri/Lembaga (2019)** | Pedoman Penanganan Radikalisme dalam Rangka Penguatan Wawasan Kebangsaan pada ASN (termasuk pelaporan dan pembinaan terhadap ujaran kebencian, anti-Pancasila, dan penyebaran paham intoleran). |
+
+## 2. Empat Indikator Sikap Anti-Radikalisme & Ciri Paham Radikal
+
+### A. Empat Indikator Penilaian Utama
+
+1. **Pengetahuan & Kewaspadaan Dini:** mampu mengenali gejala awal radikalisasi (misalnya ujaran kebencian terselubung, ajakan eksklusif, atau propaganda digital anti-Pancasila).
+2. **Sikap Tegas & Netralitas Ideologis:** tidak memberi ruang kompromi terhadap paham yang menolak Pancasila/NKRI, namun tetap tenang dan tidak emosional.
+3. **Tindakan Preventif & Dialogis:** mengedepankan edukasi wawasan kebangsaan, klarifikasi fakta, dan merangkul lingkungan agar tidak terpapar.
+4. **Kepatuhan Prosedur & Pelaporan Berjenjang:** melaporkan indikasi kuat radikalisme, ajakan kekerasan, atau ancaman teror kepada atasan, unit kepegawaian, atau aparat berwenang (Polri/BNPT/Densus 88).
+
+> **Kata kunci opsi skor tinggi:** menolak tegas secara santun, klarifikasi/dialog edukatif, memverifikasi sumber, memperkuat wawasan kebangsaan, tidak main hakim sendiri, melaporkan ke pimpinan/pihak berwenang, menjaga persatuan, deteksi dini.
+>
+> **Kata kunci opsi skor rendah:** ikut menyebarkan propaganda, membenarkan kekerasan, membiarkan/acuh tak acuh, main hakim sendiri/menyerang fisik, ikut bergabung kelompok ekstrem, mengutamakan kepentingan golongan di atas negara.
+
+### B. Tujuh Ciri Umum Paham/Sikap Radikal yang Sering Muncul di Soal
+
+1. **Intoleran:** tidak mau menghargai pendapat, keyakinan, atau perbedaan latar belakang orang lain.
+2. **Fanatik Sempit:** merasa dirinya dan kelompoknya paling benar secara mutlak, sementara pihak lain salah atau sesat.
+3. **Eksklusif:** memisahkan diri dari pergaulan sosial umum, lingkungan kerja, atau kebiasaan masyarakat luas.
+4. **Revolusioner Ekstrem:** ingin mengganti sistem negara/dasar negara Pancasila secara paksa.
+5. **Anti-NKRI & Anti-Demokrasi:** menolak hukum positif, konstitusi, pemilu, atau pemerintahan yang sah.
+6. **Menggunakan Narasi Kekerasan:** membenarkan tindakan anarkis atau teror atas nama ideologi tertentu.
+7. **Suka Menyebarkan Ujaran Kebencian & Hoaks:** memprovokasi sentimen SARA lewat grup pesan atau media sosial.
+
+## 3. Peta Skor 1–5 dan 6 Jebakan Klasik TKP Anti-Radikalisme
+
+| **Skor** | **Pola Umum Opsi Jawaban** |
+| --- | --- |
+| **5** | **Tegas + Damai + Preventif + Melapor ke Berwenang:** Menolak paham radikal secara tegas tanpa kekerasan, melakukan dialog/edukasi/pencegahan bagi lingkungan, dan melaporkan indikasi serius kepada pimpinan atau aparat berwenang. |
+| **4** | **Tegas & Positif, tetapi Parsial:** Menolak atau menasihati secara pribadi/damai, namun belum melibatkan langkah pelaporan berjenjang atau perlindungan lingkungan yang lebih luas. |
+| **3** | **Pasif Aman:** Tidak terpengaruh dan tidak ikut menyebarkan paham radikal, tetapi cenderung diam/menghindar tanpa melakukan edukasi maupun pelaporan. |
+| **2** | **Kurang Peka / Main Hakim Sendiri:** Berniat melawan radikalisme tetapi memakai cara emosional, provokatif, atau kekerasan verbal/fisik; atau sempat ragu-ragu. |
+| **1** | **Mendukung / Menyebarkan / Membiarkan Ekstrem:** Ikut setuju, menyebarkan konten provokatif, melindungi pelaku ekstremis, atau mengabaikan ancaman serius terhadap negara. |
+
+### 6 Jebakan Klasik yang Sering Menjebak Peserta
+
+1. **Jebakan "Biar Aman, Diam Saja":** Menemukan indikasi kuat penyebaran paham anti-Pancasila di kantor lalu memilih pura-pura tidak tahu karena takut dicari masalah — skornya tertahan di **3 atau bahkan 2**.
+2. **Jebakan "Main Hakim Sendiri":** Menyerang balik, menghina, atau mengajak warga mempersekusi orang yang terindikasi radikal. Niatnya menolak radikalisme, tetapi metodenya justru melanggar hukum.
+3. **Jebakan "Kebebasan Berpendapat Tanpa Batas":** Menganggap ujaran kebencian SARA atau ajakan mengganti Pancasila sebagai "sekadar opini bebas yang harus dihormati".
+4. **Jebakan "Tutup Aib Instansi/Teman":** Menyembunyikan keterlibatan rekan kerja atau anggota keluarga dalam jaringan ekstrem agar nama baik keluarga atau kantor tidak tercoreng.
+5. **Jebakan "Debat Kusir di Media Sosial":** Berdebat panjang dan emosional di kolom komentar publik melawan akun provokator alih-alih melaporkan akun dan menyebarkan narasi resmi yang menyejukkan.
+6. **Jebakan "Tegas Menolak tapi Tidak Mengedukasi/Melapor":** Hanya memblokir atau memutus kontak tanpa memberi peringatan dini kepada pihak berwenang apabila terdapat indikasi rekrutmen atau ancaman nyata.
+
+## 4. Latihan 15 Soal TKP Anti-Radikalisme
+
+Pilihlah satu opsi yang menurut Anda paling tepat (bernilai 5).
+
+**1.** Anda mengetahui salah seorang rekan kerja di kantor mulai sering membagikan artikel dan video yang secara terbuka mengajak mengganti dasar negara Pancasila dengan ideologi lain di grup percakapan informal kantor. Sikap Anda yang paling tepat adalah ...
+
+- A. Ikut menyimak dan menyimpan artikel tersebut untuk bahan bacaan pribadi agar memahami kedua sudut pandang.
+- B. Langsung menghina dan mempermalukan rekan tersebut di depan seluruh anggota grup agar ia berhenti menyebarkannya.
+- C. Mengingatkannya secara santun dan tegas bahwa konten tersebut bertentangan dengan Pancasila dan kode etik ASN, menyimpan bukti bila diperlukan, serta melaporkannya kepada atasan atau unit berwenang.
+- D. Segera keluar dari grup percakapan tersebut agar tidak dianggap ikut mendukung paham yang disebarkannya.
+- E. Mendiamkannya saja karena menganggap setiap pegawai memiliki kebebasan pribadi untuk meyakini dan membagikan opini apa pun.
+
+**2.** Seorang anggota keluarga dekat Anda yang baru saja pulang merantau menunjukkan perubahan sikap drastis: sering mengkafirkan tetangga, melarang keluarganya menghadiri acara sosial masyarakat, dan mengikuti kajian tertutup yang menolak hukum negara. Tindakan terbaik Anda adalah ...
+
+- A. Memutuskan hubungan keluarga dengannya dan mengusirnya dari rumah karena khawatir mencemarkan nama baik keluarga.
+- B. Mendekatinya secara empatik untuk mendengarkan latar belakang perubahannya, mengajaknya berdialog dengan tokoh agama moderat yang dipercaya, dan tetap berkoordinasi dengan pihak berwenang bila terindikasi ancaman nyata.
+- C. Membiarkannya saja dengan harapan sikap eksklusif tersebut akan berubah sendiri seiring bertambahnya usia.
+- D. Membantah seluruh pandangannya dengan nada tinggi di depan keluarga besar agar ia merasa terpojok dan segera sadar.
+- E. Merahasiakan perubahan sikap tersebut dari siapa pun demi menjaga keharmonisan dan nama baik keluarga di mata tetangga.
+
+**3.** Saat berselancar di media sosial, Anda menemukan unggahan akun tidak dikenal yang memuat provokasi kekerasan terhadap kelompok suku dan agama tertentu serta mulai ramai dibagikan oleh warga di daerah tempat tinggal Anda. Langkah Anda adalah ...
+
+- A. Mengomentari unggahan tersebut dengan makian agar pemilik akun segera menghapusnya karena memicu kebencian.
+- B. Membagikan ulang unggahan tersebut di status pribadi sambil menuliskan "awas provokator" agar orang lain waspada.
+- C. Tidak ikut menyebarkan, segera melaporkan unggahan tersebut melalui fitur *report* platform dan kanal aduan resmi pihak berwenang, serta membagikan pesan penyejuk untuk mencegah warga terprovokasi.
+- D. Mengabaikan unggahan tersebut karena merasa bukan bagian dari tugas kedinasan Anda di kantor.
+- E. Menyimpan tangkapan layarnya dan mengirimkannya ke grup warga tanpa penjelasan agar warga ikut menilai sendiri kebenarannya.
+
+**4.** Anda adalah panitia seleksi wawancara internal atau pembinaan pegawai baru. Salah satu peserta dengan kemampuan teknis sangat baik ternyata secara terbuka menyatakan tidak mau menghormati bendera Merah Putih dan menolak mengikuti upacara bendera karena alasan ideologi pribadi. Sikap Anda adalah ...
+
+- A. Tetap meloloskannya dengan nilai tertinggi karena kompetensi teknis dianggap jauh lebih penting daripada sikap kebangsaan.
+- B. Memberikan catatan objektif bahwa sikap tersebut bertentangan dengan nilai dasar ASN dan kesetiaan pada NKRI, serta merekomendasikan tindak lanjut pembinaan atau peninjauan kelayakan sesuai regulasi.
+- C. Mengajaknya berdebat secara emosional mengenai sejarah perjuangan bangsa di tengah ruang wawancara hingga suasana memanas.
+- D. Membiarkannya tanpa catatan khusus karena khawatir keputusannya akan dianggap membatasi kebebasan pribadi peserta.
+- E. Langsung membatalkan penilaiannya secara sepihak di luar prosedur tim seleksi tanpa melaporkannya ke pimpinan.
+
+**5.** Di lingkungan perumahan Anda, seorang warga baru tampak sangat tertutup, tidak pernah bersosialisasi, dan beberapa kali menerima kunjungan orang-orang tidak dikenal pada larut malam sambil membawa bungkusan mencurigakan. Sikap Anda sebagai warga sekaligus ASN adalah ...
+
+- A. Mengajak beberapa warga lain langsung mendobrak rumah tersebut malam itu juga untuk memeriksa isi bungkusan demi keamanan kampung.
+- B. Tidak memedulikannya sama sekali karena urusan pribadi tetangga bukan kewenangan Anda untuk ikut campur.
+- C. Menyebarkan dugaan di grup RT bahwa warga baru tersebut adalah anggota jaringan teroris agar semua orang menjauhinya.
+- D. Tetap bersikap tenang dan tidak menuduh sembarangan, berkoordinasi dengan ketua RT/RW untuk melakukan pendekatan wajar sesuai prosedur lingkungan, serta melaporkan ke aparat keamanan jika ditemukan indikasi mencurigakan yang nyata.
+- E. Langsung memantau dari balik jendela setiap malam dan merekam aktivitas tetangga tersebut untuk diunggah ke media sosial.
+
+**6.** Seorang teman lama mengajak Anda menghadiri pertemuan tertutup dengan janji "pencerahan cepat untuk mengubah sistem negara yang dinilai sudah rusak". Ia menegaskan bahwa pertemuan tersebut bersifat sangat rahasia dan melarang siapa pun melapor kepada aparat. Respons Anda adalah ...
+
+- A. Ikut hadir sekali saja karena rasa penasaran dan menghormati ajakan teman lama sejak masa sekolah.
+- B. Menolak ajakan tersebut secara tegas dan sopan, menjelaskan bahwa perubahan harus ditempuh melalui mekanisme konstitusional yang sah, serta mewaspadai atau melaporkan bila terdapat indikasi rekrutmen paham radikal.
+- C. Menolak ajakan tersebut lalu langsung memblokir seluruh kontak teman tersebut tanpa memberi penjelasan apa pun.
+- D. Menyetujui untuk ikut mendengarkan saja sambil berjanji dalam hati tidak akan terpengaruh oleh isi pertemuan.
+- E. Menyarankan teman lain yang Anda rasa lebih kritis untuk menghadiri pertemuan tersebut menggantikan Anda.
+
+**7.** Anda ditugaskan sebagai narasumber kegiatan sosialisasi wawasan kebangsaan bagi generasi muda. Di sesi tanya jawab, seorang peserta berpendapat secara emosional bahwa "Pancasila sudah usang dan kekerasan kadang perlu untuk memperjuangkan kebenaran". Sikap Anda adalah ...
+
+- A. Meminta petugas keamanan segera menyeret keluar peserta tersebut dari ruangan agar tidak mengganggu jalannya acara.
+- B. Menertawakan pendapatnya di hadapan seluruh peserta agar ia merasa malu dan tidak berani mengulangi ucapannya.
+- C. Tetap tenang dan tidak menghakimi, meluruskan pemahamannya secara argumentatif mengenai relevansi Pancasila serta bahaya kekerasan bagi keutuhan bangsa, dan mengajak dialog terbuka secara konstruktif.
+- D. Mengabaikan pertanyaannya dan segera beralih ke penanya berikutnya demi menghemat waktu acara.
+- E. Membenarkan sebagian ucapannya agar peserta tersebut merasa dihargai dan tidak tersinggung di hadapan umum.
+
+**8.** Di grup pesan alumni sekolah, muncul diskusi panas di mana beberapa anggota menyalahkan pemerintah secara ekstrem dan mendorong masyarakat agar tidak mematuhi seluruh peraturan negara serta menolak pembayaran pajak. Tindakan paling tepat adalah ...
+
+- A. Ikut memanaskan diskusi dengan menyalahkan salah satu kelompok politik yang berseberangan.
+- B. Langsung meninggalkan grup alumni tanpa memberikan tanggapan apa pun agar hati tetap tenang.
+- C. Menanggapi dengan kepala dingin, menyampaikan fakta dan pentingnya kepatuhan hukum serta mekanisme kritik yang sah melalui jalur demokrasi, dan tidak terprovokasi ujaran kebencian.
+- D. Mendiamkan saja pesan tersebut namun tetap menyimpan perasaan setuju bahwa peraturan negara memang sering merugikan rakyat.
+- E. Mengirimkan pesan balasan panjang berisi ancaman bahwa anggota yang menolak pajak akan segera Anda laporkan ke polisi.
+
+**9.** Anda mendapati salah seorang pegawai di unit kerja Anda kerap meminjamkan buku-buku bermuatan ideologi ekstrem terlarang kepada pegawai baru yang masih mudah dipengaruhi. Langkah yang paling tepat Anda ambil adalah ...
+
+- A. Membiarkannya saja karena kegiatan membaca buku adalah hak setiap individu dewasa.
+- B. Ikut meminjam buku tersebut untuk mengetahui alasan mengapa pegawai baru tertarik membacanya.
+- C. Mengambil secara diam-diam seluruh buku milik rekan tersebut dari meja kerjanya lalu membuangnya agar tidak dibaca orang lain.
+- D. Menegur keras rekan tersebut di tengah ruang kerja agar pegawai baru takut untuk berinteraksi dengannya.
+- E. Mendekati pegawai baru secara suportif untuk memberi pemahaman objektif, serta melaporkan temuan penyebaran bahan bermuatan ekstrem tersebut secara rahasia dan berjenjang kepada atasan atau tim pembinaan ASN.
+
+**10.** Seorang rekan kerja memutar ceramah daring dengan volume cukup keras di ruang istirahat kantor yang isinya jelas-jelas merendahkan dan membenci umat beragama lain. Sikap Anda adalah ...
+
+- A. Menegurnya dengan sopan dan tegas agar tidak memutar konten bermuatan ujaran kebencian di lingkungan kantor, mengingatkan pentingnya toleransi dan netralitas ASN, serta melapor ke atasan bila tindakan terus berulang.
+- B. Pindah ke ruangan lain setiap kali ia memutar ceramah serupa agar Anda tidak merasa terganggu.
+- C. Ikut mendengarkan sambil mengangguk ringan agar hubungan pertemanan dengan rekan tersebut tetap terjaga.
+- D. Memutar musik lain dengan volume lebih keras untuk menenggelamkan suara ceramah rekan tersebut.
+- E. Langsung memarahinya dengan menyebutnya intoleran di hadapan pegawai lain yang sedang beristirahat.
+
+**11.** Ketika terjadi sebuah insiden kekerasan yang mengatasnamakan kelompok tertentu di kota lain, berita simpang siur langsung membanjiri media sosial dan mulai mengaitkannya dengan kelompok agama atau suku tertentu secara menyeluruh. Sikap Anda adalah ...
+
+- A. Segera mengunggah pernyataan keras yang mengecam seluruh anggota kelompok tersebut agar masyarakat waspada.
+- B. Menahan diri untuk tidak terprovokasi maupun menyebarkan berita belum terverifikasi, memantau informasi dari sumber resmi negara, dan mengedukasi lingkungan sekitar agar tidak menggeneralisasi pelaku ke kelompok tertentu.
+- C. Meneruskan seluruh video kejadian ke grup keluarga dan kantor tanpa memeriksa kebenaran dan konteksnya.
+- D. Menyimpulkan sendiri bahwa seluruh anggota dari kelompok yang disebut memiliki potensi kekerasan yang sama.
+- E. Menghindari seluruh berita dan memilih tidak peduli terhadap dampak sosial yang mungkin terjadi di lingkungan Anda.
+
+**12.** Anda melihat seorang tokoh masyarakat setempat yang biasanya sangat dihormati mulai menyisipkan ajakan memboikot kegiatan peringatan Hari Kemerdekaan RI dan menolak menyanyikan lagu kebangsaan karena dianggap tidak sesuai dengan pandangannya. Tindakan terbaik Anda adalah ...
+
+- A. Memutuskan tidak pernah menyapa tokoh tersebut lagi dan menghasut warga untuk menyingkirkannya dari lingkungan.
+- B. Mengikuti ajakannya untuk tidak menghadiri upacara kemerdekaan karena takut dikucilkan oleh pengikut tokoh tersebut.
+- C. Berkoordinasi dengan pimpinan, perangkat desa/kelurahan, dan tokoh masyarakat moderat lainnya untuk melakukan dialog persuasif serta memperkuat kembali edukasi cinta tanah air secara damai.
+- D. Mendiamkannya saja karena merasa pengaruh Anda tidak cukup besar untuk mengubah pandangan seorang tokoh masyarakat.
+- E. Mengonfrontasi tokoh tersebut secara terbuka di depan jemaah atau warga agar pengaruhnya segera runtuh.
+
+**13.** Salah seorang staf magang bercerita secara pribadi bahwa ia merasa takut karena terus dihubungi oleh akun media sosial tidak dikenal yang memaksanya menyebarkan propaganda ekstremis dan mengancam akan menyebarkan data pribadinya bila menolak. Tindakan Anda adalah ...
+
+- A. Menyarankannya menghapus akun media sosial dan diam saja agar pengancam segera melupakannya.
+- B. Menenangkan staf magang tersebut, memintanya tidak memenuhi tuntutan pengancam serta menyimpan seluruh bukti komunikasi, lalu segera mendampinginya melapor kepada pimpinan dan aparat penegak hukum.
+- C. Meminta staf magang tersebut menuruti sementara permintaan pengancam sampai situasi dirasa lebih aman.
+- D. Mengambil alih akun media sosial staf magang tersebut untuk membalas ancaman secara langsung kepada pelaku.
+- E. Menasihatinya agar lebih berhati-hati di internet tanpa memberikan bantuan pelaporan lebih lanjut.
+
+**14.** Di sebuah rapat evaluasi organisasi, salah satu rekan mengusulkan agar seluruh anggota tim yang berasal dari latar belakang suku atau keyakinan tertentu tidak lagi ditempatkan pada posisi strategis karena dikhawatirkan "kurang loyal". Respons Anda adalah ...
+
+- A. Menolak usulan diskriminatif tersebut secara tegas dan objektif, menegaskan bahwa penilaian loyalitas dan jabatan didasarkan pada kinerja serta komitmen terhadap NKRI sesuai aturan, bukan latar belakang SARA.
+- B. Menyetujui usulan tersebut secara halus demi mencegah potensi perdebatan panjang di dalam rapat.
+- C. Memilih diam saja karena Anda sendiri tidak termasuk dalam kelompok yang dibahas oleh rekan tersebut.
+- D. Mengusulkan agar persoalan itu diputuskan melalui pemungutan suara (*voting*) seluruh anggota tim agar terasa demokratis.
+- E. Menunggu hasil rapat selesai baru menyampaikan secara pribadi kepada pimpinan bahwa Anda kurang nyaman dengan ide tersebut.
+
+**15.** Instansi Anda akan meluncurkan program pencegahan radikalisme dan penguatan moderasi beragama bagi pegawai serta masyarakat sekitar. Anda diminta mengusulkan pendekatan kegiatan yang paling efektif dan berkelanjutan. Usulan Anda adalah ...
+
+- A. Membuat acara seremonial satu kali dalam setahun dengan sambutan panjang lalu selesai tanpa evaluasi lanjutan.
+- B. Mewajibkan seluruh pegawai menandatangani surat pernyataan anti-radikalisme tanpa disertai ruang dialog atau edukasi.
+- C. Mengadakan kegiatan diskusi lintas budaya dan wawasan kebangsaan yang inklusif, menyediakan kanal pelaporan dini yang aman dan rahasia, serta membangun literasi digital untuk melawan propaganda ekstrem secara berkelanjutan.
+- D. Memasang poster bertuliskan larangan radikalisme di setiap sudut ruangan kantor sebagai langkah pencegahan utama.
+- E. Melakukan pemeriksaan ketat secara acak terhadap ponsel dan media sosial pribadi seluruh pegawai setiap minggu tanpa dasar hukum.
+
+## 5. Kunci Jawaban, Distribusi Skor (1–5), dan Pembahasan
+
+### Rekap Jawaban Skor 5
+
+| **No** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Skor 5** | **C** | **B** | **C** | **B** | **D** | **B** | **C** | **C** | **E** | **A** | **B** | **C** | **B** | **A** | **C** |
+
+*(Target latihan mandiri: 65–75 = sangat kuat; 58–64 = baik, fokus tajamkan pembeda skor 4 vs 5; di bawah 58 = ulangi bagian ciri paham radikal dan 6 jebakan klasik.)*
+
+### Pembahasan Lengkap Setiap Soal
+
+**1. Kunci: C | Urutan skor: C (5) – D (4) – B (3) – E (2) – A (1)**
+
+- **C (5):** Kombinasi lengkap — menolak tegas secara santun, menyimpan bukti, dan **melapor berjenjang** sesuai pedoman penanganan radikalisme ASN.
+- **D (4):** Menjaga diri tidak terpapar, namun tidak mencegah penyebaran paham anti-Pancasila ke rekan lain.
+- **B (3):** Menolak paham radikal, tetapi cara menghina di depan umum memicu konflik dan tidak prosedural.
+- **E (2):** Salah kaprah menganggap ajakan mengganti Pancasila sebagai "kebebasan opini".
+- **A (1):** Membuka peluang terpapar konten anti-Pancasila.
+
+**2. Kunci: B | Urutan skor: B (5) – D (4) – C (3) – E (2) – A (1)**
+
+- **B (5):** Pendekatan **persuasif, dialogis, melibatkan tokoh moderat**, dan tetap waspada melaporkan jika ada ancaman nyata.
+- **D (4):** Berniat meluruskan namun nada emosional justru memperkuat sikap defensif/eksklusif keluarga.
+- **C (3):** Pasif membiarkan proses radikalisasi terus berkembang.
+- **E (2):** Menutupi risiko keamanan hanya demi menjaga citra keluarga.
+- **A (1):** Mengusir tanpa pembinaan justru mendorong yang bersangkutan makin terisolasi dan rentan direkrut jaringan ekstrem.
+
+**3. Kunci: C | Urutan skor: C (5) – D (4) – E (3) – B (2) – A (1)**
+
+- **C (5):** Tindakan digital ideal — stop penyebaran, **lapor ke platform/berwenang**, dan aktif menghadirkan narasi penyejuk.
+- **D (4):** Aman karena tidak ikut menyebar, namun pasif tidak melaporkan ancaman provokasi.
+- **E (3):** Masih ikut menyebarkan ulang konten provokatif tanpa verifikasi/konteks jelas.
+- **B (2):** Menyebarkan ulang secara luas (memperbesar dampak provokasi meski berniat mengingatkan).
+- **A (1):** Ikut memanaskan konflik dengan makian di ruang publik.
+
+**4. Kunci: B | Urutan skor: B (5) – E (4) – D (3) – C (2) – A (1)**
+
+- **B (5):** Objektif, berpedoman pada regulasi/kode etik ASN, dan menyerahkan tindak lanjut sesuai prosedur resmi.
+- **E (4):** Tegas menolak paham anti-NKRI, namun melangkahi wewenang prosedur tim seleksi.
+- **D (3):** Mengabaikan indikator loyalitas dasar terhadap NKRI.
+- **C (2):** Berdebat emosional sehingga tidak profesional dalam proses seleksi.
+- **A (1):** Meloloskan peserta yang secara terbuka menolak simbol dan kesetiaan pada negara.
+
+**5. Kunci: D | Urutan skor: D (5) – B (4) – E (3) – C (2) – A (1)**
+
+- **D (5):** Kewaspadaan dini yang tepat — **tidak menuduh sembarangan**, koordinasi berjenjang dengan RT/RW, dan siap melapor aparat bila ada indikasi nyata.
+- **B (4):** Menghindari tuduhan tidak berdasar, namun terlalu apatis terhadap keamanan lingkungan.
+- **E (3):** Mengintai lalu mengunggah ke media sosial melanggar privasi dan berpotensi memicu kepanikan/fitnah.
+- **C (2):** Menyebarkan tuduhan tak berbukti (fitnah/provokasi).
+- **A (1):** Main hakim sendiri dan melanggar hukum.
+
+**6. Kunci: B | Urutan skor: B (5) – C (4) – D (3) – A (2) – E (1)**
+
+- **B (5):** Menolak tegas secara santun, mengarahkan ke jalur konstitusional, dan peka pada **kewaspadaan pelaporan rekrutmen**.
+- **C (4):** Menjaga diri dengan menolak dan memutus kontak, namun kurang edukatif dan tidak mengantisipasi risiko penyebaran ke orang lain.
+- **D (3):** Tetap menghadiri pertemuan berisiko tinggi (rawan terpapar/tersangkut hukum).
+- **A (2):** Mengikuti ajakan rahasia yang berpotensi melawan hukum.
+- **E (1):** Menjerumuskan orang lain ke pertemuan berindikasi ekstrem.
+
+**7. Kunci: C | Urutan skor: C (5) – D (4) – A (3) – B (2) – E (1)**
+
+- **C (5):** Pendekatan **edukatif dan persuasif terbaik** — tenang, meluruskan ideologi berbasis argumen objektif, dan membuka dialog sehat.
+- **D (4):** Menghindari konflik di panggung, namun melewatkan kesempatan meluruskan paham berbahaya di hadapan banyak peserta.
+- **A (3):** Terlalu represif padahal peserta baru menyampaikan pendapat tanpa tindakan fisik.
+- **B (2):** Mempermalukan peserta justru memicu dendam dan menutup ruang pembinaan.
+- **E (1):** Membenarkan narasi kekerasan dan melemahkan Pancasila.
+
+**8. Kunci: C | Urutan skor: C (5) – B (4) – E (3) – D (2) – A (1)**
+
+- **C (5):** Menjaga ketenangan ruang digital, menyajikan fakta hukum dan **jalur kritik konstitusional** yang sah.
+- **B (4):** Tidak terprovokasi, namun pasif membiarkan narasi penolakan hukum berkembang.
+- **E (3):** Berusaha menegakkan aturan tetapi dengan gaya mengancam yang memicu konflik baru.
+- **D (2):** Mendukung secara diam-diam ajakan membangkang hukum negara.
+- **A (1):** Ikut memprovokasi perpecahan dan ekstremisme politik.
+
+**9. Kunci: E | Urutan skor: E (5) – D (4) – C (3) – B (2) – A (1)**
+
+- **E (5):** Perlindungan menyeluruh — mengedukasi pihak rentan (pegawai baru) sekaligus **pelaporan rahasia berjenjang** atas distribusi materi ekstrem.
+- **D (4):** Menolak penyebaran materi terlarang, tetapi dengan cara konfrontatif terbuka tanpa prosedur pembinaan.
+- **C (3):** Mengambil barang orang lain tanpa prosedur hukum dan tidak menyelesaikan akar masalah.
+- **B (2):** Tidak mencegah penyebaran materi ekstrem kepada pegawai baru.
+- **A (1):** Membiarkan peredaran ideologi ekstrem terlarang di instansi negara.
+
+**10. Kunci: A | Urutan skor: A (5) – B (4) – D (3) – E (2) – C (1)**
+
+- **A (5):** Tegas, santun, mengingatkan nilai toleransi/netralitas ASN, dan membuka eskalasi berjenjang bila terus berulang.
+- **B (4):** Menghindari paparan pribadi, tetapi membiarkan ujaran kebencian berlangsung di kantor.
+- **D (3):** Meredam secara tidak profesional tanpa menyelesaikan perilaku intoleran.
+- **E (2):** Menegur emosional di depan umum berpotensi memicu pertengkaran.
+- **C (1):** Ikut memvalidasi konten kebencian terhadap agama lain.
+
+**11. Kunci: B | Urutan skor: B (5) – E (4) – C (3) – A (2) – D (1)**
+
+- **B (5):** Mencegah **generalisasi dan polarisasi sosial** melalui verifikasi sumber resmi dan edukasi damai.
+- **E (4):** Tidak menyebarkan berita bohong, namun pasif terhadap potensi ketegangan sosial di sekitar.
+- **C (3):** Ikut memperluas kepanikan dan berita simpang siur.
+- **A (2):** Provokasi kebencian terhadap seluruh anggota suatu kelompok.
+- **D (1):** Prasangka dan generalisasi diskriminatif.
+
+**12. Kunci: C | Urutan skor: C (5) – D (4) – E (3) – A (2) – B (1)**
+
+- **C (5):** Strategi **kontra-radikalisasi kolaboratif** — merangkul pimpinan, perangkat desa, dan tokoh moderat untuk dialog persuasif dan edukasi kebangsaan.
+- **D (4):** Pasif tidak bertindak menghadapi ajakan penolakan simbol negara.
+- **E (3):** Konfrontasi langsung di depan publik rawan memicu gesekan besar antarwarga.
+- **A (2):** Mengucilkan dan memprovokasi kebencian balasan terhadap warga lain.
+- **B (1):** Ikut menolak peringatan kemerdekaan RI karena tekanan sosial.
+
+**13. Kunci: B | Urutan skor: B (5) – E (4) – A (3) – D (2) – C (1)**
+
+- **B (5):** Penanganan krisis tepat — tenangkan korban, kumpulkan **bukti**, dan dampingi **melapor ke pimpinan serta aparat hukum**.
+- **E (4):** Memberi nasihat aman, namun kurang memberi pendampingan konkret pada ancaman serius.
+- **A (3):** Menyuruh diam hanya melindungi sesaat tanpa menghentikan jaringan pengancam.
+- **D (2):** Mengambil alih dan membalas ancaman secara langsung sangat berisiko secara hukum dan keselamatan.
+- **C (1):** Membiarkan staf magang terlibat penyebaran propaganda ekstremis.
+
+**14. Kunci: A | Urutan skor: A (5) – E (4) – C (3) – D (2) – B (1)**
+
+- **A (5):** Tegas menolak **diskriminasi SARA** di forum resmi dengan argumen berbasis sistem merit dan komitmen kebangsaan.
+- **E (4):** Menolak ide diskriminatif, namun terlambat menyampaikannya di luar rapat sehingga forum tidak meluruskan isu.
+- **C (3):** Pasif membiarkan gagasan intoleran muncul tanpa bantahan.
+- **D (2):** Menyerahkan hak konstitusional anti-diskriminasi ke mekanisme *voting* (tidak tepat).
+- **B (1):** Mendukung diskriminasi berbasis suku/keyakinan.
+
+**15. Kunci: C | Urutan skor: C (5) – D (4) – B (3) – A (2) – E (1)**
+
+- **C (5):** Program paling komprehensif dan berkelanjutan — **inklusif, kanal lapor aman, dan literasi digital**.
+- **D (4):** Upaya pengingat visual positif, namun kurang interaktif dan dangkal.
+- **B (3):** Formalitas administratif tanpa pembentukan kesadaran nyata.
+- **A (2):** Seremonial tanpa tindak lanjut dan evaluasi dampak.
+- **E (1):** Melanggar hak privasi dan tidak memiliki dasar hukum.
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>

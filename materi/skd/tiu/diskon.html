@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diskon (Potongan Harga) — TIU · CPNSKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+  <style>
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [role="button"][aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .markdown-body {
+      color: #1d313a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .markdown-body > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed rgba(15, 30, 37, 0.2);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1e25;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #006f9e;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .markdown-body h4 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body p {
+      margin: 0.85rem 0;
+    }
+
+    .markdown-body strong {
+      font-weight: 800;
+      color: #0f1e25;
+    }
+
+    .markdown-body a {
+      color: #0088c2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .markdown-body a:hover {
+      background-color: #ffd400;
+      color: #0f1e25;
+    }
+
+    .markdown-body ul {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    .markdown-body ol {
+      margin: 0.85rem 0;
+      padding-left: 1.5rem;
+      list-style-type: decimal;
+    }
+
+    .markdown-body li {
+      margin: 0.35rem 0;
+    }
+
+    .markdown-body li::marker {
+      color: #0088c2;
+      font-weight: 800;
+    }
+
+    .markdown-body hr {
+      margin: 2rem 0;
+      border: 0;
+      border-top: 2px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body blockquote {
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.2rem;
+      background-color: #fff7cc;
+      border: 2px solid #0f1e25;
+      border-left: 6px solid #ffd400;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #0f1e25;
+      color: #0f1e25;
+    }
+
+    .markdown-body blockquote > *:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body blockquote > *:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      padding: 0.15rem 0.4rem;
+      background-color: #e6f5fc;
+      border: 1px solid #0088c2;
+      border-radius: 6px;
+      color: #006f9e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      font-weight: 600;
+    }
+
+    .markdown-body pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.15rem;
+      background-color: #0f1e25;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #009bdb;
+      color: #f5f8fa;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .markdown-body .table-wrapper {
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 2px solid #0f1e25;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #0f1e25;
+      background-color: #ffffff;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      min-width: 480px;
+    }
+
+    .markdown-body th {
+      padding: 0.75rem 0.95rem;
+      background-color: #0f1e25;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 2px solid #0f1e25;
+    }
+
+    .markdown-body td {
+      padding: 0.7rem 0.95rem;
+      border-top: 1.5px solid rgba(15, 30, 37, 0.16);
+      vertical-align: middle;
+    }
+
+    .markdown-body tbody tr:nth-child(even) td {
+      background-color: #f5f8fa;
+    }
+
+    .markdown-body details {
+      margin: 1.1rem 0;
+      padding: 0.9rem 1.15rem;
+      background-color: #f5f8fa;
+      border: 2px solid #0f1e25;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #0f1e25;
+    }
+
+    .markdown-body details[open] {
+      background-color: #ffffff;
+    }
+
+    .markdown-body summary {
+      font-weight: 800;
+      color: #0f1e25;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .markdown-body summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .markdown-body summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background-color: #ffd400;
+      border: 1.5px solid #0f1e25;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .markdown-body details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed rgba(15, 30, 37, 0.2);
+    }
+
+    .markdown-body details[open] summary::after {
+      content: '−';
+      background-color: #e6f5fc;
+      border-color: #0088c2;
+      color: #006f9e;
+    }
+
+    .markdown-body .math-block {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #f5f8fa;
+      border: 1.5px solid #0f1e25;
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .markdown-body .katex {
+      font-size: 1.06em;
+    }
+
+    .markdown-body .math-block .katex-display {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .markdown-body details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#F5F8FA] text-[#0F1E25] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#FFD400] selection:text-[#0F1E25]">
+
+  <header class="no-print sticky top-0 z-30 bg-[#F5F8FA]/95 backdrop-blur-sm border-b-2 border-[#0F1E25]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="../../../index.html" class="flex items-center group cursor-pointer">
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-[#0F1E25]">
+            @cpnskita
+          </div>
+          <div class="text-xs font-medium text-[#4D606A]">
+            Portal Belajar · SKD &amp; SKB CPNS
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="printButton"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-[#0F1E25] shadow-[2px_2px_0px_#0F1E25] hover:bg-[#E6F5FC] transition-colors cursor-pointer"
+        >
+          <span>Cetak</span>
+        </button>
+
+        <a
+          href="../../../index.html#tiu"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F1E25] border-[1.5px] border-[#0F1E25] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#009BDB] hover:bg-[#FFD400] hover:text-[#0F1E25] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Daftar TIU</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs font-bold text-[#4D606A] mb-5">
+      <a href="../../../index.html" class="hover:text-[#0F1E25] hover:underline">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#skd" class="hover:text-[#0F1E25] hover:underline">SKD</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html#tiu" class="hover:text-[#0F1E25] hover:underline">TIU</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#0F1E25]">Diskon (Potongan Harga)</span>
+    </nav>
+
+    <section class="bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 shadow-[6px_6px_0px_#0F1E25] mb-8 print-card">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center rounded-full bg-[#FFD400] border border-[#0F1E25] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F1E25]">
+          TIU · Aritmatika Sosial
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#E6F5FC] border border-[#0088C2] px-3 py-1 text-[11px] font-extrabold text-[#006F9E]">
+          Numerik
+        </span>
+        <span id="readingTimeBadge" class="inline-flex items-center rounded-full bg-[#F5F8FA] border border-[#0F1E25]/30 px-3 py-1 text-[11px] font-bold text-[#4D606A]">
+          Memuat...
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#0F1E25]">
+        Diskon (Potongan Harga)
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-[#4D606A] max-w-2xl">
+        Konsep dasar diskon tunggal dan bertingkat, rumus inti dan rumus balik, variasi kasus pajak dan promo, trik cepat hitung, serta latihan 15 soal TIU beserta pembahasannya.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="no-print lg:col-span-3 lg:order-2 lg:sticky lg:top-24">
+        <details class="lg:hidden bg-white border-2 border-[#0F1E25] rounded-2xl p-4 shadow-[4px_4px_0px_#0F1E25]">
+          <summary class="text-sm font-extrabold text-[#0F1E25]">Daftar Isi Materi</summary>
+          <nav id="tocMobile" aria-label="Daftar isi mobile" class="mt-3 pt-3 border-t-2 border-dashed border-[#0F1E25]/15 space-y-1"></nav>
+        </details>
+
+        <div class="hidden lg:block bg-white border-2 border-[#0F1E25] rounded-2xl p-5 shadow-[4px_4px_0px_#0F1E25]">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0088C2] pb-3 border-b-2 border-dashed border-[#0F1E25]/15">
+            Daftar Isi
+          </div>
+          <nav id="tocDesktop" aria-label="Daftar isi desktop" class="mt-3 space-y-1"></nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 lg:order-1 space-y-8">
+        <article
+          id="articleContent"
+          class="markdown-body bg-white border-[2.5px] border-[#0F1E25] rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0px_#0F1E25] print-card"
+        >
+          <p class="text-sm font-bold text-[#4D606A]">Memuat materi...</p>
+        </article>
+
+        <nav aria-label="Navigasi antar materi" class="no-print grid grid-cols-1 gap-4">
+          <a
+            href="../../../index.html#tiu"
+            class="group rounded-2xl bg-white border-2 border-[#0F1E25] p-5 shadow-[4px_4px_0px_#0F1E25] hover:bg-[#E6F5FC] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#4D606A]">← Kembali ke Daftar</div>
+            <div class="mt-1 text-base font-extrabold text-[#0F1E25]">Semua Sub-bab TIU</div>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tulis atau ganti seluruh isi materi dalam format Markdown + LaTeX di sini -->
+  <script type="text/markdown" id="markdownSource">
+## 1. Konsep & Istilah Dasar
+
+**Diskon** (rabat) adalah potongan harga yang diberikan penjual dari harga awal suatu barang atau jasa. Dalam soal TIU, pahami empat variabel utamanya:
+
+- **Harga Awal / Harga Label ($H_0$):** harga sebelum dipotong diskon (selalu dianggap **$100\%$**).
+- **Persentase Diskon ($d$):** besar potongan dalam persen.
+- **Nominal Diskon ($D$):** besar potongan dalam rupiah.
+- **Harga Bayar / Harga Akhir ($H_b$):** harga bersih yang dibayar pembeli setelah dipotong diskon.
+
+> **Kunci utama:** Jika diskonnya $d\%$, maka **persentase yang dibayar** adalah $(100 - d)\%$.
+
+## 2. Rumus Inti Diskon Tunggal
+
+| **Yang Dicari** | **Rumus** |
+| --- | --- |
+| Nominal Diskon ($D$) | $$D = \frac{d}{100} \times H_0$$ |
+| Harga Bayar ($H_b$) | $$H_b = H_0 - D = \frac{100 - d}{100} \times H_0$$ |
+| Harga Awal ($H_0$) dari Harga Bayar | $$H_0 = \frac{100}{100 - d} \times H_b$$ |
+| Harga Awal ($H_0$) dari Nominal Diskon | $$H_0 = \frac{100}{d} \times D$$ |
+| Persentase Diskon ($d$) | $$d = \frac{D}{H_0} \times 100\% = \frac{H_0 - H_b}{H_0} \times 100\%$$ |
+
+**Perhatikan rumus balik:** untuk mencari $H_0$ dari $H_b$, kamu **tidak boleh** menambahkan $d\%$ dari $H_b$. Contoh: setelah diskon $20\%$, harga menjadi Rp80.000. Harga awalnya adalah $\frac{100}{80} \times 80.000 = \text{Rp100.000}$, **bukan** $80.000 + (20\% \times 80.000) = \text{Rp96.000}$.
+
+## 3. Diskon Bertingkat (Diskon Ganda $d_1\% + d_2\%$)
+
+Diskon **$50\% + 20\%$ bukan $70\%$**. Diskon kedua selalu dihitung dari **sisa harga** setelah diskon pertama, bukan dari harga awal.
+
+- **Harga Akhir Diskon 2 Tingkat** (ubah $d_1, d_2$ ke desimal):
+
+$$H_b = H_0 \times (1 - d_1) \times (1 - d_2)$$
+
+- **Diskon Tunggal Ekuivalen (Total Efektif):**
+
+$$d_{\text{total}} = d_1 + d_2 - \frac{d_1 \times d_2}{100}$$
+
+*Contoh:* diskon $50\% + 20\%$ setara dengan $50 + 20 - \frac{50 \times 20}{100} = 60\%$.
+
+- **Diskon 3 Tingkat ($d_1, d_2, d_3$ dalam desimal):**
+
+$$H_b = H_0 \times (1 - d_1)(1 - d_2)(1 - d_3)$$
+
+$$d_{\text{total}} = \bigl[1 - (1 - d_1)(1 - d_2)(1 - d_3)\bigr] \times 100\%$$
+
+- **Mencari Harga Awal dari Diskon Bertingkat** ($d_1, d_2$ dalam desimal):
+
+$$H_0 = \frac{H_b}{(1 - d_1)(1 - d_2)}$$
+
+## 4. Variasi Kasus yang Sering Keluar di TIU
+
+### A. Diskon + Pajak (PPN / PB1)
+
+Perhatikan redaksi soal untuk membedakan dua skenario:
+
+1. **Berantai (paling umum):** diskon $d\%$ dulu, lalu pajak $p\%$ dikenakan dari **harga setelah diskon**.
+
+$$H_b = H_0 \times (1 - d) \times (1 + p)$$
+
+*(Catatan aljabar: secara hasil akhir, urutan ini komutatif dengan "pajak dulu baru diskon dari harga berpajak" selama keduanya berbentuk persentase berantai — misalnya $100.000 \times 0{,}8 \times 1{,}1 = 100.000 \times 1{,}1 \times 0{,}8 = \text{Rp88.000}$. Urutan baru mengubah hasil jika terdapat voucher potongan nominal rupiah tetap.)*
+
+2. **Keduanya dari harga awal $H_0$:** jarang dipakai, tetapi jika soal tegas menyebut "diskon $d\%$ dan pajak $p\%$ masing-masing dari harga awal", maka:
+
+$$H_b = H_0 \times (100\% - d\% + p\%)$$
+
+*(Dengan angka yang sama: $100.000 - 20.000 + 10.000 = \text{Rp90.000}$ — berbeda dari Rp88.000!)*
+
+### B. Promo "Beli $x$ Gratis $y$"
+
+Jika seluruh barang berharga sama, persentase diskon efektifnya:
+
+$$d_{\text{efektif}} = \frac{y}{x + y} \times 100\%$$
+
+- *Beli 2 Gratis 1* → $\frac{1}{3} \times 100\% = 33{,}33\%$
+- *Beli 3 Gratis 1* → $\frac{1}{4} \times 100\% = 25\%$
+- *Beli 3 Gratis 2* → $\frac{2}{5} \times 100\% = 40\%$
+
+Untuk variasi **"Beli 1, barang ke-2 diskon $d\%$ (harga sama)"**, kamu membayar $1 + (1 - d)$ dari total $2$ barang, sehingga diskon efektifnya **$\frac{d}{2}\%$**.
+
+### C. Diskon dengan Batas Maksimal (Cap)
+
+Contoh promo: *"Diskon $30\%$ maks. Rp45.000"*. Cari dulu **titik batas belanja**:
+
+$$H_{\text{batas}} = \frac{\text{Maks. Diskon}}{d\%}$$
+
+Pada contoh di atas, $H_{\text{batas}} = \frac{45.000}{0{,}3} = \text{Rp150.000}$.
+
+- Jika total belanja kurang dari atau sama dengan Rp150.000 → pakai persentase $30\%$.
+- Jika total belanja melebihi Rp150.000 → potongan mentok di **Rp45.000**.
+
+### D. Mark-up Harga, Diskon, dan Target Keuntungan
+
+Ketika pedagang membeli barang seharga $H_{\text{modal}}$, menaikkan harga label lalu memberi diskon $d\%$ agar tetap mendapat untung $u\%$ dari modal:
+
+$$H_{\text{label}} = \frac{100 + u}{100 - d} \times H_{\text{modal}}$$
+
+*Contoh:* modal Rp100.000, ingin untung $20\%$ sambil memberi diskon $20\%$ → $H_{\text{label}} = \frac{120}{80} \times 100.000 = \text{Rp150.000}$ (*mark-up* $50\%$).
+
+### E. Diskon Gabungan Dua Barang Berbeda Harga
+
+Jika membeli beberapa barang berbeda harga dengan persentase diskon berbeda, **jangan dirata-rata biasa**:
+
+$$d_{\text{total}} = \frac{D_1 + D_2}{H_1 + H_2} \times 100\%$$
+
+*(Rata-rata biasa $\frac{d_1 + d_2}{2}$ hanya berlaku bila $H_1 = H_2$.)*
+
+## 5. Trik Cepat Hitung & Pecahan Istimewa
+
+Gunakan pengali pecahan untuk menghindari perkalian desimal panjang:
+
+| **Diskon (d)** | **Sisa Bayar** | **Pecahan Bayar** |
+| --- | --- | --- |
+| $10\%$ | $90\%$ | $\frac{9}{10}$ |
+| $12{,}5\%$ | $87{,}5\%$ | $\frac{7}{8}$ |
+| $20\%$ | $80\%$ | $\frac{4}{5}$ |
+| $25\%$ | $75\%$ | $\frac{3}{4}$ |
+| $30\%$ | $70\%$ | $\frac{7}{10}$ |
+| $33\frac{1}{3}\%$ | $66\frac{2}{3}\%$ | $\frac{2}{3}$ |
+| $40\%$ | $60\%$ | $\frac{3}{5}$ |
+| $50\%$ | $50\%$ | $\frac{1}{2}$ |
+| $60\%$ | $40\%$ | $\frac{2}{5}$ |
+| $75\%$ | $25\%$ | $\frac{1}{4}$ |
+
+**Trik pecah persen:** untuk diskon ganjil seperti $35\%$, hitung sebagai $(3 \times 10\%) + 5\%$ (dengan $5\% = \text{setengah dari } 10\%$). Untuk $18\%$, hitung sebagai $20\% - 2\%$.
+
+## 6. Jebakan Klasik Soal Diskon
+
+1. Menjumlahkan langsung diskon bertingkat ($40\% + 25\%$ dianggap $65\%$).
+2. Menghitung harga awal dengan menambah $d\%$ ke harga akhir ($H_b \times (1 + d)$).
+3. Salah baca pertanyaan: yang ditanyakan **besar potongan**, bukan **harga bayar** (atau sebaliknya).
+4. Lupa mengecek **batas maksimal potongan (cap)** pada promo belanja daring.
+5. Membagi selisih potongan kedua dengan **harga awal**, padahal diskon bertingkat selalu berbasis **harga sisa**.
+6. Mengambil rata-rata aritmatika biasa dari persentase diskon dua barang yang harganya berbeda.
+
+## 7. Latihan 15 Soal TIU Diskon
+
+*Komposisi: Soal 1–5 (Dasar), Soal 6–10 (Menengah), Soal 11–15 (Sulit/HOTS).*
+
+**1.** Sebuah tas ransel memiliki harga label Rp240.000. Jika toko memberikan diskon sebesar $35\%$, berapa harga yang harus dibayar?
+
+A. Rp84.000
+
+B. Rp144.000
+
+C. Rp156.000
+
+D. Rp162.000
+
+E. Rp168.000
+
+**2.** Setelah mendapat diskon sebesar $20\%$, harga sebuah jaket menjadi Rp184.000. Harga jaket sebelum diskon adalah...
+
+A. Rp216.000
+
+B. Rp220.800
+
+C. Rp224.000
+
+D. Rp230.000
+
+E. Rp240.000
+
+**3.** Sebuah meja belajar dijual dari harga awal Rp750.000 menjadi Rp630.000 pada saat promo akhir tahun. Persentase diskon yang diberikan adalah...
+
+A. $12\%$
+
+B. $14\%$
+
+C. $15\%$
+
+D. $16\%$
+
+E. $19\%$
+
+**4.** Pada sebuah pameran buku, seorang pembeli mendapat potongan harga sebesar Rp37.500 untuk satu paket buku dengan diskon $15\%$. Harga paket buku tersebut sebelum diskon adalah...
+
+A. Rp250.000
+
+B. Rp262.500
+
+C. Rp265.000
+
+D. Rp275.000
+
+E. Rp287.500
+
+**5.** Sebuah toko pakaian memberikan diskon bertingkat sebesar $40\% + 25\%$. Besar diskon tunggal yang setara dengan diskon bertingkat tersebut adalah...
+
+A. $50\%$
+
+B. $55\%$
+
+C. $60\%$
+
+D. $62{,}5\%$
+
+E. $65\%$
+
+**6.** Sepasang sepatu berharga Rp500.000 dijual dengan promo diskon $20\% + 10\%$. Berapa jumlah uang yang harus dibayarkan pembeli?
+
+A. Rp340.000
+
+B. Rp350.000
+
+C. Rp360.000
+
+D. Rp375.000
+
+E. Rp380.000
+
+**7.** Sebuah laptop setelah mendapat diskon $20\%$ kemudian mendapat tambahan potongan member $10\%$ memiliki harga akhir Rp5.760.000. Harga awal laptop sebelum kedua diskon adalah...
+
+A. Rp7.200.000
+
+B. Rp7.488.000
+
+C. Rp7.680.000
+
+D. Rp8.000.000
+
+E. Rp8.228.000
+
+**8.** Sebuah minimarket menawarkan promo "Beli 3 Gratis 2" untuk susu kotak merek A dengan harga satuan normal Rp12.000. Berapa persentase diskon efektif promo tersebut, dan berapa harga rata-rata per kotak jika pembeli mengambil 5 kotak?
+
+A. $40\%$ dan Rp7.200
+
+B. $40\%$ dan Rp8.000
+
+C. $50\%$ dan Rp6.000
+
+D. $60\%$ dan Rp7.200
+
+E. $66{,}67\%$ dan Rp4.000
+
+**9.** Seseorang makan di restoran dengan total harga makanan sebelum diskon dan pajak sebesar Rp250.000. Restoran memberikan diskon $20\%$, kemudian mengenakan pajak restoran (PB1) sebesar $10\%$ dari harga setelah diskon. Total yang harus dibayar adalah...
+
+A. Rp215.000
+
+B. Rp220.000
+
+C. Rp225.000
+
+D. Rp230.000
+
+E. Rp235.000
+
+**10.** Sebuah platform belanja daring memberikan promo "Diskon $30\%$ maksimal Rp45.000". Jika Budi membeli dua barang yang masing-masing seharga Rp100.000 dan Rp85.000 dalam satu transaksi, berapa total uang yang harus dibayar Budi?
+
+A. Rp129.500
+
+B. Rp135.000
+
+C. Rp140.000
+
+D. Rp145.000
+
+E. Rp150.000
+
+**11.** Seorang pedagang membeli barang dengan harga modal Rp320.000. Ia ingin menjual barang tersebut dengan memberikan diskon $20\%$ dari harga label, tetapi tetap memperoleh keuntungan sebesar $25\%$ dari harga modal. Berapa harga label yang harus dipasang pedagang?
+
+A. Rp440.000
+
+B. Rp450.000
+
+C. Rp464.000
+
+D. Rp480.000
+
+E. Rp500.000
+
+**12.** Sebuah toko elektronik memberikan diskon $50\% + 20\% + 10\%$ untuk satu unit televisi berharga awal Rp4.000.000. Selisih harga bayar antara diskon bertingkat tersebut dengan diskon tunggal $80\%$ adalah...
+
+A. Rp320.000
+
+B. Rp480.000
+
+C. Rp560.000
+
+D. Rp600.000
+
+E. Rp640.000
+
+**13.** Dina membeli sebuah baju seharga Rp200.000 dengan diskon $30\%$ dan sepasang celana seharga Rp300.000 dengan diskon $10\%$. Persentase diskon total (efektif) dari seluruh belanjaan Dina adalah...
+
+A. $16\%$
+
+B. $18\%$
+
+C. $20\%$
+
+D. $22\%$
+
+E. $40\%$
+
+**14.** Harga awal sebuah blender adalah Rp400.000. Pada masa promo, blender tersebut mendapat diskon pertama sebesar $25\%$, lalu mendapat diskon tambahan sebesar $x\%$ dari harga setelah diskon pertama sehingga harga akhirnya menjadi Rp255.000. Nilai $x$ adalah...
+
+A. $10\%$
+
+B. $11{,}25\%$
+
+C. $12{,}5\%$
+
+D. $13{,}5\%$
+
+E. $15\%$
+
+**15.** Harga normal 1 unit *headset* di tiga toko sama-sama Rp300.000. Promo masing-masing toko untuk pembelian **2 unit *headset*** adalah sebagai berikut:
+
+- **Toko P:** Beli 1 unit harga normal, unit ke-2 mendapat diskon $65\%$.
+- **Toko Q:** Diskon bertingkat $20\% + 15\%$ untuk setiap unit.
+- **Toko R:** Diskon langsung $35\%$ per unit, dengan batas maksimal potongan Rp180.000 per transaksi.
+
+Urutan toko dari total biaya **paling murah ke paling mahal** untuk pembelian 2 unit *headset* adalah...
+
+A. P – Q – R
+
+B. Q – P – R
+
+C. R – Q – P
+
+D. R – P – Q
+
+E. Q – R – P
+
+## 8. Kunci Jawaban & Pembahasan
+
+<details>
+<summary>Lihat Kunci Jawaban &amp; Pembahasan Lengkap</summary>
+
+**Rekap Kunci Jawaban:**
+
+1. C | 2. D | 3. D | 4. A | 5. B | 6. C | 7. D | 8. A | 9. B | 10. C | 11. E | 12. E | 13. B | 14. E | 15. A
+
+**1. Jawaban: C (Rp156.000)**
+
+- Gunakan trik pecah persen $35\% = 30\% + 5\%$:
+  - $10\% \times 240.000 = 24.000$
+  - $30\% \times 240.000 = 3 \times 24.000 = 72.000$
+  - $5\% \times 240.000 = 12.000$
+  - Total diskon: $D = 72.000 + 12.000 = 84.000$.
+- Harga bayar: $H_b = 240.000 - 84.000 = \text{Rp156.000}$. *(Opsi A adalah jebakan nominal diskon.)*
+
+**2. Jawaban: D (Rp230.000)**
+
+- Persentase bayar $= 100\% - 20\% = 80\% = \frac{4}{5}$.
+
+$$H_0 = \frac{100}{80} \times 184.000 = \frac{5}{4} \times 184.000 = 5 \times 46.000 = \text{Rp230.000}$$
+
+- *(Opsi B adalah jebakan menghitung $184.000 \times 1{,}2$.)*
+
+**3. Jawaban: D ($16\%$)**
+
+- Besar potongan: $D = 750.000 - 630.000 = 120.000$.
+
+$$d = \frac{120.000}{750.000} \times 100\% = \frac{12}{75} \times 100\% = \frac{4}{25} \times 100\% = 16\%$$
+
+- *(Opsi E adalah jebakan membagi $120.000$ dengan harga akhir $630.000$.)*
+
+**4. Jawaban: A (Rp250.000)**
+
+$$H_0 = \frac{100}{15} \times 37.500 = 100 \times 2.500 = \text{Rp250.000}$$
+
+**5. Jawaban: B ($55\%$)**
+
+$$d_{\text{total}} = 40 + 25 - \frac{40 \times 25}{100} = 65 - 10 = 55\%$$
+
+- Cek lewat pengali bayar: $0{,}6 \times 0{,}75 = 0{,}45$ (bayar $45\%$, sehingga diskon $100\% - 45\% = 55\%$). *(Opsi E adalah jebakan menjumlahkan langsung.)*
+
+**6. Jawaban: C (Rp360.000)**
+
+- Setelah diskon $20\%$: $0{,}8 \times 500.000 = 400.000$.
+- Setelah diskon $10\%$: $0{,}9 \times 400.000 = \text{Rp360.000}$.
+- *(Opsi B adalah jebakan diskon $30\%$.)*
+
+**7. Jawaban: D (Rp8.000.000)**
+
+- Pengali bayar $= 0{,}8 \times 0{,}9 = 0{,}72$.
+
+$$H_0 = \frac{5.760.000}{0{,}72} = \frac{576.000.000}{72} = \text{Rp8.000.000}$$
+
+- Cek: $72 \times 8 = 576$.
+
+**8. Jawaban: A ($40\%$ dan Rp7.200)**
+
+- Pembeli mengambil $3 + 2 = 5$ kotak tetapi hanya membayar $3$ kotak.
+- Diskon efektif: $d_{\text{efektif}} = \frac{2}{3 + 2} \times 100\% = \frac{2}{5} \times 100\% = 40\%$.
+- Harga rata-rata per kotak: $\frac{3 \times 12.000}{5} = \frac{36.000}{5} = \text{Rp7.200}$ (atau $60\% \times 12.000 = \text{Rp7.200}$).
+
+**9. Jawaban: B (Rp220.000)**
+
+- Harga setelah diskon $20\%$: $0{,}8 \times 250.000 = 200.000$.
+- Pajak PB1 ($10\%$ dari harga setelah diskon): $0{,}1 \times 200.000 = 20.000$.
+- Total bayar: $200.000 + 20.000 = \text{Rp220.000}$.
+- *(Opsi C adalah jebakan menghitung $100\% - 20\% + 10\% = 90\%$ dari harga awal.)*
+
+**10. Jawaban: C (Rp140.000)**
+
+- Total belanja awal: $100.000 + 85.000 = 185.000$.
+- Hitung $30\% \times 185.000 = 55.500$.
+- Karena $55.500$ melebihi batas maksimal Rp45.000, maka potongan yang berlaku adalah **Rp45.000**.
+- Total bayar: $185.000 - 45.000 = \text{Rp140.000}$. *(Opsi A adalah jebakan lupa menerapkan batas maksimal.)*
+
+**11. Jawaban: E (Rp500.000)**
+
+- Gunakan rumus *mark-up* & target untung ($u = 25\%$, $d = 20\%$):
+
+$$H_{\text{label}} = \frac{100 + 25}{100 - 20} \times 320.000 = \frac{125}{80} \times 320.000 = 125 \times 4.000 = \text{Rp500.000}$$
+
+- Cek balik: harga label Rp500.000 didiskon $20\%$ menjadi Rp400.000; keuntungan $400.000 - 320.000 = 80.000$, tepat $25\%$ dari modal Rp320.000.
+
+**12. Jawaban: E (Rp640.000)**
+
+- Diskon bertingkat $50\% + 20\% + 10\%$:
+
+$$H_b = 4.000.000 \times 0{,}5 \times 0{,}8 \times 0{,}9 = 4.000.000 \times 0{,}36 = \text{Rp1.440.000}$$
+
+- Diskon tunggal $80\%$:
+
+$$H_b = 4.000.000 \times 0{,}2 = \text{Rp800.000}$$
+
+- Selisih: $1.440.000 - 800.000 = \text{Rp640.000}$.
+
+**13. Jawaban: B ($18\%$)**
+
+- Diskon baju: $30\% \times 200.000 = 60.000$.
+- Diskon celana: $10\% \times 300.000 = 30.000$.
+- Total diskon: $60.000 + 30.000 = 90.000$; total harga awal: $200.000 + 300.000 = 500.000$.
+
+$$d_{\text{total}} = \frac{90.000}{500.000} \times 100\% = \frac{9}{50} \times 100\% = 18\%$$
+
+- *(Opsi C adalah jebakan rata-rata aritmatika biasa $\frac{30\% + 10\%}{2}$.)*
+
+**14. Jawaban: E ($15\%$)**
+
+- Harga setelah diskon pertama $25\%$: $\frac{3}{4} \times 400.000 = 300.000$.
+- Potongan tambahan kedua: $300.000 - 255.000 = 45.000$.
+- Karena diskon kedua dihitung dari **sisa harga** (Rp300.000):
+
+$$x = \frac{45.000}{300.000} \times 100\% = 15\%$$
+
+- *(Opsi B adalah jebakan membagi $45.000$ dengan harga awal $400.000$.)*
+
+**15. Jawaban: A (P – Q – R)**
+
+- Total harga normal $2$ unit $= 2 \times 300.000 = 600.000$.
+- **Toko P:** unit ke-1 normal ($300.000$) + unit ke-2 bayar $35\%$ ($0{,}35 \times 300.000 = 105.000$) $= \mathbf{\text{Rp405.000}}$.
+- **Toko Q:** pengali bayar $0{,}8 \times 0{,}85 = 0{,}68$, sehingga total bayar $= 0{,}68 \times 600.000 = \mathbf{\text{Rp408.000}}$.
+- **Toko R:** $35\% \times 600.000 = 210.000$, tetapi karena ada batas maksimal Rp180.000 per transaksi, potongan mentok di Rp180.000 → total bayar $= 600.000 - 180.000 = \mathbf{\text{Rp420.000}}$.
+- Urutan dari paling murah ke paling mahal: **P (Rp405.000) – Q (Rp408.000) – R (Rp420.000)**.
+
+</details>
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function createNonce() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function dedentMarkdown(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+        const lines = normalized.split('\n');
+        const indents = lines
+          .filter((line) => line.trim().length > 0)
+          .map((line) => {
+            const match = line.match(/^[ \t]*/);
+            return match ? match[0].length : 0;
+          });
+        const minIndent = indents.length > 0 ? Math.min(...indents) : 0;
+        if (minIndent === 0) {
+          return normalized;
+        }
+        return lines.map((line) => line.slice(minIndent)).join('\n');
+      }
+
+      function shieldExpressions(rawMarkdown, nonce) {
+        const codeTokens = [];
+        const mathTokens = [];
+        const escapedDollarToken = `ESCDOL${nonce}END`;
+
+        const withoutCode = rawMarkdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+          const index = codeTokens.length;
+          codeTokens.push(match);
+          return `CODE${nonce}${index}END`;
+        });
+
+        const withoutEscapedDollar = withoutCode.replace(/\\\$/g, escapedDollarToken);
+
+        const pushMathToken = (expression, displayMode) => {
+          const index = mathTokens.length;
+          mathTokens.push({ expression: expression.trim(), displayMode });
+          return `MATH${nonce}${index}END`;
+        };
+
+        const shielded = withoutEscapedDollar
+          .replace(/\$\$([\s\S]+?)\$\$/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_match, expr) => pushMathToken(expr, true))
+          .replace(/\\\(([\s\S]+?)\\\)/g, (_match, expr) => pushMathToken(expr, false))
+          .replace(/\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g, (_match, expr) => pushMathToken(expr, false));
+
+        const markdownForParser = shielded.replace(
+          new RegExp(`CODE${nonce}(\\d+)END`, 'g'),
+          (_match, rawIndex) => codeTokens[Number(rawIndex)] ?? ''
+        );
+
+        return { markdownForParser, mathTokens, escapedDollarToken };
+      }
+
+      function renderKatexExpression(expression, displayMode, escapedDollarToken) {
+        const restored = expression.replace(new RegExp(escapedDollarToken, 'g'), '\\$');
+        return window.katex.renderToString(restored, {
+          displayMode,
+          throwOnError: false,
+          trust: false,
+          strict: 'warn'
+        });
+      }
+
+      function restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken) {
+        const blockParagraphPattern = new RegExp(`<p>\\s*(MATH${nonce}(\\d+)END)\\s*<\\/p>`, 'g');
+        const inlinePattern = new RegExp(`MATH${nonce}(\\d+)END`, 'g');
+
+        return sanitizedHtml
+          .replace(blockParagraphPattern, (fullMatch, _token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry || !entry.displayMode) {
+              return fullMatch;
+            }
+            return `<div class="math-block">${renderKatexExpression(entry.expression, true, escapedDollarToken)}</div>`;
+          })
+          .replace(inlinePattern, (_token, rawIndex) => {
+            const entry = mathTokens[Number(rawIndex)];
+            if (!entry) {
+              return '';
+            }
+            const rendered = renderKatexExpression(entry.expression, entry.displayMode, escapedDollarToken);
+            return entry.displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+          })
+          .replace(new RegExp(escapedDollarToken, 'g'), () => '$');
+      }
+
+      function wrapTables(containerEl) {
+        containerEl.querySelectorAll('table').forEach((tableEl) => {
+          const parent = tableEl.parentElement;
+          if (!parent || parent.classList.contains('table-wrapper')) {
+            return;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          parent.insertBefore(wrapper, tableEl);
+          wrapper.appendChild(tableEl);
+        });
+      }
+
+      function getCleanText(element) {
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-') || 'bagian';
+      }
+
+      function updateReadingTime(containerEl, badgeEl) {
+        if (!badgeEl) {
+          return;
+        }
+        const text = getCleanText(containerEl);
+        const wordCount = text.length > 0 ? text.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(wordCount / 200));
+        badgeEl.textContent = `± ${minutes} menit baca`;
+      }
+
+      function buildTableOfContents(containerEl, tocDesktopEl, tocMobileEl) {
+        const headings = Array.from(containerEl.querySelectorAll('h2, h3'));
+        const usedIds = new Map();
+
+        const appendLinks = (targetEl) => {
+          if (!targetEl) {
+            return;
+          }
+          targetEl.textContent = '';
+
+          if (headings.length === 0) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'text-xs font-medium text-[#4D606A]';
+            emptyState.textContent = 'Belum ada sub-judul.';
+            targetEl.appendChild(emptyState);
+            return;
+          }
+
+          headings.forEach((headingEl) => {
+            const link = document.createElement('a');
+            link.href = `#${headingEl.id}`;
+            link.dataset.targetId = headingEl.id;
+            const isSubHeading = headingEl.tagName === 'H3';
+            link.className = isSubHeading
+              ? 'block rounded-lg pl-5 pr-2.5 py-1.5 text-xs font-semibold text-[#4D606A] border border-transparent hover:bg-[#E6F5FC] hover:text-[#0F1E25] transition-colors cursor-pointer'
+              : 'block rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-[#0F1E25] border border-transparent hover:bg-[#FFD400] transition-colors cursor-pointer';
+            link.textContent = getCleanText(headingEl);
+            targetEl.appendChild(link);
+          });
+        };
+
+        headings.forEach((headingEl) => {
+          const baseSlug = slugify(getCleanText(headingEl));
+          const count = (usedIds.get(baseSlug) ?? 0) + 1;
+          usedIds.set(baseSlug, count);
+          headingEl.id = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+        });
+
+        appendLinks(tocDesktopEl);
+        appendLinks(tocMobileEl);
+        return headings;
+      }
+
+      function observeActiveHeading(headings, tocDesktopEl) {
+        if (!tocDesktopEl || headings.length === 0 || !('IntersectionObserver' in window)) {
+          return;
+        }
+        const links = Array.from(tocDesktopEl.querySelectorAll('a[data-target-id]'));
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const isActive = link.dataset.targetId === id;
+            link.classList.toggle('bg-[#FFD400]', isActive);
+            link.classList.toggle('border-[#0F1E25]', isActive);
+            link.classList.toggle('text-[#0F1E25]', isActive);
+          });
+        };
+
+        setActive(headings[0].id);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (visible && visible.target.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+        );
+
+        headings.forEach((heading) => observer.observe(heading));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      }
+
+      function renderError(containerEl, message) {
+        containerEl.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFF7CC] border-2 border-[#0F1E25] p-5 text-sm font-bold text-[#0F1E25]';
+        box.textContent = message;
+        containerEl.appendChild(box);
+      }
+
+      function bindPrintButton() {
+        const printButton = document.getElementById('printButton');
+        if (!printButton) {
+          return;
+        }
+        printButton.addEventListener('click', () => window.print());
+      }
+
+      function initMarkdownPage() {
+        bindPrintButton();
+
+        const sourceEl = document.getElementById('markdownSource');
+        const articleEl = document.getElementById('articleContent');
+        const tocDesktopEl = document.getElementById('tocDesktop');
+        const tocMobileEl = document.getElementById('tocMobile');
+        const readingTimeBadge = document.getElementById('readingTimeBadge');
+
+        if (!sourceEl || !articleEl) {
+          return;
+        }
+
+        if (!window.marked || !window.DOMPurify || !window.katex) {
+          renderError(
+            articleEl,
+            'Gagal memuat library Markdown/LaTeX dari CDN. Pastikan koneksi internet aktif lalu muat ulang halaman.'
+          );
+          return;
+        }
+
+        try {
+          const rawMarkdown = dedentMarkdown(sourceEl.textContent || '');
+          const nonce = createNonce();
+          const { markdownForParser, mathTokens, escapedDollarToken } = shieldExpressions(rawMarkdown, nonce);
+
+          const parsedHtml = window.marked.parse(markdownForParser, { gfm: true, breaks: false });
+          if (typeof parsedHtml !== 'string') {
+            throw new Error('Hasil parsing Markdown tidak valid.');
+          }
+
+          const sanitizedHtml = window.DOMPurify.sanitize(parsedHtml, { USE_PROFILES: { html: true } });
+          articleEl.innerHTML = restoreMathTokens(sanitizedHtml, mathTokens, nonce, escapedDollarToken);
+
+          wrapTables(articleEl);
+          updateReadingTime(articleEl, readingTimeBadge);
+          const headings = buildTableOfContents(articleEl, tocDesktopEl, tocMobileEl);
+          observeActiveHeading(headings, tocDesktopEl);
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : 'Kesalahan tidak diketahui.';
+          renderError(articleEl, `Gagal merender materi: ${detail}`);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMarkdownPage);
+    })();
+  </script>
+
+</body>
+</html>
+```[cite: 2, 4]
